@@ -12,9 +12,11 @@ import javax.persistence.ManyToMany;
 import com.softmelon.sofy.domain.AuditModel;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Entity
 @Data
+@EqualsAndHashCode(callSuper=false)
 public class User extends AuditModel {
 
 	private static final long serialVersionUID = 1L;

@@ -23,22 +23,21 @@ import lombok.EqualsAndHashCode;
 @EntityListeners(AuditingEntityListener.class)
 public abstract class AuditModel extends AbstractModel {
 
-	 
+	private static final long serialVersionUID = 1L;
+
 	@CreatedDate
 	@Temporal(TemporalType.TIMESTAMP)
 	@Column(nullable = false, updatable = false)
 	protected Date createdOn;
 
-	 
 	@CreatedBy
 	protected String owner;
 
-	 
 	@LastModifiedDate
 	@Temporal(TemporalType.TIMESTAMP)
 	@Column(nullable = false)
 	protected Date lastModifiedOn;
- 
+
 	@LastModifiedBy
 	protected String lastModifiedBy;
 

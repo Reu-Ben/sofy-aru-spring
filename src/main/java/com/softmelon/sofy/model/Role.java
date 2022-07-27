@@ -8,9 +8,11 @@ import javax.persistence.Id;
 import com.softmelon.sofy.domain.AbstractModel;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Entity
 @Data
+@EqualsAndHashCode(callSuper=false)
 public class Role extends AbstractModel {
 
 	private static final long serialVersionUID = 1L;
