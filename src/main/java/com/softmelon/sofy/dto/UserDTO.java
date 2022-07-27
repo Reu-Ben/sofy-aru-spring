@@ -3,8 +3,6 @@ package com.softmelon.sofy.dto;
 import java.util.HashSet;
 import java.util.Set;
 
-import javax.persistence.ManyToMany;
-
 import com.softmelon.sofy.model.Role;
 
 import lombok.Data;
@@ -13,8 +11,6 @@ import lombok.Data;
 public class UserDTO {
 
 	private Long id;
-
-	private String username;
 
 	private String email;
 
