@@ -2,8 +2,11 @@ package com.softmelon.sofy.mapper;
 
 import org.springframework.stereotype.Component;
 
+import com.softmelon.sofy.domain.AbstractModel;
+import com.softmelon.sofy.domain.dto.AbstractDTO;
+
 @Component
-public interface IMapper<Entity, DTO> {
+public interface IMapper<Entity extends AbstractModel, DTO extends AbstractDTO> {
 
 	public Entity toEntity(DTO dto);
 

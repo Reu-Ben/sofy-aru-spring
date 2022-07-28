@@ -16,7 +16,7 @@ import lombok.EqualsAndHashCode;
 
 @Entity
 @Data
-@EqualsAndHashCode(callSuper=false)
+@EqualsAndHashCode(callSuper = false)
 public class User extends AuditModel {
 
 	private static final long serialVersionUID = 1L;
@@ -43,4 +43,5 @@ public class User extends AuditModel {
 
 	@ManyToMany
 	private Set<Role> authorities = new HashSet<>();
+
 }

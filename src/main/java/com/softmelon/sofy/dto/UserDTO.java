@@ -3,12 +3,13 @@ package com.softmelon.sofy.dto;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.softmelon.sofy.domain.dto.AbstractDTO;
 import com.softmelon.sofy.model.Role;
 
 import lombok.Data;
 
 @Data
-public class UserDTO {
+public class UserDTO extends AbstractDTO {
 
 	private Long id;
 
