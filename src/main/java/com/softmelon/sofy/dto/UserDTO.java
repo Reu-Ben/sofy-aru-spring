@@ -7,8 +7,10 @@ import com.softmelon.sofy.domain.dto.AbstractDTO;
 import com.softmelon.sofy.model.Role;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Data
+@EqualsAndHashCode(callSuper=false)
 public class UserDTO extends AbstractDTO {
 
 	private static final long serialVersionUID = 1L;

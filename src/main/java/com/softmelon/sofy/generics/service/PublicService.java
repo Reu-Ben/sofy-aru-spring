@@ -14,45 +14,42 @@ import com.softmelon.sofy.mapper.IMapper;
 public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO> implements IPublicService<DTO> {
 
 	@Autowired
-	private GenericRepository<Entity> repo;
+	private GenericRepository<Entity> repository;
 
 	@Autowired
 	private IMapper<Entity, DTO> mapper;
 
 	@Override
 	public DTO read(Long id) throws ResourceNotFoundException {
-		Optional<Entity> entity = repo.findById(id);
-		
-		if (entity.isPresent()) {
-			
- 			return mapper.toDTO(entity.get());
+		Optional<Entity> entity = repository.findById(id);
+
+		if (!entity.isPresent()) {
+			throw new ResourceNotFoundException("The specified Id isnt present");
 		}
-		throw new ResourceNotFoundException("The specified Id isnt present");
-		
+		return mapper.toDTO(entity.get());
 	}
 
 	@Override
 	public void delete(Long id) throws ResourceNotFoundException {
-		// TODO Auto-generated method stub
+		DTO dto = read(id);
+		delete(dto);
 
 	}
 
 	@Override
 	public DTO create(DTO dto) {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.toDTO(repository.save(mapper.toEntity(dto)));
 	}
 
 	@Override
 	public DTO update(DTO dto) {
-		// TODO Auto-generated method stub
-		return null;
+		read(dto.getId());
+		return mapper.toDTO(repository.save(mapper.toEntity(dto)));
 	}
 
 	@Override
 	public void delete(DTO dto) {
-		// TODO Auto-generated method stub
-
+		read(dto.getId());
+		repository.delete(mapper.toEntity(dto));
 	}
-
 }

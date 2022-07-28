@@ -57,5 +57,4 @@ public class UserDetailsImplementatation implements UserDetails {
 	public boolean isEnabled() {
 		return user.isActive();
 	}
-
 }
