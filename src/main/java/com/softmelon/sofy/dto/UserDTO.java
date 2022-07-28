@@ -11,24 +11,26 @@ import lombok.Data;
 @Data
 public class UserDTO extends AbstractDTO {
 
+	private static final long serialVersionUID = 1L;
+
 	private Long id;
 
 	private String email;
 
 	private String password;
 
-	private Boolean isActive;
+	private boolean isActive;
 
 	private String name;
 
 	private String surname;
 
-	private Boolean isCredentialsNonExpired;
+	private boolean isCredentialsNonExpired;
 
-	private Boolean isAccountNonExpired;
+	private boolean isAccountNonExpired;
 
-	private Boolean isAccountNonLocked;
+	private boolean isAccountNonLocked;
 
- 	private Set<Role> authorities = new HashSet<>();
+	private Set<Role> authorities = new HashSet<>();
 
 }

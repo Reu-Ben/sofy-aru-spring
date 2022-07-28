@@ -29,17 +29,17 @@ public class User extends AuditModel {
 
 	private String password;
 
-	private Boolean isActive;
+	private boolean isActive;
 
 	private String name;
 
 	private String surname;
 
-	private Boolean isCredentialsNonExpired;
+	private boolean isCredentialsNonExpired;
 
-	private Boolean isAccountNonExpired;
+	private boolean isAccountNonExpired;
 
-	private Boolean isAccountNonLocked;
+	private boolean isAccountNonLocked;
 
 	@ManyToMany
 	private Set<Role> authorities = new HashSet<>();
