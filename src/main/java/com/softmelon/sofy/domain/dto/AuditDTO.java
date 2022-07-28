@@ -1,4 +1,4 @@
-package com.softmelon.sofy.domain;
+package com.softmelon.sofy.domain.dto;
 
 import java.util.Date;
 
