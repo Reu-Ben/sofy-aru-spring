@@ -4,6 +4,8 @@ import java.util.Date;
 
 public abstract class AuditDTO extends AbstractDTO {
 
+	private static final long serialVersionUID = 1L;
+
 	protected Date createdOn;
 
 	protected String owner;
