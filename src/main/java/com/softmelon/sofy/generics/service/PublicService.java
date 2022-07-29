@@ -3,14 +3,12 @@ package com.softmelon.sofy.generics.service;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.domain.AbstractModel;
 import com.softmelon.sofy.domain.dto.AbstractDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.mapper.IMapper;
 
-@Service
 public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO> implements IPublicService<DTO> {
 
 	@Autowired
