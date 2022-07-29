@@ -16,6 +16,6 @@ public class UserController {
 
 	@GetMapping("/test")
 	public String test() {
-		return  userService.read(1L).getName();
+		return  userService.read(1L).getName() + " Database communication works";
 	}
 }

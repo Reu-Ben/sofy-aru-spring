@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.softmelon.sofy.domain.AbstractModel;
 import com.softmelon.sofy.domain.dto.AbstractDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
+import com.softmelon.sofy.generics.repository.GenericRepository;
 import com.softmelon.sofy.mapper.IMapper;
 
 public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO> implements IPublicService<DTO> {
@@ -28,7 +29,7 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 	}
 
 	@Override
-	public void delete(Long id) throws ResourceNotFoundException {
+	public void delete(Long id) {
 		DTO dto = read(id);
 		delete(dto);
 
@@ -49,5 +50,10 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 	public void delete(DTO dto) {
 		read(dto.getId());
 		repository.delete(mapper.toEntity(dto));
+	}
+
+	@Override
+	public Iterable<DTO> findAll() {
+		return mapper.toDTO(repository.findAll());
 	}
 }

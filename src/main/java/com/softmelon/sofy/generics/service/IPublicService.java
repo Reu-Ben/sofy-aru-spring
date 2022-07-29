@@ -17,4 +17,6 @@ public interface IPublicService<DTO extends AbstractDTO> {
 	public DTO update(DTO dto);
 	
 	public void delete(DTO dto);
+	
+	public Iterable<DTO> findAll();
 }

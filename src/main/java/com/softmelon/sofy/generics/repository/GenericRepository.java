@@ -1,4 +1,4 @@
-package com.softmelon.sofy.generics.service;
+package com.softmelon.sofy.generics.repository;
 
  
 import org.springframework.data.jpa.repository.JpaRepository;
