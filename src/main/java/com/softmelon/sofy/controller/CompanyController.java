@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.dto.CompanyDTO;
+import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.CompanyService;
 
@@ -24,10 +25,10 @@ public class CompanyController {
 	@Autowired
 	private CompanyService companyService;
 
-	@PostMapping("/")
-	public ResponseEntity<?> createComapy(@RequestBody CompanyDTO companyDTO) {
-		System.out.println("We are in the post Mapping ");
-		return ResponseEntity.status(HttpStatus.CREATED).body(companyService.create(companyDTO));
+	@PostMapping("/company")
+	public ResponseEntity<?> createComapy(@RequestBody CreateCompanyRequest companyDTO) {
+	 System.out.println("Data from request " + companyDTO.toString());
+		return ResponseEntity.status(HttpStatus.CREATED).body(companyService.create(new CompanyDTO()));
 	}
 
 	@GetMapping("/{companyId}")
@@ -41,10 +42,8 @@ public class CompanyController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
-	@PutMapping("/")
-	public ResponseEntity<?> updateCompany(@RequestBody CompanyDTO companyDTO){
-		System.out.println("We are in the put Mapping ");
-
+	@PutMapping()
+	public ResponseEntity<?> updateCompany(@RequestBody CompanyDTO companyDTO) {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.update(companyDTO));
 	}
 }

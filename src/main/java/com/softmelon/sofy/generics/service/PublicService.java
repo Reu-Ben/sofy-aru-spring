@@ -37,6 +37,9 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 
 	@Override
 	public DTO create(DTO dto) {
+		System.out.println("DTO :" + dto.toString());
+		Entity e = mapper.toEntity(dto);
+		System.out.println("Converted : " +  e.toString());
 		return mapper.toDTO(repository.save(mapper.toEntity(dto)));
 	}
 
