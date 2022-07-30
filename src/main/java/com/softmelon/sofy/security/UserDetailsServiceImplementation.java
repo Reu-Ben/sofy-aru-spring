@@ -18,5 +18,4 @@ public class UserDetailsServiceImplementation implements UserDetailsService {
 	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 		return new UserDetailsImplementatation(userService.findByEmail(email));
 	}
-
 }

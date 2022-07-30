@@ -9,4 +9,5 @@ import com.softmelon.sofy.model.Company;
 @Service
 public class CompanyService extends PublicService<Company, CompanyDTO> {
 
+ 
 }
