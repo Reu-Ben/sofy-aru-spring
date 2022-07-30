@@ -24,7 +24,7 @@ public class CompanyController {
 	@Autowired
 	private CompanyService companyService;
 
-	@PostMapping()
+	@PostMapping("/")
 	public ResponseEntity<?> createComapy(@RequestBody CompanyDTO companyDTO) {
 		System.out.println("We are in the post Mapping ");
 		return ResponseEntity.status(HttpStatus.CREATED).body(companyService.create(companyDTO));
@@ -41,7 +41,7 @@ public class CompanyController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
-	@PutMapping()
+	@PutMapping("/")
 	public ResponseEntity<?> updateCompany(@RequestBody CompanyDTO companyDTO){
 		System.out.println("We are in the put Mapping ");
 
