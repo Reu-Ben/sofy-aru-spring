@@ -4,7 +4,6 @@ import java.util.Date;
 import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
-import com.softmelon.sofy.model.Document;
 import com.softmelon.sofy.model.Sector;
 import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
