@@ -1,0 +1,27 @@
+package com.softmelon.sofy.dto;
+
+import java.util.Date;
+
+import com.softmelon.sofy.domain.AuditModel;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+@Data
+@EqualsAndHashCode(callSuper = false)
+public class CandidateDTO extends AuditModel {
+
+	private static final long serialVersionUID = 1L;
+
+	private Long id;
+
+	private String Name;
+
+	private String Surname;
+
+	private String code;
+
+	private String note;
+
+	private Date date;
+}
