@@ -11,11 +11,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.CompanyService;
-
-
 
 @RestController
 @RequestMapping("/api/v1/companies")
@@ -26,7 +25,6 @@ public class CompanyController {
 
 	@PostMapping("/company")
 	public ResponseEntity<?> createComapy(@RequestBody CompanyDTO companyDTO) {
-	 System.out.println("Data from request " + companyDTO.toString());
 		return ResponseEntity.status(HttpStatus.CREATED).body(companyService.create(companyDTO));
 	}
 
@@ -44,5 +42,10 @@ public class CompanyController {
 	@PutMapping()
 	public ResponseEntity<?> updateCompany(@RequestBody CompanyDTO companyDTO) {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.update(companyDTO));
+	}
+
+	@GetMapping("/companies")
+	public ResponseEntity<?> getAllCompanies() {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.findAll());
 	}
 }
