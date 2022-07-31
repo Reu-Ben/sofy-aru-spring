@@ -9,4 +9,7 @@ import com.softmelon.sofy.model.Sector;
 @Service
 public class SectorService extends PublicService<Sector,SectorDTO>{
 
+	public String testing() {
+		return "Ciao sono un service";
+	}
 }

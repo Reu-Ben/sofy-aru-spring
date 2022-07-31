@@ -6,7 +6,7 @@ import com.softmelon.sofy.domain.dto.AbstractDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 
 @Component
-public interface IPublicService<DTO extends AbstractDTO> {
+public interface IPublicService<DTO extends AbstractDTO> extends SuperService {
 
 	public DTO read(Long id) throws ResourceNotFoundException;
 
