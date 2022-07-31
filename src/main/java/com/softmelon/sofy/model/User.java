@@ -8,6 +8,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -40,6 +41,9 @@ public class User extends AuditModel {
 	private boolean isAccountNonExpired;
 
 	private boolean isAccountNonLocked;
+	
+	@ManyToOne
+	private Interactions interaction;
 
 	@ManyToMany
 	private Set<Role> authorities = new HashSet<>();

@@ -6,6 +6,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -34,4 +35,10 @@ public class Project extends AuditModel {
 	private Date startDate;
 	
 	private Date endDate;
+	
+	@ManyToOne
+	private Company company;
+	
+	@ManyToOne
+	private Interactions interaction;
 }

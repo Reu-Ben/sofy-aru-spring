@@ -1,16 +1,15 @@
 package com.softmelon.sofy.model;
 
 import java.util.Date;
+import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
-import javax.security.auth.Subject;
-
-import org.aspectj.asm.internal.Relationship;
 
 import com.softmelon.sofy.domain.AuditModel;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
@@ -29,48 +28,48 @@ public class Company extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@OneToMany
-	private Subject subject;
-	
+	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
+	private List<Subject> subject;
+
 	private String code;
-	
+
 	private String phone;
-	
+
 	private String email;
-	
+
 	private String name;
-	
+
 	@OneToOne
 	private Sector sector;
-	
+
 	private String address;
-	
+
 	private NumOfEmployeesEnum numberOfEmployees;
-	
+
 	private String npa;
-	
+
 	private String community;
-	
+
 	private User aruReferee;
-	
+
 	private String note;
-	
+
 	private Boolean isActive;
-	
+
 	private Boolean noTouch;
-	
+
 	private Date date;
-	
+
 	private String Type;
-	
-	@OneToMany
-	private Relationship relationship;
-	
-	@OneToMany
-	private Project projects;
-	
-	@OneToMany
-	private Interactions interactions;
-	
+
+	@OneToMany(mappedBy = "compnay", cascade = CascadeType.ALL)
+	private List<Relationship> relationship;
+
+	@OneToMany(mappedBy = "compnay", cascade = CascadeType.ALL)
+	private List<Project> projects;
+
+	@OneToMany(mappedBy = "compnay", cascade = CascadeType.ALL)
+	private List<Interactions> interactions;
+
 	private Document documents;
 }
