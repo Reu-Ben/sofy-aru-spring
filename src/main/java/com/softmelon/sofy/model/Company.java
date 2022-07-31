@@ -50,6 +50,7 @@ public class Company extends AuditModel {
 
 	private String community;
 
+	@OneToOne
 	private User aruReferee;
 
 	private String note;

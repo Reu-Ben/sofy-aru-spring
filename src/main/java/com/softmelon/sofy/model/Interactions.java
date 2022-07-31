@@ -31,13 +31,13 @@ public class Interactions extends AuditModel {
 
 	private InteractionTypeEnum type;
 
-	@OneToMany(mappedBy = "interaction", cascade = CascadeType.ALL)
+	@OneToMany(cascade = CascadeType.ALL)
 	private List<Project> projectName;
 
-	@OneToMany(mappedBy = "interaction", cascade = CascadeType.ALL)
+	@OneToMany(cascade = CascadeType.ALL)
 	private List<Candidate> candidate;
 
-	@OneToMany(mappedBy = "interaction", cascade = CascadeType.ALL)
+	@OneToMany(cascade = CascadeType.ALL)
 	private List<User> collaborator;
 
 	private String activity;

@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.model.Sector;
-import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
 
 import lombok.Data;
@@ -39,7 +38,7 @@ public class CompanyDTO extends AuditDTO {
 
 	private String community;
 
-	private User aruReferee;
+	private UserDTO aruReferee;
 
 	private String note;
 

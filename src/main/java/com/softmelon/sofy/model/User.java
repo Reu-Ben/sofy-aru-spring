@@ -47,5 +47,7 @@ public class User extends AuditModel {
 
 	@ManyToMany
 	private Set<Role> authorities = new HashSet<>();
+	
+
 
 }
