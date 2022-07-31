@@ -3,13 +3,14 @@ package com.softmelon.sofy.dto;
 import java.util.Date;
 
 import com.softmelon.sofy.domain.AuditModel;
+import com.softmelon.sofy.domain.dto.AuditDTO;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = false)
-public class CandidateDTO extends AuditModel {
+public class CandidateDTO extends AuditDTO {
 
 	private static final long serialVersionUID = 1L;
 

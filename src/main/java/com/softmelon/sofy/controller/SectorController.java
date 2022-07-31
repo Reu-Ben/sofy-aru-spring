@@ -1,6 +1,6 @@
 package com.softmelon.sofy.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,9 +13,6 @@ import com.softmelon.sofy.service.SectorService;
 @RequestMapping("/api/v1/sector")
 public class SectorController extends AbstractController<SectorDTO, Sector, SectorService> {
 
-	@GetMapping("/test")
-	public void test() {
-		System.out.println(super.service.testing());
-	}
+
 
 }
