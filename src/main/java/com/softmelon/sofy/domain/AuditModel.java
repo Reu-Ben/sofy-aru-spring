@@ -2,6 +2,8 @@ package com.softmelon.sofy.domain;
 
 import java.util.Date;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
 import javax.persistence.EntityListeners;
 import javax.persistence.MappedSuperclass;
 import javax.persistence.Temporal;
@@ -25,16 +27,16 @@ public abstract class AuditModel extends AbstractModel {
 	private static final long serialVersionUID = 1L;
 
 	@CreatedDate
+	@Column(insertable = false, updatable = true, nullable = false, columnDefinition="TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
 	@Temporal(TemporalType.TIMESTAMP)
-	//@Column(nullable = false, updatable = false)
 	protected Date createdOn;
 
 	@CreatedBy
 	protected String owner;
 
 	@LastModifiedDate
+	@Column(insertable = false, updatable = false, nullable = false, columnDefinition="TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
 	@Temporal(TemporalType.TIMESTAMP)
-	//@Column(nullable = false)
 	protected Date lastModifiedOn;
 
 	@LastModifiedBy

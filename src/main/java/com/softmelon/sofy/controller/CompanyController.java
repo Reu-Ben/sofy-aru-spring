@@ -8,15 +8,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.softmelon.sofy.dto.CompanyDTO;
-import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.CompanyService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+
 
 @RestController
 @RequestMapping("/api/v1/companies")
@@ -26,9 +25,9 @@ public class CompanyController {
 	private CompanyService companyService;
 
 	@PostMapping("/company")
-	public ResponseEntity<?> createComapy(@RequestBody CreateCompanyRequest companyDTO) {
+	public ResponseEntity<?> createComapy(@RequestBody CompanyDTO companyDTO) {
 	 System.out.println("Data from request " + companyDTO.toString());
-		return ResponseEntity.status(HttpStatus.CREATED).body(companyService.create(new CompanyDTO()));
+		return ResponseEntity.status(HttpStatus.CREATED).body(companyService.create(companyDTO));
 	}
 
 	@GetMapping("/{companyId}")
