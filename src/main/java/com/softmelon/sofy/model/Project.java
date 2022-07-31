@@ -27,6 +27,10 @@ public class Project extends AuditModel {
 	
 	private String description;
 	
+	private String type;
+	
+	private String state;
+	
 	private Date startDate;
 	
 	private Date endDate;

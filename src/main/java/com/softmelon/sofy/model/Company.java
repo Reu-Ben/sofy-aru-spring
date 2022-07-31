@@ -1,11 +1,19 @@
 package com.softmelon.sofy.model;
 
+import java.util.Date;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
+import javax.security.auth.Subject;
+
+import org.aspectj.asm.internal.Relationship;
 
 import com.softmelon.sofy.domain.AuditModel;
+import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -21,15 +29,48 @@ public class Company extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	private String name;
-
-	private String address;
-
-	private String sector;
-
+	@OneToMany
+	private Subject subject;
+	
+	private String code;
+	
 	private String phone;
-
+	
 	private String email;
-
-	private String country;
+	
+	private String name;
+	
+	@OneToOne
+	private Sector sector;
+	
+	private String address;
+	
+	private NumOfEmployeesEnum numberOfEmployees;
+	
+	private String npa;
+	
+	private String community;
+	
+	private User aruReferee;
+	
+	private String note;
+	
+	private Boolean isActive;
+	
+	private Boolean noTouch;
+	
+	private Date date;
+	
+	private String Type;
+	
+	@OneToMany
+	private Relationship relationship;
+	
+	@OneToMany
+	private Project projects;
+	
+	@OneToMany
+	private Interactions interactions;
+	
+	private Document documents;
 }
