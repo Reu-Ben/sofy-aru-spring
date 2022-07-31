@@ -62,14 +62,14 @@ public class Company extends AuditModel {
 
 	private String Type;
 
-	@OneToMany(mappedBy = "compnay", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
 	private List<Relationship> relationship;
 
-	@OneToMany(mappedBy = "compnay", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
 	private List<Project> projects;
 
-	@OneToMany(mappedBy = "compnay", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
 	private List<Interactions> interactions;
 
-	private Document documents;
+	//private Document documents;
 }

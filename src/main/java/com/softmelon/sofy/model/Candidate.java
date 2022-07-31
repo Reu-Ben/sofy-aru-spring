@@ -6,6 +6,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -32,4 +33,7 @@ public class Candidate extends AuditModel {
 	private String note;
 
 	private Date date;
+	
+	@ManyToOne
+	private Interactions interaction;
 }

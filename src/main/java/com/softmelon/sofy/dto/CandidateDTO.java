@@ -24,4 +24,6 @@ public class CandidateDTO extends AuditModel {
 	private String note;
 
 	private Date date;
+	
+	private InteractionsDTO interaction;
 }

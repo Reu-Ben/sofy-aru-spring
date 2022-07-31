@@ -58,5 +58,5 @@ public class CompanyDTO extends AuditDTO {
 
 	private List<InteractionsDTO> interactions;
 
-	private Document documents;
+	//private Document documents;
 }
