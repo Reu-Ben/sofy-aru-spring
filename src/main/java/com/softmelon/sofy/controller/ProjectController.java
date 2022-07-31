@@ -9,7 +9,7 @@ import com.softmelon.sofy.restful.abstraction.AbstractController;
 import com.softmelon.sofy.service.ProjectService;
 
 @RestController
-@RequestMapping("/api/v1/project")
+@RequestMapping("/api/v1/projects")
 public class ProjectController extends AbstractController<ProjectDTO, Project, ProjectService> {
 
  
