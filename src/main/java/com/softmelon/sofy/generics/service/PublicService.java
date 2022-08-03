@@ -1,5 +1,6 @@
 package com.softmelon.sofy.generics.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,7 +54,7 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 	}
 
 	@Override
-	public Iterable<DTO> findAll() {
+	public List<DTO> findAll() {
 		return mapper.toDTO(repository.findAll());
 	}
 }

@@ -1,7 +1,9 @@
 package com.softmelon.sofy.service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -16,6 +18,7 @@ import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
+import com.softmelon.sofy.response.ListOfUsersResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -83,5 +86,9 @@ public class UserService extends PublicService<User, UserDTO> {
 	private User getUserByResetToken(String token) {
 		return userRepository.findByResetPasswordToken(token)
 				.orElseThrow(() -> new UserNotFoundException("No user with requested token"));
+	}
+
+	public List<ListOfUsersResponse> getAllUsers() {
+		return super.findAll().stream().map(user -> new ListOfUsersResponse(user)).collect(Collectors.toList());
 	}
 }

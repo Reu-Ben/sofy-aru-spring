@@ -1,5 +1,7 @@
 package com.softmelon.sofy.mapper;
 
+import java.util.List;
+
 import org.springframework.stereotype.Component;
 
 import com.softmelon.sofy.domain.AbstractModel;
@@ -14,5 +16,5 @@ public interface IMapper<Entity extends AbstractModel, DTO extends AbstractDTO> 
 
 	public DTO toDTO(Entity entity);
 
-	public Iterable<DTO> toDTO(Iterable<Entity> entity);
+	public List<DTO> toDTO(List<Entity> entity);
 }
