@@ -1,5 +1,13 @@
 package com.softmelon.sofy.service;
 
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -8,19 +16,15 @@ import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-import java.util.UUID;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
 public class UserService extends PublicService<User, UserDTO> {
-	BCryptPasswordEncoder passwordEncoder;
+
+	@Autowired
+	private PasswordEncoder passwordEncoder;
 
 	@Autowired
 	private UserRepository userRepository;
@@ -50,25 +54,22 @@ public class UserService extends PublicService<User, UserDTO> {
 
 		var link = "http://localhost:8080/reset_password?token=" + token;
 
-		emailService.send(foundUser.getEmail(),buildMail(foundUser.getName(), link),
+		emailService.send(foundUser.getEmail(), buildMail(foundUser.getName(), link),
 				"Here's the link to reset your password");
-	log.info("New password token: {}", token);
+		log.info("New password token: {}", token);
 		return token;
 	}
 
 	public String processResetPassword(String token) {
 		this.getUserByResetToken(token);
 
-		return  "Reset Password Form";
+		return "Reset Password Form";
 	}
 
 	private String buildMail(String name, String link) {
-		return "<p>Hello, " + name + "</p>"
-				+ "<p>You have requested to reset your password.</p>"
-				+ "<p>Click the link below to change your password:</p>"
-				+ "<p><a href=\"" + link + "\">Change my password</a></p>"
-				+ "<br>"
-				+ "<p>Ignore this email if you do remember your password, "
+		return "<p>Hello, " + name + "</p>" + "<p>You have requested to reset your password.</p>"
+				+ "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
+				+ "\">Change my password</a></p>" + "<br>" + "<p>Ignore this email if you do remember your password, "
 				+ "or you have not made the request.</p>";
 	}
 
