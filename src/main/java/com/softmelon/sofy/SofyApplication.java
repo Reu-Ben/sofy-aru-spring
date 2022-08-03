@@ -9,7 +9,5 @@ public class SofyApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SofyApplication.class, args);
 	}
-	
-
 
 }

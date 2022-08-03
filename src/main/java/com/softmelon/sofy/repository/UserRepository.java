@@ -10,6 +10,7 @@ import com.softmelon.sofy.model.User;
 @Repository
 public interface UserRepository extends GenericRepository<User> {
 
-	public Optional<User> findByEmail(String email);
-	
+	Optional<User> findByEmail(String email);
+
+	Optional<User> findByResetPasswordToken(String token);
 }
