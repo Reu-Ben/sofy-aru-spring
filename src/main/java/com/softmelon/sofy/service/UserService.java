@@ -91,4 +91,10 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ListOfUsersResponse> getAllUsers() {
 		return super.findAll().stream().map(user -> new ListOfUsersResponse(user)).collect(Collectors.toList());
 	}
+	
+	public void deleteUser(Long id) {
+		UserDTO user = super.read(id);
+		user.setActive(false);
+		super.update(user);
+	}
 }
