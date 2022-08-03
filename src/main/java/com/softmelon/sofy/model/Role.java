@@ -6,7 +6,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
 import com.softmelon.sofy.domain.AbstractModel;
-import com.softmelon.sofy.domain.AuditModel;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -14,7 +13,7 @@ import lombok.EqualsAndHashCode;
 @Entity
 @Data
 @EqualsAndHashCode(callSuper=false)
-public class Role extends AuditModel {
+public class Role extends AbstractModel{
 
 	private static final long serialVersionUID = 1L;
 

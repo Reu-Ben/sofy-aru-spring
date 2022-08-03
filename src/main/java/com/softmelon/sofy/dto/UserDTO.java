@@ -1,16 +1,12 @@
 package com.softmelon.sofy.dto;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import com.softmelon.sofy.domain.dto.AbstractDTO;
-import com.softmelon.sofy.model.Role;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @Data
-@EqualsAndHashCode(callSuper=false)
+@EqualsAndHashCode(callSuper = false)
 public class UserDTO extends AbstractDTO {
 
 	private static final long serialVersionUID = 1L;
@@ -18,6 +14,8 @@ public class UserDTO extends AbstractDTO {
 	private Long id;
 
 	private String email;
+
+	private String avatar;
 
 	private String password;
 
@@ -33,6 +31,5 @@ public class UserDTO extends AbstractDTO {
 
 	private boolean isAccountNonLocked;
 
-	private Set<Role> authorities = new HashSet<>();
-
+	private RoleDTO authority;
 }

@@ -22,9 +22,7 @@ public class UserDetailsImplementatation implements UserDetails {
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		Collection<GrantedAuthority> roles = new HashSet<>();
-		user.getAuthorities().forEach(authority -> {
-			roles.add(new SimpleGrantedAuthority(authority.getRole()));
-		});
+		roles.add(new SimpleGrantedAuthority(user.getAuthority().getRole()));
 		return roles;
 	}
 

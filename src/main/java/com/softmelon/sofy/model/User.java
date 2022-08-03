@@ -1,14 +1,11 @@
 package com.softmelon.sofy.model;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.ManyToMany;
-import javax.persistence.ManyToOne;
+import javax.persistence.Lob;
+import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -29,6 +26,9 @@ public class User extends AuditModel {
 	private String email;
 
 	private String password;
+	
+	@Lob
+	private String avatar;
 
 	private boolean isActive;
 
@@ -41,13 +41,11 @@ public class User extends AuditModel {
 	private boolean isAccountNonExpired;
 
 	private boolean isAccountNonLocked;
+	 
+	@OneToOne
+	private Role authority;
 	
-	@ManyToOne
-	private Interactions interaction;
-
-	@ManyToMany
-	private Set<Role> authorities = new HashSet<>();
+ 	@OneToOne
+	private UserInformation userInformation;
 	
-
-
 }
