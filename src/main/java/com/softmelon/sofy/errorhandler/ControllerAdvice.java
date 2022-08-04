@@ -3,6 +3,8 @@ package com.softmelon.sofy.errorhandler;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.softmelon.sofy.exceptions.CountryNotFoundException;
+import com.softmelon.sofy.exceptions.UserExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,5 +28,19 @@ public class ControllerAdvice {
 		Map<String, String> response = new HashMap<>();
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
+
+	@ExceptionHandler(CountryNotFoundException.class)
+	public ResponseEntity<?> handleCountryNotFoundException(CountryNotFoundException ex) {
+		Map<String, String> response = new HashMap<>();
+		response.put("message", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
+
+	@ExceptionHandler(UserExistsException.class)
+	public ResponseEntity<?> handleUserExistsException(UserExistsException ex) {
+		Map<String, String> response = new HashMap<>();
+		response.put("message", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
 }

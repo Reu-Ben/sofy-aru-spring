@@ -13,9 +13,15 @@ import com.softmelon.sofy.domain.AuditModel;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.util.Collection;
 
 @Entity
 @Data
+@NoArgsConstructor
 @EqualsAndHashCode(callSuper = false)
 public class User extends AuditModel {
 
@@ -25,25 +31,28 @@ public class User extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	private String email;
-
-	private String password;
-
-	@Lob
-	private String avatar;
-
-	private boolean isActive;
-
 	private String name;
 
 	private String surname;
 
-	private boolean isCredentialsNonExpired;
+	private String email;
 
-	private boolean isAccountNonExpired;
+	@Lob
+	private String avatar;
 
-	private boolean isAccountNonLocked;
+	private String password;
 
+	private boolean isActive = false;
+
+	private boolean isCredentialsNonExpired = true;
+
+	private boolean isAccountNonExpired = true;
+
+	private boolean isAccountNonLocked = false;
+
+	@OneToOne
+	private Country country;
+	 
 	@OneToOne
 	private Role authority;
 
@@ -52,4 +61,14 @@ public class User extends AuditModel {
 
 	@Column(name = "reset_password_token")
 	private String resetPasswordToken;
+
+	public User(String name, String surname, String email, String avatar, Country country, Role role) {
+		this.name = name;
+		this.surname = surname;
+		this.email = email;
+		this.avatar = avatar;
+		this.country = country;
+		this.authority = role;
+	}
+
 }
