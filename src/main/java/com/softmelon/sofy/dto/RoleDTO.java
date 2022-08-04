@@ -14,5 +14,4 @@ public class RoleDTO extends AbstractDTO {
 	private Long id;
 
 	private String role;
-
 }

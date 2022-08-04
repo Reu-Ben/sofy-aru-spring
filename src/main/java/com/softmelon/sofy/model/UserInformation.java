@@ -42,6 +42,4 @@ public class UserInformation extends AuditModel {
 	@OneToOne
 	private User user;
 
-	@OneToMany(mappedBy = "userInformation")
-	private List<Language> languages;
 }

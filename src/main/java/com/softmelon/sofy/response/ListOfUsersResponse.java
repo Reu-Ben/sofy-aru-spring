@@ -18,10 +18,10 @@ public class ListOfUsersResponse {
 	private Boolean status;
 
 	public ListOfUsersResponse(UserDTO user) {
-		email = user.getEmail();
-		role = user.getAuthority().getRole();
+		/* email = user.getEmail();
+		//role = user.getAuthority(). .getRole();
 		name = user.getName();
 		surname = user.getSurname();
-		status = user.isActive();
+		//status = user.isActive(); */
 	}
 }

@@ -58,7 +58,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 		var link = "http://localhost:8080/reset_password?token=" + token;
 
-		emailService.send(foundUser.getEmail(), buildMail(foundUser.getName(), link),
+		emailService.send(foundUser.getEmail(), buildMail("test", link),
 				"Here's the link to reset your password");
 		log.info("New password token: {}", token);
 		return token;
@@ -95,7 +95,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public void deleteUser(Long id) {
 		UserDTO user = super.read(id);
-		user.setActive(false);
+		//user.setActive(false);
 		super.update(user);
 	}
 

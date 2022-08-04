@@ -22,7 +22,9 @@ public class UserDetailsImplementatation implements UserDetails {
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		Collection<GrantedAuthority> roles = new HashSet<>();
-		roles.add(new SimpleGrantedAuthority(user.getAuthority().getRole()));
+		user.getAuthority().forEach(auth -> {
+			roles.add(new SimpleGrantedAuthority(auth.getRole()));
+		});
 		return roles;
 	}
 
@@ -33,26 +35,24 @@ public class UserDetailsImplementatation implements UserDetails {
 
 	@Override
 	public String getUsername() {
-		return user.getEmail();
+		return  user.getEmail();
 	}
 
 	@Override
 	public boolean isAccountNonExpired() {
-		return user.isAccountNonExpired();
+		return true ; //user.isAccountNonExpired();
 	}
 
 	@Override
 	public boolean isAccountNonLocked() {
-		return user.isAccountNonLocked();
+		return true ;
 	}
 
 	@Override
 	public boolean isCredentialsNonExpired() {
-		return user.isCredentialsNonExpired();
-	}
+		return true ;	}
 
 	@Override
 	public boolean isEnabled() {
-		return user.isActive();
-	}
+		return true ;	}
 }
