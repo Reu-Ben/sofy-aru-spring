@@ -38,21 +38,21 @@ public class UserDetailsImplementatation implements UserDetails {
 
 	@Override
 	public boolean isAccountNonExpired() {
-		return user.isAccountNonExpired();
+		return user.getIsAccountNonExpired();
 	}
 
 	@Override
 	public boolean isAccountNonLocked() {
-		return user.isAccountNonLocked();
+		return user.getIsAccountNonLocked();
 	}
 
 	@Override
 	public boolean isCredentialsNonExpired() {
-		return user.isCredentialsNonExpired();
+		return user.getIsCredentialsNonExpired();
 	}
 
 	@Override
 	public boolean isEnabled() {
-		return user.isActive();
+		return user.getIsActive();
 	}
 }

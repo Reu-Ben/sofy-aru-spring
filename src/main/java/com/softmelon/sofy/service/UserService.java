@@ -94,7 +94,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	
 	public void deleteUser(Long id) {
 		UserDTO user = super.read(id);
-		user.setActive(false);
+		user.setIsActive(false);
 		super.update(user);
 	}
 }

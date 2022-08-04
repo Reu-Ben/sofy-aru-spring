@@ -18,18 +18,19 @@ public class UserDTO extends AbstractDTO {
 	private String avatar;
 
 	private String password;
-
-	private boolean isActive;
-
+	
 	private String name;
 
 	private String surname;
-
-	private boolean isCredentialsNonExpired;
-
-	private boolean isAccountNonExpired;
-
-	private boolean isAccountNonLocked;
-
+	
 	private RoleDTO authority;
+
+	private Boolean isActive;
+
+	private Boolean isCredentialsNonExpired;
+
+	private Boolean isAccountNonExpired;
+
+	private Boolean isAccountNonLocked;
+
 }
