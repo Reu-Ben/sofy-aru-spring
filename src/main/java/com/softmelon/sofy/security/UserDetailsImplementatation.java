@@ -16,13 +16,15 @@ public class UserDetailsImplementatation implements UserDetails {
 	private UserDTO user;
 
 	public UserDetailsImplementatation(UserDTO user) {
+
+		System.out.println("We are in the user details implementation" + user.toString());
 		this.user = user;
 	}
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		Collection<GrantedAuthority> roles = new HashSet<>();
-		roles.add(new SimpleGrantedAuthority(user.getAuthority().getRole()));
+		// roles.add(new SimpleGrantedAuthority(user.getAuthority().getRole()));
 		return roles;
 	}
 
@@ -38,21 +40,21 @@ public class UserDetailsImplementatation implements UserDetails {
 
 	@Override
 	public boolean isAccountNonExpired() {
-		return user.isAccountNonExpired();
+		return true;
 	}
 
 	@Override
 	public boolean isAccountNonLocked() {
-		return user.isAccountNonLocked();
+		return true;
 	}
 
 	@Override
 	public boolean isCredentialsNonExpired() {
-		return user.isCredentialsNonExpired();
+		return true;
 	}
 
 	@Override
 	public boolean isEnabled() {
-		return user.isActive();
+		return true;
 	}
 }

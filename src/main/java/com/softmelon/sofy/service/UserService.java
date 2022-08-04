@@ -62,7 +62,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public UserDTO findByEmail(String email) {
 		Optional<User> user = userRepository.findByEmail(email);
-		if (user.isEmpty()) {
+		if (!user.isPresent()) {
 			throw new UsernameNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", email));
 		}
 		return userMapper.toDTO(user.get());
