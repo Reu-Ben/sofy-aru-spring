@@ -1,5 +1,6 @@
 package com.softmelon.sofy.model;
 
+import com.softmelon.sofy.domain.AbstractModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -11,7 +12,7 @@ import javax.persistence.Id;
 @Entity
 @Data
 @EqualsAndHashCode(callSuper = false)
-public class Country {
+public class Country extends AbstractModel {
     private static final long serialVersionUID = 1L;
 
     @Id

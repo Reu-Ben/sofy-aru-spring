@@ -1,10 +1,8 @@
 package com.softmelon.sofy.request;
 
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 @Data
-@EqualsAndHashCode(callSuper = false)
 public class CreateUserRequest {
     String name;
 
