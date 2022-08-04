@@ -42,16 +42,6 @@ public class User extends AuditModel {
 
 	private String password;
 
-	private boolean isActive = false;
-
-	private String surname;
-
-	private boolean isCredentialsNonExpired;
-
-	private boolean isAccountNonExpired;
-
-	private boolean isAccountNonLocked;
-	 
 	@OneToOne
 	private Country country;
 

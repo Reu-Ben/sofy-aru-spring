@@ -65,7 +65,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
     public UserDTO create(CreateUserRequest createUserRequest) {
         var userExists = userRepository.findByEmail(createUserRequest.getEmail()).isPresent();
-        User createUserResponse = null;
+        User createUserResponse;
         if (!userExists) {
 
             //todo: email validation

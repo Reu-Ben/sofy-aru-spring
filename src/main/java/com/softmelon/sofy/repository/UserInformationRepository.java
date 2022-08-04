@@ -1,11 +1,10 @@
 package com.softmelon.sofy.repository;
 
-import javax.persistence.Entity;
-
 import com.softmelon.sofy.generics.repository.GenericRepository;
 import com.softmelon.sofy.model.UserInformation;
+import org.springframework.stereotype.Repository;
 
-@Entity
+@Repository
 public interface UserInformationRepository extends GenericRepository<UserInformation> {
 
 }
