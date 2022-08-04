@@ -14,7 +14,7 @@ import com.softmelon.sofy.mapper.IMapper;
 public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO> implements IPublicService<DTO> {
 
 	@Autowired
-	private GenericRepository<Entity> repository;
+	protected GenericRepository<Entity> repository;
 
 	@Autowired
 	private IMapper<Entity, DTO> mapper;

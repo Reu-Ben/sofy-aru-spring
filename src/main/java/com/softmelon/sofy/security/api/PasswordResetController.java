@@ -1,4 +1,4 @@
-package com.softmelon.sofy.controller;
+package com.softmelon.sofy.security.api;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
