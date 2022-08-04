@@ -44,15 +44,17 @@ public class User extends AuditModel {
 
 	private boolean isActive = false;
 
-	private boolean isCredentialsNonExpired = true;
+	private String surname;
 
-	private boolean isAccountNonExpired = true;
+	private boolean isCredentialsNonExpired;
 
-	private boolean isAccountNonLocked = false;
+	private boolean isAccountNonExpired;
 
+	private boolean isAccountNonLocked;
+	 
 	@OneToOne
 	private Country country;
-	 
+
 	@OneToOne
 	private Role authority;
 
@@ -61,6 +63,20 @@ public class User extends AuditModel {
 
 	@Column(name = "reset_password_token")
 	private String resetPasswordToken;
+
+	@Column(columnDefinition="boolean default false")
+	private Boolean isActive;
+
+	@Column(columnDefinition="boolean default false")
+	private Boolean isCredentialsNonExpired;
+
+	@Column(columnDefinition="boolean default false")
+	private Boolean isAccountNonExpired;
+
+	@Column(columnDefinition="boolean default false")
+	private Boolean isAccountNonLocked;
+
+
 
 	public User(String name, String surname, String email, String avatar, Country country, Role role) {
 		this.name = name;
