@@ -4,6 +4,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 
 import com.softmelon.sofy.domain.AbstractModel;
 
@@ -22,4 +23,7 @@ public class Language extends AbstractModel {
 	private Long id;
 
 	private String name;
+	
+	@ManyToOne
+	private UserInformation userInformation;
 }

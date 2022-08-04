@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.service.UserInformationService;
 import com.softmelon.sofy.service.UserService;
+
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -18,6 +20,9 @@ public class UserController {
 
 	@Autowired
 	private UserService userService;
+	
+	@Autowired
+	private UserInformationService userInformationService;
 
 	@GetMapping("/findAll")
 	public ResponseEntity<?> findAllUsers() {
@@ -34,4 +39,10 @@ public class UserController {
 	public ResponseEntity<?> getUserInformation(@PathVariable("userId") Long userId) {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.getUserInformation(userId));
 	}
+	
+	@GetMapping("/userInfo")
+	public ResponseEntity<?> findAllUserInformation(){
+		return ResponseEntity.ok(userInformationService.getUser());
+	}
+	
 }

@@ -1,6 +1,7 @@
 package com.softmelon.sofy.dto;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
+import com.softmelon.sofy.model.UserInformation;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -15,4 +16,5 @@ public class LanguageDTO extends AuditDTO {
 
 	private String name;
 
+	private UserInformation userInformation;
 }

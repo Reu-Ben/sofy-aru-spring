@@ -1,5 +1,7 @@
 package com.softmelon.sofy.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.UserInformationDTO;
@@ -10,4 +12,7 @@ import com.softmelon.sofy.model.UserInformation;
 public class UserInformationService extends PublicService<UserInformation, UserInformationDTO>{
 
 		
+	public List<UserInformation> getUser(){
+		return super.repository.findAll();
+	}
 }

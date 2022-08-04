@@ -31,6 +31,6 @@ public class UserInformationDTO extends AuditDTO {
 
 	private UserDTO user;
 
-	//private List<LanguageDTO> languages;
+	private List<LanguageDTO> languages;
 
 }
