@@ -13,8 +13,8 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 
 @RestController
 public class AuthenticationController {
-	
-	public ResponseEntity<LoggedUser> loggedUser(){
+
+	public ResponseEntity<LoggedUser> loggedUser() {
 		return ResponseEntity.status(HttpStatus.OK).body(new LoggedUser());
 	}
 

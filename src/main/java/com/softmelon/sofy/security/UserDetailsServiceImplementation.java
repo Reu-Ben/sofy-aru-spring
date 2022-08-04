@@ -16,6 +16,7 @@ public class UserDetailsServiceImplementation implements UserDetailsService {
 
 	@Override
 	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+		System.out.println("My custom User Details Service");
 		return new UserDetailsImplementatation(userService.findByEmail(email));
 	}
 }

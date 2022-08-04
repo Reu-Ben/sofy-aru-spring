@@ -5,25 +5,24 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import com.softmelon.sofy.exceptions.CountryNotFoundException;
-import com.softmelon.sofy.exceptions.UserExistsException;
-import com.softmelon.sofy.mapper.CountryMapper;
-import com.softmelon.sofy.mapper.RoleMapper;
-import com.softmelon.sofy.model.Country;
-import com.softmelon.sofy.repository.CountryRepository;
-import com.softmelon.sofy.repository.RoleRepository;
-import com.softmelon.sofy.request.CreateUserRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.UserDTO;
+import com.softmelon.sofy.exceptions.CountryNotFoundException;
+import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
+import com.softmelon.sofy.mapper.CountryMapper;
+import com.softmelon.sofy.mapper.RoleMapper;
 import com.softmelon.sofy.mapper.UserMapper;
 import com.softmelon.sofy.model.User;
+import com.softmelon.sofy.repository.CountryRepository;
+import com.softmelon.sofy.repository.RoleRepository;
 import com.softmelon.sofy.repository.UserRepository;
+import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.response.ListOfUsersResponse;
@@ -35,127 +34,122 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class UserService extends PublicService<User, UserDTO> {
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+	@Autowired
+	private PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private UserRepository userRepository;
+	@Autowired
+	private UserRepository userRepository;
 
-    @Autowired
-    private CountryRepository countryRepository;
+	@Autowired
+	private CountryRepository countryRepository;
 
+	@Autowired
+	private RoleRepository userRoleRepository;
 
-    @Autowired
-    private RoleRepository userRoleRepository;
+	@Autowired
+	private UserMapper userMapper;
 
+	@Autowired
+	private CountryMapper countryMapper;
 
-    @Autowired
-    private UserMapper userMapper;
+	@Autowired
+	private RoleMapper userRoleMapper;
 
-    @Autowired
-    private CountryMapper countryMapper;
+	@Autowired
+	private EmailService emailService;
 
-    @Autowired
-    private RoleMapper userRoleMapper;
+	private final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
 
-    @Autowired
-    private EmailService emailService;
+	public UserDTO findByEmail(String email) {
+		Optional<User> user = userRepository.findByEmail(email);
+		if (user.isEmpty()) {
+			throw new UsernameNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", email));
+		}
+		return userMapper.toDTO(user.get());
+	}
 
+	public UserDTO create(CreateUserRequest createUserRequest) {
+		var userExists = userRepository.findByEmail(createUserRequest.getEmail()).isPresent();
+		if (!userExists) {
 
-    private final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
+			// todo: email validation
 
-    public UserDTO findByEmail(String email) {
-        Optional<User> user = userRepository.findByEmail(email);
-        if (user.isEmpty()) {
-            throw new UsernameNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", email));
-        }
-        return userMapper.toDTO(user.get());
-    }
+			var country = countryRepository.findById(createUserRequest.getCountryId())
+					.orElseThrow(() -> new CountryNotFoundException("country does not exists"));
 
-    public UserDTO create(CreateUserRequest createUserRequest) {
-        var userExists = userRepository.findByEmail(createUserRequest.getEmail()).isPresent();
-          if (!userExists) {
+			var userRole = userRoleRepository.findById(createUserRequest.getRoleId())
+					.orElseThrow(() -> new CountryNotFoundException("role does not exists"));
 
-            //todo: email validation
+			var user = new UserDTO();
+			user.setName(createUserRequest.getName());
+			user.setSurname(createUserRequest.getSurname());
+			user.setEmail(createUserRequest.getEmail());
+			user.setAvatar(createUserRequest.getAvatar());
+			user.setAuthority(userRoleMapper.toDTO(userRole));
+			user.setCountry(countryMapper.toDTO(country));
 
+			return super.create(user);
+		} else {
 
-            var country = countryRepository.findById(createUserRequest.getCountryId())
-                    .orElseThrow(() -> new CountryNotFoundException("country does not exists"));
+			throw new UserExistsException();
+		}
+	}
 
-            var userRole = userRoleRepository.findById(createUserRequest.getRoleId())
-                    .orElseThrow(() -> new CountryNotFoundException("role does not exists"));
+	public String processForgotPassword(PasswordResetRequest passwordResetRequest) {
+		String token = UUID.randomUUID().toString();
 
-            var user = new UserDTO();
-            user.setName(createUserRequest.getName());
-            user.setSurname(createUserRequest.getSurname());
-            user.setEmail(createUserRequest.getEmail());
-            user.setAvatar(createUserRequest.getAvatar());
-            user.setAuthority(userRoleMapper.toDTO(userRole));
-            user.setCountry(countryMapper.toDTO(country));
-            
-            return super.create(user);
-        } else {
+		var foundUser = userRepository.findByEmail(passwordResetRequest.getEmail())
+				.orElseThrow(() -> new UserNotFoundException(
+						String.format(USER_NOT_FOUND_MESSAGE, "email", passwordResetRequest.getEmail())));
 
-            throw new UserExistsException();
-        }
-    }
+		foundUser.setResetPasswordToken(token);
+		userRepository.save(foundUser);
 
-    public String processForgotPassword(PasswordResetRequest passwordResetRequest) {
-        String token = UUID.randomUUID().toString();
+		var link = "http://localhost:8080/reset_password?token=" + token;
 
-        var foundUser = userRepository.findByEmail(passwordResetRequest.getEmail())
-                .orElseThrow(() -> new UserNotFoundException(
-                        String.format(USER_NOT_FOUND_MESSAGE, "email", passwordResetRequest.getEmail())));
+		emailService.send(foundUser.getEmail(), buildMail(foundUser.getName(), link),
+				"Here's the link to reset your password");
+		log.info("New password token: {}", token);
+		return token;
+	}
 
-        foundUser.setResetPasswordToken(token);
-        userRepository.save(foundUser);
+	public String processResetPassword(String token) {
 
-        var link = "http://localhost:8080/reset_password?token=" + token;
+		this.getUserByResetToken(token);
+		return "Reset Password Form";
+	}
 
-        emailService.send(foundUser.getEmail(), buildMail(foundUser.getName(), link),
-                "Here's the link to reset your password");
-        log.info("New password token: {}", token);
-        return token;
-    }
+	private String buildMail(String name, String link) {
+		return "<p>Hello, " + name + "</p>" + "<p>You have requested to reset your password.</p>"
+				+ "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
+				+ "\">Change my password</a></p>" + "<br>" + "<p>Ignore this email if you do remember your password, "
+				+ "or you have not made the request.</p>";
+	}
 
-    public String processResetPassword(String token) {
-        this.getUserByResetToken(token);
+	public String updatePassword(PasswordUpdateRequest passwordUpdateRequest) {
+		var userByResetToken = this.getUserByResetToken(passwordUpdateRequest.getToken());
+		var encodedPassword = passwordEncoder.encode(passwordUpdateRequest.getPassword());
+		userByResetToken.setPassword(encodedPassword);
+		return "Password Update Successful";
+	}
 
-        return "Reset Password Form";
-    }
+	private User getUserByResetToken(String token) {
+		return userRepository.findByResetPasswordToken(token)
+				.orElseThrow(() -> new UserNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", token)));
+	}
 
-    private String buildMail(String name, String link) {
-        return "<p>Hello, " + name + "</p>" + "<p>You have requested to reset your password.</p>"
-                + "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
-                + "\">Change my password</a></p>" + "<br>"
-                + "<p>Ignore this email if you do remember your password, "
-                + "or you have not made the request.</p>";
-    }
+	public List<ListOfUsersResponse> getAllUsers() {
+		return super.findAll().stream().map(user -> new ListOfUsersResponse(user)).collect(Collectors.toList());
+	}
 
-    public String updatePassword(PasswordUpdateRequest passwordUpdateRequest) {
-        var userByResetToken = this.getUserByResetToken(passwordUpdateRequest.getToken());
-        var encodedPassword = passwordEncoder.encode(passwordUpdateRequest.getPassword());
-        userByResetToken.setPassword(encodedPassword);
-        return "Password Update Successful";
-    }
+	public void deleteUser(Long id) {
+		UserDTO user = super.read(id);
+		user.setActive(false);
+		super.update(user);
+	}
 
-    private User getUserByResetToken(String token) {
-        return userRepository.findByResetPasswordToken(token)
-                .orElseThrow(() -> new UserNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", token)));
-    }
-
-    public List<ListOfUsersResponse> getAllUsers() {
-        return super.findAll().stream().map(user -> new ListOfUsersResponse(user)).collect(Collectors.toList());
-    }
-
-    public void deleteUser(Long id) {
-        UserDTO user = super.read(id);
-        user.setActive(false);
-        super.update(user);
-    }
-
-    public UserInformationResponse getUserInformation(Long userId) {
-        UserDTO user = super.read(userId);
-        return new UserInformationResponse(user.getUserInformation());
-    }
+	public UserInformationResponse getUserInformation(Long userId) {
+		UserDTO user = super.read(userId);
+		return new UserInformationResponse(user.getUserInformation());
+	}
 }
