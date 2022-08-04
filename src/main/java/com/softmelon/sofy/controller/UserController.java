@@ -15,18 +15,23 @@ import com.softmelon.sofy.service.UserService;
 @RestController
 @RequestMapping("/api/v1/users")
 public class UserController {
-	
+
 	@Autowired
 	private UserService userService;
 
 	@GetMapping("/findAll")
-	public ResponseEntity<?> findAllUsers(){
+	public ResponseEntity<?> findAllUsers() {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.getAllUsers());
 	}
-	
+
 	@DeleteMapping("/{userId}")
-	public ResponseEntity<?> deleteUser(@PathVariable("userId") Long userId){
+	public ResponseEntity<?> deleteUser(@PathVariable("userId") Long userId) {
 		userService.deleteUser(userId);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	@GetMapping("/{userId}/userInformation")
+	public ResponseEntity<?> getUserInformation(@PathVariable("userId") Long userId) {
+		return ResponseEntity.status(HttpStatus.OK).body(userService.getUserInformation(userId));
 	}
 }

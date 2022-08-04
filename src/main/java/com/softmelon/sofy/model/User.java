@@ -1,6 +1,13 @@
 package com.softmelon.sofy.model;
 
-import javax.persistence.*;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Lob;
+import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -21,7 +28,7 @@ public class User extends AuditModel {
 	private String email;
 
 	private String password;
-	
+
 	@Lob
 	private String avatar;
 
@@ -36,11 +43,11 @@ public class User extends AuditModel {
 	private boolean isAccountNonExpired;
 
 	private boolean isAccountNonLocked;
-	 
+
 	@OneToOne
 	private Role authority;
-	
- 	@OneToOne
+
+	@OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
 	private UserInformation userInformation;
 
 	@Column(name = "reset_password_token")

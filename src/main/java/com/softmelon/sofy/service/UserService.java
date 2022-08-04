@@ -19,6 +19,7 @@ import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.response.ListOfUsersResponse;
+import com.softmelon.sofy.response.UserInformationResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -91,10 +92,15 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ListOfUsersResponse> getAllUsers() {
 		return super.findAll().stream().map(user -> new ListOfUsersResponse(user)).collect(Collectors.toList());
 	}
-	
+
 	public void deleteUser(Long id) {
 		UserDTO user = super.read(id);
 		user.setActive(false);
 		super.update(user);
+	}
+
+	public UserInformationResponse getUserInformation(Long userId) {
+		UserDTO user = super.read(userId);
+		return new UserInformationResponse(user.getUserInformation());
 	}
 }

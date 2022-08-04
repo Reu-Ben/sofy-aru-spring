@@ -42,6 +42,6 @@ public class UserInformation extends AuditModel {
 	@OneToOne
 	private User user;
 
-	@OneToMany
-	private List<Language> languages;
+//	@OneToMany
+	//private List<Language> languages;
 }

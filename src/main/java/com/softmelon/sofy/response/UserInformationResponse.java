@@ -1,0 +1,40 @@
+package com.softmelon.sofy.response;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import com.softmelon.sofy.dto.LanguageDTO;
+import com.softmelon.sofy.dto.UserInformationDTO;
+
+import lombok.Data;
+
+@Data
+public class UserInformationResponse {
+
+	private String mobile;
+
+	private String postCode;
+
+	private Date dateOfBirth;
+
+	private String city;
+
+	private String address;
+
+	private String gender;
+
+	private List<LanguageDTO> languages ; 
+	
+	public UserInformationResponse(UserInformationDTO userInfo) {
+	
+		mobile = userInfo.getContact();
+		postCode = userInfo.getPostCode();
+		dateOfBirth = userInfo.getDateOfBirth();
+		city = userInfo.getCity();
+		address = userInfo.getAddress();
+		userInfo.getGender();
+		//languages =  userInfo.getLanguages();
+	}
+
+}

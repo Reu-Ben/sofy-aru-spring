@@ -1,5 +1,7 @@
 package com.softmelon.sofy.dto;
 
+import javax.persistence.Lob;
+
 import com.softmelon.sofy.domain.dto.AbstractDTO;
 
 import lombok.Data;
@@ -15,9 +17,10 @@ public class UserDTO extends AbstractDTO {
 
 	private String email;
 
-	private String avatar;
-
 	private String password;
+
+	@Lob
+	private String avatar;
 
 	private boolean isActive;
 
@@ -32,4 +35,8 @@ public class UserDTO extends AbstractDTO {
 	private boolean isAccountNonLocked;
 
 	private RoleDTO authority;
+
+	private UserInformationDTO userInformation;
+
+	private String resetPasswordToken;
 }
