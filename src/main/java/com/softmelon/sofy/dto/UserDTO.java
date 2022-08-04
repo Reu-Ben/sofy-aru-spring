@@ -38,7 +38,10 @@ public class UserDTO extends AbstractDTO {
 
 	private RoleDTO authority;
 
+	private CountryDTO country;
+
 	private UserInformationDTO userInformation;
 
 	private String resetPasswordToken;
+
 }

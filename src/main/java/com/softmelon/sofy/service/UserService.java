@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 
 import com.softmelon.sofy.exceptions.CountryNotFoundException;
 import com.softmelon.sofy.exceptions.UserExistsException;
+import com.softmelon.sofy.mapper.CountryMapper;
+import com.softmelon.sofy.mapper.RoleMapper;
 import com.softmelon.sofy.model.Country;
 import com.softmelon.sofy.repository.CountryRepository;
 import com.softmelon.sofy.repository.RoleRepository;
@@ -51,7 +53,14 @@ public class UserService extends PublicService<User, UserDTO> {
     private UserMapper userMapper;
 
     @Autowired
+    private CountryMapper countryMapper;
+
+    @Autowired
+    private RoleMapper userRoleMapper;
+
+    @Autowired
     private EmailService emailService;
+
 
     private final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
 
@@ -65,8 +74,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
     public UserDTO create(CreateUserRequest createUserRequest) {
         var userExists = userRepository.findByEmail(createUserRequest.getEmail()).isPresent();
-        User createUserResponse;
-        if (!userExists) {
+          if (!userExists) {
 
             //todo: email validation
 
@@ -77,21 +85,19 @@ public class UserService extends PublicService<User, UserDTO> {
             var userRole = userRoleRepository.findById(createUserRequest.getRoleId())
                     .orElseThrow(() -> new CountryNotFoundException("role does not exists"));
 
-            var user = new User(
-                    createUserRequest.getName(),
-                    createUserRequest.getSurname(),
-                    createUserRequest.getEmail(),
-                    createUserRequest.getAvatar(),
-                    country,
-                    userRole
-            );
-
-            createUserResponse = userRepository.save(user);
+            var user = new UserDTO();
+            user.setName(createUserRequest.getName());
+            user.setSurname(createUserRequest.getSurname());
+            user.setEmail(createUserRequest.getEmail());
+            user.setAvatar(createUserRequest.getAvatar());
+            user.setAuthority(userRoleMapper.toDTO(userRole));
+            user.setCountry(countryMapper.toDTO(country));
+            
+            return super.create(user);
         } else {
+
             throw new UserExistsException();
         }
-
-        return userMapper.toDTO(createUserResponse);
     }
 
     public String processForgotPassword(PasswordResetRequest passwordResetRequest) {

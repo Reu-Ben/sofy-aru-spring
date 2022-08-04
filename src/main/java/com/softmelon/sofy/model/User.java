@@ -62,13 +62,4 @@ public class User extends AuditModel {
 	@Column(columnDefinition = "boolean default false")
 	private Boolean isAccountNonLocked;
 
-	public User(String name, String surname, String email, String avatar, Country country, Role role) {
-		this.name = name;
-		this.surname = surname;
-		this.email = email;
-		this.avatar = avatar;
-		this.country = country;
-		this.authority = role;
-	}
-
 }
