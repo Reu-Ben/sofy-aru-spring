@@ -1,1 +1,1 @@
-INSERT IGNORE INTO sofy.user_authority VALUES (1,1);
+INSERT IGNORE INTO sofy.User_authority VALUES (1,1);
