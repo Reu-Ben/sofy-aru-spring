@@ -6,6 +6,6 @@ import com.softmelon.sofy.dto.UserInformationDTO;
 import com.softmelon.sofy.model.UserInformation;
 
 @Mapper(componentModel = "spring")
-public interface UserInformationMapper extends IMapper<UserInformation, UserInformationDTO>{
+public interface UserInformationMapper extends IMapper<UserInformation, UserInformationDTO> {
 
 }
