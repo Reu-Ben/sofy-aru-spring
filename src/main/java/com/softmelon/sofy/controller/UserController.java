@@ -36,7 +36,7 @@ public class UserController {
 	
 	@PostMapping("/create")
 	public ResponseEntity<?> createUser(@RequestBody CreateUserRequest createUserRequest){
-		return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(createUserRequest));
+		return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(createUserRequest));
 	}
 	
 	@PostMapping("/test")
@@ -48,6 +48,11 @@ public class UserController {
 	public ResponseEntity<?> findUser(@PathVariable("id") Long id){
 		UserDTO user = userService.read(id);
 		return ResponseEntity.status(HttpStatus.OK).body(user);
+	}
+
+	@GetMapping("/{userId}/user_information")
+	public ResponseEntity<?> getUserInformation(@PathVariable("userId") Long userId) {
+		return ResponseEntity.status(HttpStatus.OK).body(userService.getUserInformation(userId));
 	}
 	
 }

@@ -38,9 +38,6 @@ public class User extends AuditModel {
 	@Lob
 	private String avatar;
 	
-	@Column(name = "reset_password_token")
-	private String resetPasswordToken;
-	
 	@OneToOne
 	private Country country;
 
@@ -49,6 +46,9 @@ public class User extends AuditModel {
 
 	@OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
 	private UserInformation userInformation;
+
+	@Column(name = "reset_password_token")
+	private String resetPasswordToken;
 
 	@Column(columnDefinition="boolean default false")
 	private Boolean isActive;

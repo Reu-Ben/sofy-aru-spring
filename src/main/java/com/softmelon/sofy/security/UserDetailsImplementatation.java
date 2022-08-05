@@ -4,7 +4,6 @@ import java.util.Collection;
 import java.util.HashSet;
 
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.softmelon.sofy.dto.UserDTO;
@@ -16,13 +15,15 @@ public class UserDetailsImplementatation implements UserDetails {
 	private UserDTO user;
 
 	public UserDetailsImplementatation(UserDTO user) {
+
+		System.out.println("We are in the user details implementation" + user.toString());
 		this.user = user;
 	}
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		Collection<GrantedAuthority> roles = new HashSet<>();
-		roles.add(new SimpleGrantedAuthority(user.getAuthority().getRole()));
+		// roles.add(new SimpleGrantedAuthority(user.getAuthority().getRole()));
 		return roles;
 	}
 
