@@ -1,0 +1,1 @@
+INSERT IGNORE INTO sofy.userinformation (`createdOn`, `lastModifiedBy`, `lastModifiedOn`, `owner`, `address`, `city`, `contact`, `datOfBirth`, `gender`, `postCode`, `user_id`) VALUES ('2022-08-05 16:52:16', 'admin', '2022-08-05 16:52:16', 'admin', 'spintex', 'accra', '0201234567', '1998-03-15', '0', '0233', '1');
