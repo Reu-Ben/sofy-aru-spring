@@ -12,9 +12,9 @@ import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.UserInformationService;
 import com.softmelon.sofy.service.UserService;
 
-@CrossOrigin("*")
 @RestController
 @RequestMapping("/api/v1/users")
+@CrossOrigin("*")
 public class UserController {
 	
 	@Autowired
