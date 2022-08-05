@@ -23,8 +23,8 @@ public class EntryPoint extends WebSecurityConfigurerAdapter {
 	@Autowired
 	private UserDetailsService userDetailsService;
 
-	//@Autowired
-	//private JwtFilter jwtFilter;
+	@Autowired
+	private JwtFilter jwtFilter;
 
 	@Override
 	protected void configure(AuthenticationManagerBuilder auth) throws Exception {
@@ -33,14 +33,9 @@ public class EntryPoint extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		http.csrf().disable().authorizeRequests().antMatchers(ignorePaths()).permitAll().anyRequest().authenticated();
-		// .and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-		// http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
-	}
-
-	private String[] ignorePaths() {
-		String[] paths = { "/login" };
-		return paths;
+		http.csrf().disable().authorizeRequests().antMatchers("/login").permitAll().anyRequest().authenticated().and()
+				.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+		http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 	}
 
 	@Bean

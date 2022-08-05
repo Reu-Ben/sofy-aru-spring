@@ -25,8 +25,7 @@ public class AuthenticationController {
 
 	@PostMapping("/login")
 	public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
-		System.out.println("Email -----------" + loginRequest.getEmail());
-		return ResponseEntity.status(HttpStatus.OK).body(userSecurityService.login(loginRequest));
+ 		return ResponseEntity.status(HttpStatus.OK).body(userSecurityService.login(loginRequest));
 	}
 
 }

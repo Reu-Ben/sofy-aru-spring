@@ -26,21 +26,15 @@ public class UserSecurityService {
 
 	public LoginResponse login(LoginRequest loginRequest) {
 
-		String jwtToken = null;
-
 		try {
-			System.out.println("trying to Log in");
 
 			authenticationManager.authenticate(
 					new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
 		} catch (BadCredentialsException e) {
-			System.out.println("failed Logged in successfully");
-
 			throw new BadCredentialsException("The specified login details are invalid!");
 		}
+		
 		UserDetails userDetails = userDetailsService.loadUserByUsername(loginRequest.getEmail());
-		jwtToken = jwtUtil.generateToken(userDetails);
-		System.out.println("TOken is " + jwtToken);
-		return new LoginResponse(jwtToken);
+		return new LoginResponse(jwtUtil.generateToken(userDetails));
 	}
 }
