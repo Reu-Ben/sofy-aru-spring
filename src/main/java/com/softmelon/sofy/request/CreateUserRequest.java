@@ -4,17 +4,18 @@ import lombok.Data;
 
 @Data
 public class CreateUserRequest {
-    String name;
 
-    String surname;
+	private String name;
 
-    String email;
+	private String surname;
 
-    String avatar;
+	private String email;
 
-    String contact;
+	private String avatar;
 
-    Long countryId;
+	private String contact;
 
-    Long roleId;
+	private Long countryId;
+
+	private Long roleId;
 }

@@ -15,8 +15,8 @@ public class OpenAPiConfiguration {
 
 	@Bean
 	public OpenAPI customizeOpenAPI() {
-		return new OpenAPI().addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
-				.components(new Components().addSecuritySchemes(securitySchemeName, new SecurityScheme()
-						.name(securitySchemeName).type(SecurityScheme.Type.HTTP).scheme("Bearer").bearerFormat("JWT")));
+		return new OpenAPI().addSecurityItem(new SecurityRequirement().addList(securitySchemeName)).components(
+				new Components().addSecuritySchemes(securitySchemeName, new SecurityScheme().name(securitySchemeName)
+						.type(SecurityScheme.Type.HTTP).scheme("Bearer ").bearerFormat("JWT")));
 	}
 }

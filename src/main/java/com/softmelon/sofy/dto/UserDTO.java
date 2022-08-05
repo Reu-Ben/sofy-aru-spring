@@ -1,12 +1,16 @@
 package com.softmelon.sofy.dto;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import javax.persistence.Lob;
+
+import org.springframework.lang.Nullable;
 
 import com.softmelon.sofy.domain.dto.AbstractDTO;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.springframework.lang.Nullable;
 
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -27,15 +31,15 @@ public class UserDTO extends AbstractDTO {
 
 	@Lob
 	private String avatar;
-	
+
 	private CountryDTO country;
 
-	private RoleDTO authority;
+	private Set<RoleDTO> authority = new HashSet<>();
 
 	private UserInformationDTO userInformation;
 
 	private String resetPasswordToken;
-	
+
 	private Boolean isActive;
 
 	private Boolean isCredentialsNonExpired;
@@ -43,5 +47,5 @@ public class UserDTO extends AbstractDTO {
 	private Boolean isAccountNonExpired;
 
 	private Boolean isAccountNonLocked;
-	
+
 }
