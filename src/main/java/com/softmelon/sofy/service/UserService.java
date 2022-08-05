@@ -17,13 +17,13 @@ import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
-import com.softmelon.sofy.mapper.UserMapper;
 import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.response.ListOfUsersResponse;
+import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -38,13 +38,13 @@ public class UserService extends PublicService<User, UserDTO> {
 	private UserRepository userRepository;
 
 	@Autowired
-	private UserMapper userMapper;
-
-	@Autowired
 	private CountryService countryService;
 
 	@Autowired
 	private RoleService roleService;
+
+	@Autowired
+	private RandomPasswordGenerator passwordGenerator;
 
 	@Autowired
 	private EmailService emailService;
@@ -56,7 +56,7 @@ public class UserService extends PublicService<User, UserDTO> {
 		if (user.isEmpty()) {
 			throw new UsernameNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", email));
 		}
-		return userMapper.toDTO(user.get());
+		return super.mapper.toDTO(user.get());
 	}
 
 	public UserDTO create(CreateUserRequest createUserRequest) {
@@ -64,6 +64,8 @@ public class UserService extends PublicService<User, UserDTO> {
 		if (userRepository.findByEmail(createUserRequest.getEmail()).isEmpty()) {
 			Set<RoleDTO> auth = new HashSet<>();
 			UserDTO user = new UserDTO();
+			String randomPassword = passwordGenerator.getPassword(6);
+
 			user.setName(createUserRequest.getName());
 			user.setSurname(createUserRequest.getSurname());
 			user.setEmail(createUserRequest.getEmail());
@@ -73,8 +75,11 @@ public class UserService extends PublicService<User, UserDTO> {
 			user.setCountry(countryService.read(createUserRequest.getCountryId()));
 			user.setIsAccountNonExpired(true);
 			user.setIsAccountNonLocked(true);
-			user.setIsActive(true);
-			user.setIsCredentialsNonExpired(true);
+			user.setIsActive(false);
+			user.setPassword(passwordEncoder.encode(randomPassword));
+			user.setIsCredentialsNonExpired(false);
+			emailService.send(user.getEmail(), randomPassword, "Reset password");
+			System.out.println("Random password is: " + randomPassword);
 			return super.create(user);
 		} else {
 			throw new UserExistsException();
