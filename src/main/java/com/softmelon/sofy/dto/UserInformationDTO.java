@@ -1,13 +1,11 @@
 package com.softmelon.sofy.dto;
 
-import java.util.Date;
-import java.util.List;
-
 import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.staticEnum.SexEnum;
-
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.util.Date;
 
 @Data
 @EqualsAndHashCode(callSuper = false)

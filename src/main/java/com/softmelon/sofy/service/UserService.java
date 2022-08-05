@@ -1,17 +1,5 @@
 package com.softmelon.sofy.service;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.UserExistsException;
@@ -24,9 +12,14 @@ import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.response.ListOfUsersResponse;
-import com.softmelon.sofy.response.UserInformationResponse;
-
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -50,7 +43,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	@Autowired
 	private EmailService emailService;
 
-	private final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
+	public static final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
 
 	public UserDTO findByEmail(String email) {
 		Optional<User> user = userRepository.findByEmail(email);
@@ -62,7 +55,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public UserDTO create(CreateUserRequest createUserRequest) {
 
-		if (!userRepository.findByEmail(createUserRequest.getEmail()).isPresent()) {
+		if (userRepository.findByEmail(createUserRequest.getEmail()).isEmpty()) {
 			Collection<RoleDTO> auth = new HashSet<>();
 			var user = new UserDTO();
 			user.setName(createUserRequest.getName());
@@ -131,8 +124,4 @@ public class UserService extends PublicService<User, UserDTO> {
 		super.update(user);
 	}
 
-	public UserInformationResponse getUserInformation(Long userId) {
-		UserDTO user = super.read(userId);
-		return new UserInformationResponse(user.getUserInformation());
-	}
 }
