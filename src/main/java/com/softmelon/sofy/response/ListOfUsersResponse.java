@@ -19,6 +19,8 @@ public class ListOfUsersResponse {
 	private String surname;
 
 	private Boolean status;
+	
+	private String avatar;
 
 	public ListOfUsersResponse(UserDTO user) {
 		email = user.getEmail();
@@ -26,5 +28,6 @@ public class ListOfUsersResponse {
 		name = user.getName();
 		surname = user.getSurname();
 		status = user.getIsActive();
+		avatar = user.getAvatar();
 	}
 }
