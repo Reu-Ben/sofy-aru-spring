@@ -1,13 +1,17 @@
 package com.softmelon.sofy.repository;
 
-import com.softmelon.sofy.model.Country;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
 import java.util.Optional;
 
+import org.springframework.stereotype.Repository;
+
+import com.softmelon.sofy.generics.repository.GenericRepository;
+import com.softmelon.sofy.model.Country;
+
 @Repository
-public interface CountryRepository extends JpaRepository<Country, Long> {
-    Optional<Country> findByName(String name);
-    Optional<Country> findByCode(String code);
+public interface CountryRepository extends GenericRepository<Country> {
+	
+	Optional<Country> findByName(String name);
+
+	Optional<Country> findByCode(String code);
+	
 }
