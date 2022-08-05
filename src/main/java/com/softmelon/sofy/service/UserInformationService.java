@@ -28,7 +28,6 @@ public class UserInformationService extends PublicService<UserInformation, UserI
 	}
 
 	public UserInformationDTO updateUserInformation(Long userId, UserInformationUpdateRequest updateRequest) {
-
 		UserInformationDTO userInformation = this.getUserInformation(userId);
 		userInformation.setAddress(updateRequest.getAddress());
 		userInformation.setDateOfBirth(updateRequest.getDateOfBirth());

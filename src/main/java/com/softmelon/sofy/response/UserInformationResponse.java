@@ -33,6 +33,7 @@ public class UserInformationResponse {
 		city = userInfo.getCity();
 		address = userInfo.getAddress();
 		userInfo.getGender();
+		gender = userInfo.getGender().toString();
 		//languages =  userInfo.getLanguages();
 	}
 
