@@ -1,9 +1,9 @@
 package com.softmelon.sofy.service;
 
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -63,7 +63,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	public UserDTO create(CreateUserRequest createUserRequest) {
 
 		if (!userRepository.findByEmail(createUserRequest.getEmail()).isPresent()) {
-			Collection<RoleDTO> auth = new HashSet<>();
+			Set<RoleDTO> auth = new HashSet<>();
 			var user = new UserDTO();
 			user.setName(createUserRequest.getName());
 			user.setSurname(createUserRequest.getSurname());

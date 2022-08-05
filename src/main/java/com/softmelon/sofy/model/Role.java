@@ -12,8 +12,8 @@ import lombok.EqualsAndHashCode;
 
 @Entity
 @Data
-@EqualsAndHashCode(callSuper=false)
-public class Role extends AbstractModel{
+@EqualsAndHashCode(callSuper = false)
+public class Role extends AbstractModel {
 
 	private static final long serialVersionUID = 1L;
 

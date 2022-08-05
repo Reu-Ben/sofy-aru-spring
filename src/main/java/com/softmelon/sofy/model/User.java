@@ -1,10 +1,12 @@
 package com.softmelon.sofy.model;
 
-import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -29,23 +31,23 @@ public class User extends AuditModel {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private String email;
-	
+
 	private String password;
-	
+
 	private String name;
 
 	private String surname;
-	
+
 	@Lob
 	private String avatar;
-	
+
 	@OneToOne
 	private Country country;
 
-	@ManyToMany
-	private Collection<Role> authority;
+	@ManyToMany(fetch = FetchType.EAGER)
+	private Set<Role> authority = new HashSet<>();
 
 	@OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
 	private UserInformation userInformation;
@@ -53,17 +55,16 @@ public class User extends AuditModel {
 	@Column(name = "reset_password_token")
 	private String resetPasswordToken;
 
-	@Column(columnDefinition="boolean default false")
+	@Column(columnDefinition = "boolean default false")
 	private Boolean isActive;
 
-	@Column(columnDefinition="boolean default false")
+	@Column(columnDefinition = "boolean default false")
 	private Boolean isCredentialsNonExpired;
 
-	@Column(columnDefinition="boolean default false")
+	@Column(columnDefinition = "boolean default false")
 	private Boolean isAccountNonExpired;
 
-	@Column(columnDefinition="boolean default false")
+	@Column(columnDefinition = "boolean default false")
 	private Boolean isAccountNonLocked;
-
 
 }
