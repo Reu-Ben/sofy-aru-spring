@@ -1,23 +1,25 @@
 package com.softmelon.sofy.request;
 
-import com.softmelon.sofy.staticEnum.SexEnum;
-import lombok.Data;
-
 import java.util.Date;
+import java.util.List;
+
+import com.softmelon.sofy.staticEnum.SexEnum;
+
+import lombok.Data;
 
 @Data
 public class UserInformationUpdateRequest {
-    private String contact;
+	private String contact;
 
-    private Date dateOfBirth;
+	private Date dateOfBirth;
 
-    private String postCode;
+	private String postCode;
 
-    private String city;
+	private String city;
 
-    private String address;
+	private String address;
 
-    private SexEnum gender;
+	private SexEnum gender;
 
-//    private List<Long> languagesIds;
+	private List<Long> languagesIds;
 }

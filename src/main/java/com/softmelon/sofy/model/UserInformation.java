@@ -1,11 +1,15 @@
 package com.softmelon.sofy.model;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToMany;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
@@ -40,6 +44,6 @@ public class UserInformation extends AuditModel {
 	@OneToOne
 	private User user;
 
-	//@OneToMany
-	//private List<Language> languages;
+	@ManyToMany(fetch = FetchType.EAGER)
+	private Set<Language> languages = new HashSet<>();
 }
