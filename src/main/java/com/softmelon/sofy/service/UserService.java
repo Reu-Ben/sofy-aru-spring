@@ -78,7 +78,7 @@ public class UserService extends PublicService<User, UserDTO> {
 			user.setIsActive(true);
 			user.setIsCredentialsNonExpired(true);
 
-			emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(), defaultPassword),
+			emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(), randomPassword),
 					"Here's your default password");
 
 			return super.create(user);
