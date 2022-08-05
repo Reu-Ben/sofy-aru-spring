@@ -14,11 +14,6 @@ import com.softmelon.sofy.domain.AuditModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.springframework.lang.Nullable;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
-
-import java.util.Collection;
 
 @Entity
 @Data
@@ -37,12 +32,12 @@ public class User extends AuditModel {
 	private String surname;
 
 	private String email;
+	
+	private String password;
 
 	@Lob
 	private String avatar;
-
-	private String password;
-
+	
 	@OneToOne
 	private Country country;
 
@@ -66,5 +61,6 @@ public class User extends AuditModel {
 
 	@Column(columnDefinition="boolean default false")
 	private Boolean isAccountNonLocked;
+
 
 }

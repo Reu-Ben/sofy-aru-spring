@@ -1,2 +1,2 @@
-INSERT INTO `role` VALUES (null, 'ROLE_USER')
-INSERT INTO `role` VALUES (null, 'ROLE_ADMIN')
+INSERT INTO sofy.Role VALUES (null, 'ROLE_USER');
+INSERT INTO sofy.Role VALUES (null, 'ROLE_ADMIN');

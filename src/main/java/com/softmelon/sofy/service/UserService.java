@@ -58,9 +58,8 @@ public class UserService extends PublicService<User, UserDTO> {
     @Autowired
     private EmailService emailService;
 
-
     private final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
-
+    
     public UserDTO findByEmail(String email) {
         Optional<User> user = userRepository.findByEmail(email);
         if (user.isEmpty()) {
@@ -117,6 +116,8 @@ public class UserService extends PublicService<User, UserDTO> {
         return token;
     }
 
+
+
     public String processResetPassword(String token) {
         this.getUserByResetToken(token);
 
@@ -149,7 +150,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
     public void deleteUser(Long id) {
         UserDTO user = super.read(id);
-        user.setActive(false);
+        user.setIsActive(false);
         super.update(user);
     }
 
