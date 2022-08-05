@@ -19,7 +19,7 @@ public class ListOfUsersResponse {
 	private String surname;
 
 	private Boolean status;
-	
+
 	private String avatar;
 
 	public ListOfUsersResponse(UserDTO user) {
