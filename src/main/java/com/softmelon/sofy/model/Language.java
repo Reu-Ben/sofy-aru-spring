@@ -22,4 +22,6 @@ public class Language extends AbstractModel {
 	private Long id;
 
 	private String name;
+
+	private String symbol;
 }

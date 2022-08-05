@@ -15,4 +15,6 @@ public class LanguageDTO extends AuditDTO {
 
 	private String name;
 
+	private String symbol;
+
 }
