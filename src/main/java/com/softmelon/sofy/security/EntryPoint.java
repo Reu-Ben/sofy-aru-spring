@@ -1,6 +1,7 @@
 package com.softmelon.sofy.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -16,6 +17,9 @@ import com.softmelon.sofy.security.filter.JwtFilter;
 
 @EnableWebSecurity
 public class EntryPoint extends WebSecurityConfigurerAdapter {
+
+	@Value("${enableSecurity}")
+	private Boolean enableSecurity;
 
 	@Autowired
 	private PasswordEncoder passwordEncoder;
@@ -33,9 +37,22 @@ public class EntryPoint extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		http.csrf().disable().authorizeRequests().antMatchers("/login").permitAll().anyRequest().authenticated().and()
-				.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-		http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+		if (enableSecurity) {
+			System.out.println("Security enabled ");
+			http.csrf().disable().authorizeRequests().antMatchers(ignorePaths()).permitAll().anyRequest()
+					.authenticated().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+			http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+		} else {
+			System.out.println("Security disabled ");
+
+			http.csrf().disable().authorizeRequests().antMatchers("/**").permitAll().anyRequest().authenticated();
+		}
+
+	}
+
+	private String[] ignorePaths() {
+		String paths[] = { "/login", "/swagger-ui/index.html/**", "/*" };
+		return paths;
 	}
 
 	@Bean
