@@ -1,6 +1,10 @@
 package com.softmelon.sofy.service;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +24,6 @@ import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.response.ListOfUsersResponse;
-import com.softmelon.sofy.response.UserInformationResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -60,7 +63,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 		if (userRepository.findByEmail(createUserRequest.getEmail()).isEmpty()) {
 			Set<RoleDTO> auth = new HashSet<>();
-			var user = new UserDTO();
+			UserDTO user = new UserDTO();
 			user.setName(createUserRequest.getName());
 			user.setSurname(createUserRequest.getSurname());
 			user.setEmail(createUserRequest.getEmail());
@@ -68,6 +71,10 @@ public class UserService extends PublicService<User, UserDTO> {
 			auth.add(roleService.read(createUserRequest.getRoleId()));
 			user.setAuthority(auth);
 			user.setCountry(countryService.read(createUserRequest.getCountryId()));
+			user.setIsAccountNonExpired(true);
+			user.setIsAccountNonLocked(true);
+			user.setIsActive(true);
+			user.setIsCredentialsNonExpired(true);
 			return super.create(user);
 		} else {
 			throw new UserExistsException();
