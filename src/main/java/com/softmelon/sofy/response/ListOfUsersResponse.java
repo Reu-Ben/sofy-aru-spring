@@ -22,6 +22,6 @@ public class ListOfUsersResponse {
 		role = user.getAuthority().getRole();
 		name = user.getName();
 		surname = user.getSurname();
-		status = user.isActive();
+		status = user.getIsActive();
 	}
 }

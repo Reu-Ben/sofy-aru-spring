@@ -32,12 +32,12 @@ public class User extends AuditModel {
 	private String surname;
 
 	private String email;
+	
+	private String password;
 
 	@Lob
 	private String avatar;
-
-	private String password;
-
+	
 	@OneToOne
 	private Country country;
 
@@ -50,16 +50,17 @@ public class User extends AuditModel {
 	@Column(name = "reset_password_token")
 	private String resetPasswordToken;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isActive;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isCredentialsNonExpired;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isAccountNonExpired;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isAccountNonLocked;
+
 
 }

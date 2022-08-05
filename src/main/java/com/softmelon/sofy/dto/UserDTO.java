@@ -27,21 +27,21 @@ public class UserDTO extends AbstractDTO {
 
 	@Lob
 	private String avatar;
-
-	private boolean isActive;
-
-	private boolean isCredentialsNonExpired;
-
-	private boolean isAccountNonExpired;
-
-	private boolean isAccountNonLocked;
+	
+	private CountryDTO country;
 
 	private RoleDTO authority;
-
-	private CountryDTO country;
 
 	private UserInformationDTO userInformation;
 
 	private String resetPasswordToken;
+	
+	private Boolean isActive;
 
+	private Boolean isCredentialsNonExpired;
+
+	private Boolean isAccountNonExpired;
+
+	private Boolean isAccountNonLocked;
+	
 }
