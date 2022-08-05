@@ -16,8 +16,6 @@ public class UserDetailsImplementatation implements UserDetails {
 	private UserDTO user;
 
 	public UserDetailsImplementatation(UserDTO user) {
-
-		System.out.println("We are in the user details implementation" + user.toString());
 		this.user = user;
 	}
 
