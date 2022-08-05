@@ -3,7 +3,6 @@ package com.softmelon.sofy.model;
 import java.util.HashSet;
 import java.util.Set;
 
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -48,9 +47,6 @@ public class User extends AuditModel {
 
 	@ManyToMany(fetch = FetchType.EAGER)
 	private Set<Role> authority = new HashSet<>();
-
-	@OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-	private UserInformation userInformation;
 
 	@Column(name = "reset_password_token")
 	private String resetPasswordToken;

@@ -1,13 +1,11 @@
 package com.softmelon.sofy.model;
 
 import java.util.Date;
-import java.util.List;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
@@ -29,7 +27,7 @@ public class UserInformation extends AuditModel {
 
 	private String contact;
 
-	private Date datOfBirth;
+	private Date dateOfBirth;
 
 	private String postCode;
 
@@ -42,6 +40,6 @@ public class UserInformation extends AuditModel {
 	@OneToOne
 	private User user;
 
-	@OneToMany
-	private List<Language> languages;
+	//@OneToMany
+	//private List<Language> languages;
 }

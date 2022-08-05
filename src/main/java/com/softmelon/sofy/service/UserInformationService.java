@@ -1,15 +1,16 @@
 package com.softmelon.sofy.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.dto.UserInformationDTO;
+import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.UserInformation;
 import com.softmelon.sofy.repository.UserInformationRepository;
 import com.softmelon.sofy.request.UserInformationUpdateRequest;
-import com.softmelon.sofy.response.UserInformationResponse;
 
 @Service
 public class UserInformationService extends PublicService<UserInformation, UserInformationDTO> {
@@ -17,28 +18,23 @@ public class UserInformationService extends PublicService<UserInformation, UserI
 	@Autowired
 	private UserInformationRepository userInformationRepository;
 
-	@Autowired
-	private UserService userService;
+	public UserInformationDTO getUserInformation(Long userId) {
 
-	public UserInformationResponse getUserInformation(Long userId) {
-
-		UserInformation user = userInformationRepository.findByUserId(userId);
-		System.out.println("\n \n \n " + user.toString());
-
-		return new UserInformationResponse(null);
+		Optional<UserInformation> user = userInformationRepository.findByUserId(userId);
+		if (user.isPresent())
+			return super.mapper.toDTO(user.get());
+		else
+			throw new ResourceNotFoundException("The specified id isn't present in the database");
 	}
 
 	public UserInformationDTO updateUserInformation(Long userId, UserInformationUpdateRequest updateRequest) {
 
-		UserDTO user = userService.read(userId);
-
-		UserInformationDTO userInformation = user.getUserInformation();
+		UserInformationDTO userInformation = this.getUserInformation(userId);
 		userInformation.setAddress(updateRequest.getAddress());
 		userInformation.setDateOfBirth(updateRequest.getDateOfBirth());
 		userInformation.setCity(updateRequest.getCity());
 		userInformation.setPostCode(updateRequest.getPostCode());
 		userInformation.setGender(updateRequest.getGender());
-
 		return super.update(userInformation);
 	}
 }

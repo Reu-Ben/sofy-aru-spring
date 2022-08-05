@@ -35,9 +35,7 @@ public class UserDTO extends AbstractDTO {
 	private CountryDTO country;
 
 	private Set<RoleDTO> authority = new HashSet<>();
-
-	private UserInformationDTO userInformation;
-
+	
 	private String resetPasswordToken;
 
 	private Boolean isActive;
