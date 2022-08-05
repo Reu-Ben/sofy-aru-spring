@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.UserInformationUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.response.UserAccountDetailsResponse;
 import com.softmelon.sofy.response.UserInformationResponse;
 import com.softmelon.sofy.service.UserInformationService;
 import com.softmelon.sofy.service.UserService;
@@ -49,7 +50,7 @@ public class UserController {
 
 	@GetMapping("/{id}")
 	public ResponseEntity<?> findByUserId(@PathVariable("id") Long id) {
-		return ResponseEntity.status(HttpStatus.OK).body(userService.read(id));
+		return ResponseEntity.status(HttpStatus.OK).body(new UserAccountDetailsResponse(userService.read(id)));
 	}
 
 	@GetMapping("/{userId}/user_information")
