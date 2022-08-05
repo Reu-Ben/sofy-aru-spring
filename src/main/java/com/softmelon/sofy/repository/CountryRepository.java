@@ -9,9 +9,9 @@ import com.softmelon.sofy.model.Country;
 
 @Repository
 public interface CountryRepository extends GenericRepository<Country> {
-	
+
 	Optional<Country> findByName(String name);
 
 	Optional<Country> findByCode(String code);
-	
+
 }
