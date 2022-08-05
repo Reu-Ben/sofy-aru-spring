@@ -62,12 +62,16 @@ public class UserService extends PublicService<User, UserDTO> {
 	public UserDTO create(CreateUserRequest createUserRequest) {
 
 		if (userRepository.findByEmail(createUserRequest.getEmail()).isEmpty()) {
+			String defaultPassword = "test1234";
+			var encodedPassword = passwordEncoder.encode(defaultPassword);
+
 			Set<RoleDTO> auth = new HashSet<>();
 			UserDTO user = new UserDTO();
 			user.setName(createUserRequest.getName());
 			user.setSurname(createUserRequest.getSurname());
 			user.setEmail(createUserRequest.getEmail());
 			user.setAvatar(createUserRequest.getAvatar());
+			user.setPassword(encodedPassword);
 			auth.add(roleService.read(createUserRequest.getRoleId()));
 			user.setAuthority(auth);
 			user.setCountry(countryService.read(createUserRequest.getCountryId()));
@@ -75,6 +79,10 @@ public class UserService extends PublicService<User, UserDTO> {
 			user.setIsAccountNonLocked(true);
 			user.setIsActive(true);
 			user.setIsCredentialsNonExpired(true);
+
+			emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(), defaultPassword),
+					"Here's your default password");
+
 			return super.create(user);
 		} else {
 			throw new UserExistsException();
@@ -105,13 +113,6 @@ public class UserService extends PublicService<User, UserDTO> {
 		return "Reset Password Form";
 	}
 
-	private String buildMail(String name, String link) {
-		return "<p>Hello, " + name + "</p>" + "<p>You have requested to reset your password.</p>"
-				+ "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
-				+ "\">Change my password</a></p>" + "<br>" + "<p>Ignore this email if you do remember your password, "
-				+ "or you have not made the request.</p>";
-	}
-
 	public String updatePassword(PasswordUpdateRequest passwordUpdateRequest) {
 		var userByResetToken = this.getUserByResetToken(passwordUpdateRequest.getToken());
 		var encodedPassword = passwordEncoder.encode(passwordUpdateRequest.getPassword());
@@ -132,6 +133,21 @@ public class UserService extends PublicService<User, UserDTO> {
 		UserDTO user = super.read(id);
 		user.setIsActive(false);
 		super.update(user);
+	}
+
+
+	private String buildMail(String name, String link) {
+		return "<p>Hello, " + name + "</p>"
+				+ "<p>You have requested to reset your password.</p>"
+				+ "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
+				+ "\">Change my password</a></p>" + "<br>" + "<p>Ignore this email if you do remember your password, "
+				+ "or you have not made the request.</p>";
+	}
+
+	private String buildDefaultPasswordMail(String name, String temporalPassword) {
+		return "<p>Hello, " + name + "</p>"
+				+ "<p>Here is your temporal password: <b>" + temporalPassword + "</b></p>"
+				+ "<p>Please update your password after login</p>";
 	}
 
 }
