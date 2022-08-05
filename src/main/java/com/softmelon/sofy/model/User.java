@@ -14,6 +14,11 @@ import com.softmelon.sofy.domain.AuditModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import org.springframework.lang.Nullable;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.util.Collection;
 
 @Entity
 @Data
@@ -50,16 +55,16 @@ public class User extends AuditModel {
 	@Column(name = "reset_password_token")
 	private String resetPasswordToken;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isActive;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isCredentialsNonExpired;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isAccountNonExpired;
 
-	@Column(columnDefinition = "boolean default false")
+	@Column(columnDefinition="boolean default false")
 	private Boolean isAccountNonLocked;
 
 }

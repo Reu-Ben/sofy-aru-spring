@@ -38,5 +38,10 @@ public class UserController {
 	public ResponseEntity<?> createUser(@RequestBody CreateUserRequest createUserRequest){
 		return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(createUserRequest));
 	}
+
+	@GetMapping("/{userId}/user_information")
+	public ResponseEntity<?> getUserInformation(@PathVariable("userId") Long userId) {
+		return ResponseEntity.status(HttpStatus.OK).body(userService.getUserInformation(userId));
+	}
 	
 }
