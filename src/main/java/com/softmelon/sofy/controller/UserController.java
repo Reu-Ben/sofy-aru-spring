@@ -1,5 +1,6 @@
 package com.softmelon.sofy.controller;
 
+import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.UserService;
