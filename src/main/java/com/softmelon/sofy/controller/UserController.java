@@ -36,7 +36,18 @@ public class UserController {
 	
 	@PostMapping("/create")
 	public ResponseEntity<?> createUser(@RequestBody CreateUserRequest createUserRequest){
-		return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(createUserRequest));
+		return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(createUserRequest));
+	}
+	
+	@PostMapping("/test")
+	public ResponseEntity<?> createUserDTO(@RequestBody UserDTO userDTO){
+		return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(userDTO));
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<?> findUser(@PathVariable("id") Long id){
+		UserDTO user = userService.read(id);
+		return ResponseEntity.status(HttpStatus.OK).body(user);
 	}
 	
 }

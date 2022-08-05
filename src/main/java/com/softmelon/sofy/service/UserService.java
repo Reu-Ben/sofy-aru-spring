@@ -68,7 +68,7 @@ public class UserService extends PublicService<User, UserDTO> {
 		return userMapper.toDTO(user.get());
 	}
 
-	public UserDTO create(CreateUserRequest createUserRequest) {
+	public UserDTO createUser(CreateUserRequest createUserRequest) {
 		var userExists = userRepository.findByEmail(createUserRequest.getEmail()).isPresent();
 		if (!userExists) {
 
@@ -144,7 +144,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public void deleteUser(Long id) {
 		UserDTO user = super.read(id);
-		user.setActive(false);
+		user.setIsActive(false);
 		super.update(user);
 	}
 
