@@ -1,16 +1,18 @@
 package com.softmelon.sofy.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.UserInformationUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.UserInformationService;
 import com.softmelon.sofy.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/api/v1/users")
 public class UserController {

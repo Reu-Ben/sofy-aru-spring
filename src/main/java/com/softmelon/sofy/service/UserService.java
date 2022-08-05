@@ -1,5 +1,13 @@
 package com.softmelon.sofy.service;
 
+import java.util.*;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.UserExistsException;
@@ -12,14 +20,9 @@ import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.response.ListOfUsersResponse;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
+import com.softmelon.sofy.response.UserInformationResponse;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
@@ -56,7 +59,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	public UserDTO create(CreateUserRequest createUserRequest) {
 
 		if (userRepository.findByEmail(createUserRequest.getEmail()).isEmpty()) {
-			Collection<RoleDTO> auth = new HashSet<>();
+			Set<RoleDTO> auth = new HashSet<>();
 			var user = new UserDTO();
 			user.setName(createUserRequest.getName());
 			user.setSurname(createUserRequest.getSurname());

@@ -1,6 +1,7 @@
 package com.softmelon.sofy.dto;
 
-import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 import javax.persistence.Lob;
 
@@ -33,7 +34,7 @@ public class UserDTO extends AbstractDTO {
 
 	private CountryDTO country;
 
-	private Collection<RoleDTO> authority;
+	private Set<RoleDTO> authority = new HashSet<>();
 
 	private UserInformationDTO userInformation;
 

@@ -20,11 +20,14 @@ public class ListOfUsersResponse {
 
 	private Boolean status;
 
+	private String avatar;
+
 	public ListOfUsersResponse(UserDTO user) {
 		email = user.getEmail();
 		role = user.getAuthority().stream().map(Role -> Role.getRole()).collect(Collectors.toList());
 		name = user.getName();
 		surname = user.getSurname();
 		status = user.getIsActive();
+		avatar = user.getAvatar();
 	}
 }
