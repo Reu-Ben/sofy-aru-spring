@@ -1,9 +1,13 @@
 package com.softmelon.sofy.service;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
-import com.softmelon.sofy.response.CustomResponseBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +23,7 @@ import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
+import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
 
@@ -70,13 +75,15 @@ public class UserService extends PublicService<User, UserDTO> {
 			auth.add(roleService.read(createUserRequest.getRoleId()));
 			user.setAuthority(auth);
 			user.setCountry(countryService.read(createUserRequest.getCountryId()));
+			user.setPassword(passwordEncoder.encode(randomPassword));;
 			user.setIsAccountNonExpired(true);
 			user.setIsAccountNonLocked(true);
 			user.setIsActive(true);
 			user.setIsCredentialsNonExpired(true);
+			System.out.println("USe password is " +  randomPassword);
 
-			emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(), randomPassword),
-					"Here's your default password");
+			/*emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(), randomPassword),
+					"Here's your default password");*/
 
 			return super.create(user);
 		} else {
