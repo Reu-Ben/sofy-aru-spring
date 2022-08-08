@@ -1,12 +1,9 @@
 package com.softmelon.sofy.service;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
+import com.softmelon.sofy.response.CustomResponseBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -87,7 +84,7 @@ public class UserService extends PublicService<User, UserDTO> {
 		}
 	}
 
-	public String processForgotPassword(PasswordResetRequest passwordResetRequest) {
+	public Map<Object, Object> processForgotPassword(PasswordResetRequest passwordResetRequest) {
 		String token = UUID.randomUUID().toString();
 
 		var foundUser = userRepository.findByEmail(passwordResetRequest.getEmail())
@@ -102,7 +99,7 @@ public class UserService extends PublicService<User, UserDTO> {
 		emailService.send(foundUser.getEmail(), buildMail(foundUser.getName(), link),
 				"Here's the link to reset your password");
 		log.info("New password token: {}", token);
-		return token;
+		return CustomResponseBuilder.build("reset_password_token", token);
 	}
 
 	public String processResetPassword(String token) {
@@ -111,11 +108,11 @@ public class UserService extends PublicService<User, UserDTO> {
 		return "Reset Password Form";
 	}
 
-	public String updatePassword(PasswordUpdateRequest passwordUpdateRequest) {
+	public Map<Object, Object> updatePassword(PasswordUpdateRequest passwordUpdateRequest) {
 		var userByResetToken = this.getUserByResetToken(passwordUpdateRequest.getToken());
 		var encodedPassword = passwordEncoder.encode(passwordUpdateRequest.getPassword());
 		userByResetToken.setPassword(encodedPassword);
-		return "Password Update Successful";
+		return CustomResponseBuilder.build("message", "password update successful");
 	}
 
 	private User getUserByResetToken(String token) {
