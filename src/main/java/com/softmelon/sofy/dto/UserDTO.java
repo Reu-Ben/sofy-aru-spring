@@ -35,7 +35,7 @@ public class UserDTO extends AbstractDTO {
 	private CountryDTO country;
 
 	private Set<RoleDTO> authority = new HashSet<>();
-	
+
 	private String resetPasswordToken;
 
 	private Boolean isActive;
@@ -46,4 +46,5 @@ public class UserDTO extends AbstractDTO {
 
 	private Boolean isAccountNonLocked;
 
+	private Boolean firstLogin;
 }

@@ -10,6 +10,8 @@ import lombok.Data;
 @Data
 public class ListOfUsersResponse {
 
+	private Long id;
+
 	private String email;
 
 	private List<String> role;
@@ -23,6 +25,7 @@ public class ListOfUsersResponse {
 	private String avatar;
 
 	public ListOfUsersResponse(UserDTO user) {
+		id = user.getId();
 		email = user.getEmail();
 		role = user.getAuthority().stream().map(Role -> Role.getRole()).collect(Collectors.toList());
 		name = user.getName();
