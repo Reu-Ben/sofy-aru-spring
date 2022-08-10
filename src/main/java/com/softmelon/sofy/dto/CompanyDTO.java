@@ -39,24 +39,18 @@ public class CompanyDTO extends AuditDTO {
 
 	private String email;
 
-	@OneToOne
 	private Sector sector;
 
 	private NumOfEmployeesEnum numberOfEmployees;
 
-	@OneToOne
 	private User aruReferee;
 
-	@OneToMany(mappedBy = "company")
 	private List<ProjectDTO> projects;
 
-	@OneToMany(mappedBy = "company")
 	private List<DocumentDTO> documents;
 
-	@OneToMany(mappedBy = "company")
 	private List<PersonDTO> companyReferee;
 
-	@OneToMany
 	private List<OfferDTO> offers;
 
 	// TO REVIEW

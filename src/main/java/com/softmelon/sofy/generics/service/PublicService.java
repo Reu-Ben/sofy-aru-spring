@@ -17,7 +17,7 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 	protected GenericRepository<Entity> repository;
 
 	@Autowired
-	protected IMapper<Entity, DTO> mapper;
+	protected IMapper<Entity,DTO> mapper;
 
 	@Override
 	public DTO read(Long id) throws ResourceNotFoundException {
