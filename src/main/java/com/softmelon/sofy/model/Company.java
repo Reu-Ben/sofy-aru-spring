@@ -1,10 +1,7 @@
 package com.softmelon.sofy.model;
 
-import java.util.Date;
 import java.util.List;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -29,67 +26,47 @@ public class Company extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
-	private List<Subject> subjects;
+	private String uniqueCode;
 
-	private String code;
+	private String name;
+
+	private String address;
+
+	private String webUrl;
+
+	private Boolean active;
+
+	private Boolean noTouch;
 
 	private String phone;
 
-	private String email;
+	private String notes;
 
-	private String name;
+	private String email;
 
 	@OneToOne
 	private Sector sector;
 
-	private String address;
-
 	private NumOfEmployeesEnum numberOfEmployees;
-
-	private String npa;
-
-	private String community;
 
 	@OneToOne
 	private User aruReferee;
 
-	private String note;
-
-	@Column(columnDefinition="boolean default false")
-	private Boolean isActive;
-
-	@Column(columnDefinition="boolean default false")
-	private Boolean noTouch;
-
-	private Date date;
-
-	private String Type;
-
-	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
-	private List<Relationship> relationships;
-
-	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "company")
 	private List<Project> projects;
 
-	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
-	private List<Interaction> interactions;
+	@OneToMany(mappedBy = "company")
+	private List<Document> documents;
 
-	//private Document documents;
+	@OneToMany(mappedBy = "company")
+	private List<Person> companyReferee;
 
-	public void addSubject(Subject subject) {
-		this.subjects.add(subject);
-	}
+	@OneToMany
+	private List<Offer> offers;
 
-	public void addRelationship(Relationship relationship) {
-		this.relationships.add(relationship);
-	}
+	// TO REVIEW
+	private String socialCircle;
 
-	public void addProject(Project project) {
-		this.projects.add(project);
-	}
-
-	public void addInteraction(Interaction interaction) {
-		this.interactions.add(interaction);
-	}
+	// TO REVIEW
+	private String marketingCampaign;
 }

@@ -1,7 +1,5 @@
 package com.softmelon.sofy.model;
 
-import java.util.Date;
-
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -26,19 +24,7 @@ public class Project extends AuditModel {
 	
 	private String name;
 	
-	private String description;
-	
-	private String type;
-	
-	private String state;
-	
-	private Date startDate;
-	
-	private Date endDate;
-	
 	@ManyToOne
 	private Company company;
 	
-	@ManyToOne
-	private Interaction interaction;
 }
