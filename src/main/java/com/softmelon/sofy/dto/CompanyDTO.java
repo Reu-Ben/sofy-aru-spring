@@ -1,16 +1,11 @@
 package com.softmelon.sofy.dto;
 
-import java.util.Date;
 import java.util.List;
 
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
-import com.softmelon.sofy.model.Document;
-import com.softmelon.sofy.model.Offer;
-import com.softmelon.sofy.model.Person;
-import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.model.Sector;
 import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
