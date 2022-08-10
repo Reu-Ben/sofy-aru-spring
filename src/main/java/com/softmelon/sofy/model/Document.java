@@ -26,5 +26,4 @@ public class Document extends AuditModel {
 	private String content;
 
 	private String type;
-	
 }

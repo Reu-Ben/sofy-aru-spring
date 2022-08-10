@@ -7,7 +7,6 @@ import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Candidate;
 
 @Service
-public class CandidateService extends PublicService<Candidate, CandidateDTO>{
+public class CandidateService extends PublicService<Candidate, CandidateDTO> {
 
- 
 }

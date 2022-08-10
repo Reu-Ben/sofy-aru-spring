@@ -55,8 +55,8 @@ public class Company extends AuditModel {
 	@OneToMany(mappedBy = "company")
 	private List<Project> projects;
 
-	@OneToMany(mappedBy = "company")
-	private List<Document> documents;
+	@OneToMany
+ 	private List<Document> documents;
 
 	@OneToMany(mappedBy = "company")
 	private List<Person> companyReferee;

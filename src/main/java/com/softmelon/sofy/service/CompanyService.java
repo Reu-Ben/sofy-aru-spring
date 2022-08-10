@@ -35,7 +35,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
         CompanyDTO companyDTO = super.read(companyId);
 
         var company = mapper.toEntity(companyDTO);
-
+/*
         updateRequest.forEach(
                 (change, value) -> {
                     switch (change) {
@@ -66,7 +66,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
                     }
                 }
         );
-
+*/
         return CustomResponseBuilder.build("message", "update successful");
     }
 }

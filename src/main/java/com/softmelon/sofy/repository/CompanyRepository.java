@@ -8,5 +8,4 @@ import com.softmelon.sofy.model.Company;
 @Repository
 public interface CompanyRepository extends GenericRepository<Company>{
 
-	public Company findByUsernamePippo();
 }
