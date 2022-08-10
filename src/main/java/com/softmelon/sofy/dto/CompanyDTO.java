@@ -3,8 +3,16 @@ package com.softmelon.sofy.dto;
 import java.util.Date;
 import java.util.List;
 
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
+
 import com.softmelon.sofy.domain.dto.AuditDTO;
+import com.softmelon.sofy.model.Document;
+import com.softmelon.sofy.model.Offer;
+import com.softmelon.sofy.model.Person;
+import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.model.Sector;
+import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
 
 import lombok.Data;
@@ -18,43 +26,47 @@ public class CompanyDTO extends AuditDTO {
 
 	private Long id;
 
-	private List<SubjectDTO> subjects;
-
-	private String code;
-
-	private String phone;
-
-	private String email;
+	private String uniqueCode;
 
 	private String name;
 
-	private Sector sector;
-
 	private String address;
 
-	private NumOfEmployeesEnum numberOfEmployees;
+	private String webUrl;
 
-	private String npa;
-
-	private String community;
-
-	private UserDTO aruReferee;
-
-	private String note;
-
-	private Boolean isActive;
+	private Boolean active;
 
 	private Boolean noTouch;
 
-	private Date date;
+	private String phone;
 
-	private String Type;
+	private String notes;
 
-	private List<RelationshipDTO> relationship;
+	private String email;
 
+	@OneToOne
+	private Sector sector;
+
+	private NumOfEmployeesEnum numberOfEmployees;
+
+	@OneToOne
+	private User aruReferee;
+
+	@OneToMany(mappedBy = "company")
 	private List<ProjectDTO> projects;
 
-	private List<InteractionsDTO> interactions;
+	@OneToMany(mappedBy = "company")
+	private List<DocumentDTO> documents;
 
-	//private Document documents;
+	@OneToMany(mappedBy = "company")
+	private List<PersonDTO> companyReferee;
+
+	@OneToMany
+	private List<OfferDTO> offers;
+
+	// TO REVIEW
+	private String socialCircle;
+
+	// TO REVIEW
+	private String marketingCampaign;
 }

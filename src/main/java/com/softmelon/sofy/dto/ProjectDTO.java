@@ -1,7 +1,5 @@
 package com.softmelon.sofy.dto;
 
-import java.util.Date;
-
 import com.softmelon.sofy.domain.dto.AuditDTO;
 
 import lombok.Data;
@@ -17,17 +15,5 @@ public class ProjectDTO extends AuditDTO {
 
 	private String name;
 
-	private String description;
-
-	private String type;
-
-	private String state;
-
-	private Date startDate;
-
-	private Date endDate;
-
 	private CompanyDTO company;
-
-	private InteractionsDTO interaction;
 }
