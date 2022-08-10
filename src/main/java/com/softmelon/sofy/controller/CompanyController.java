@@ -24,12 +24,12 @@ public class CompanyController {
 
     @GetMapping("")
     public ResponseEntity<?> getAllCompanies() {
-        return ResponseEntity.status(HttpStatus.OK).body(companyService.getAllCompanies());
+        return ResponseEntity.status(HttpStatus.OK).body(companyService.findAll());
     }
 
     @GetMapping("/{companyId}")
     public ResponseEntity<?> getCompany(@PathVariable("companyId") Long companyId) {
-        return ResponseEntity.status(HttpStatus.OK).body(companyService.getCompany(companyId));
+        return ResponseEntity.status(HttpStatus.OK).body(companyService.read(companyId));
     }
 
     @PatchMapping("/{companyId}")
@@ -38,7 +38,7 @@ public class CompanyController {
     }
 
     @DeleteMapping("/{companyId}")
-    public ResponseEntity<?> deleteCompany(@PathVariable("companyId") Long companyId) {
-        return ResponseEntity.status(HttpStatus.OK).body(companyService.deleteCompany(companyId));
+    public void deleteCompany(@PathVariable("companyId") Long companyId) {
+        companyService.delete(companyId);
     }
 }
