@@ -40,5 +40,5 @@ public class Project extends AuditModel {
 	private Company company;
 	
 	@ManyToOne
-	private Interactions interaction;
+	private Interaction interaction;
 }

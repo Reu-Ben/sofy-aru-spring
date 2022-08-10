@@ -30,7 +30,7 @@ public class Company extends AuditModel {
 	private Long id;
 
 	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
-	private List<Subject> subject;
+	private List<Subject> subjects;
 
 	private String code;
 
@@ -67,13 +67,29 @@ public class Company extends AuditModel {
 	private String Type;
 
 	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
-	private List<Relationship> relationship;
+	private List<Relationship> relationships;
 
 	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
 	private List<Project> projects;
 
 	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL)
-	private List<Interactions> interactions;
+	private List<Interaction> interactions;
 
 	//private Document documents;
+
+	public void addSubject(Subject subject) {
+		this.subjects.add(subject);
+	}
+
+	public void addRelationship(Relationship relationship) {
+		this.relationships.add(relationship);
+	}
+
+	public void addProject(Project project) {
+		this.projects.add(project);
+	}
+
+	public void addInteraction(Interaction interaction) {
+		this.interactions.add(interaction);
+	}
 }

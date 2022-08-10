@@ -21,7 +21,7 @@ import lombok.EqualsAndHashCode;
 @Entity
 @Data
 @EqualsAndHashCode(callSuper = false)
-public class Interactions extends AuditModel {
+public class Interaction extends AuditModel {
 
 	private static final long serialVersionUID = 1L;
 

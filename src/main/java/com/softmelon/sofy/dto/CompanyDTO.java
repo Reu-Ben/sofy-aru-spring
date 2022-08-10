@@ -18,7 +18,7 @@ public class CompanyDTO extends AuditDTO {
 
 	private Long id;
 
-	private List<SubjectDTO> subject;
+	private List<SubjectDTO> subjects;
 
 	private String code;
 
