@@ -1,16 +1,14 @@
 package com.softmelon.sofy.service;
 
+import com.softmelon.sofy.dto.CompanyDTO;
+import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.mapper.CompanyMapper;
+import com.softmelon.sofy.model.Company;
 import com.softmelon.sofy.model.Subject;
-import com.softmelon.sofy.repository.CompanyRepository;
 import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import com.softmelon.sofy.dto.CompanyDTO;
-import com.softmelon.sofy.generics.service.PublicService;
-import com.softmelon.sofy.model.Company;
 
 import java.util.List;
 import java.util.Map;
@@ -18,15 +16,10 @@ import java.util.Map;
 @Service
 public class CompanyService extends PublicService<Company, CompanyDTO> {
 
-    @Autowired
-    private CompanyRepository companyRepository;
-
-    @Autowired
-    private CompanyMapper companyMapper;
-
     public CompanyDTO create(CreateCompanyRequest request) {
 
         var company = new CompanyDTO();
+            // todo: use java beans pattern
         return super.create(company);
     }
 
@@ -40,7 +33,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
     public Map<Object, Object> updateCompany(Long companyId, Map<String, Object> updateRequest) {
         CompanyDTO companyDTO = super.read(companyId);
-        var company = companyMapper.toEntity(companyDTO);
+
+        var company = mapper.toEntity(companyDTO);
+
         updateRequest.forEach(
                 (change, value) -> {
                     switch (change) {
