@@ -30,22 +30,33 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
         return super.create(company);
     }
 
-    private List<CompanyDTO> getAllCompanies() {
+    public List<CompanyDTO> getAllCompanies() {
         return super.findAll();
     }
 
-    private CompanyDTO getCompany(Long companyId) {
+    public CompanyDTO getCompany(Long companyId) {
         return super.read(companyId);
     }
 
-    private Map<Object, Object> updateCompany(Long companyId, Map<String, Object> updateRequest) {
+    public Map<Object, Object> updateCompany(Long companyId, Map<String, Object> updateRequest) {
         CompanyDTO companyDTO = super.read(companyId);
         var company = companyMapper.toEntity(companyDTO);
         updateRequest.forEach(
                 (change, value) -> {
                     switch (change) {
-                        case "subject": company.addSubject((Subject) value); break; //todo: to be re-evaluated
-                        case "code": company.setCode((String) value); break;
+                        case "subject" -> company.addSubject((Subject) value);
+                        //todo: to be re-evaluated
+                        case "code" -> company.setCode((String) value);
+                        case "phone" -> company.setPhone((String) value);
+                        case "email" -> company.setEmail((String) value);
+                        case "name" -> company.setName((String) value);
+                        case "address" -> company.setAddress((String) value);
+                        case "npa" -> company.setNpa((String) value);
+                        case "community" -> company.setCommunity((String) value);
+                        case "note" -> company.setNote((String) value);
+                        case "isActive" -> company.setIsActive((Boolean) value);
+
+                        //todo: add more update info
                     }
                 }
         );
@@ -53,7 +64,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
         return CustomResponseBuilder.build("message", "update successful");
     }
 
-    private Map<Object, Object> deleteCompany(Long companyId) {
+    public Map<Object, Object> deleteCompany(Long companyId) {
         super.delete(companyId);
 
         return CustomResponseBuilder.build("message", "company deleted");
