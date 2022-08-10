@@ -9,6 +9,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -50,6 +51,9 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	@Autowired
 	private EmailService emailService;
+
+	@Value("${app.baseUrl}")
+	private String baseUrl;
 
 	public static final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
 
@@ -101,7 +105,7 @@ public class UserService extends PublicService<User, UserDTO> {
 		foundUser.setResetPasswordToken(token);
 		userRepository.save(foundUser);
 
-		var link = "http://localhost:8080/reset_password?token=" + token;
+		var link = baseUrl + "/reset_password?token=" + token;
 
 		emailService.send(foundUser.getEmail(), buildMail(foundUser.getName(), link),
 				"Here's the link to reset your password");
@@ -109,10 +113,8 @@ public class UserService extends PublicService<User, UserDTO> {
 		return CustomResponseBuilder.build("reset_password_token", token);
 	}
 
-	public String processResetPassword(String token) {
+	public void processResetPassword(String token) {
 		this.getUserByResetToken(token);
-
-		return "Reset Password Form";
 	}
 
 	public Map<Object, Object> updatePassword(PasswordUpdateRequest passwordUpdateRequest) {
