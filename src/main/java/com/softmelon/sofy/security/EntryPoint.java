@@ -44,10 +44,8 @@ public class EntryPoint extends WebSecurityConfigurerAdapter {
 			http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 		} else {
 			System.out.println("Security disabled ");
-
 			http.csrf().disable().authorizeRequests().antMatchers("/**").permitAll().anyRequest().authenticated();
 		}
-
 	}
 
 	private String[] ignorePaths() {
