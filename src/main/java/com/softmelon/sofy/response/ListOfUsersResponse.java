@@ -3,6 +3,7 @@ package com.softmelon.sofy.response;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
 
 import lombok.Data;
@@ -27,7 +28,7 @@ public class ListOfUsersResponse {
 	public ListOfUsersResponse(UserDTO user) {
 		id = user.getId();
 		email = user.getEmail();
-		role = user.getAuthority().stream().map(Role -> Role.getRole()).collect(Collectors.toList());
+		role = user.getAuthority().stream().map(RoleDTO::getRole).collect(Collectors.toList());
 		name = user.getName();
 		surname = user.getSurname();
 		status = user.getIsActive();

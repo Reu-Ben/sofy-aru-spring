@@ -8,8 +8,11 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import com.softmelon.sofy.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -38,9 +41,6 @@ public class UserService extends PublicService<User, UserDTO> {
 	private PasswordEncoder passwordEncoder;
 
 	@Autowired
-	private UserRepository userRepository;
-
-	@Autowired
 	private CountryService countryService;
 
 	@Autowired
@@ -58,7 +58,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	public static final String USER_NOT_FOUND_MESSAGE = "No user with %s: %s found";
 
 	public UserDTO findByEmail(String email) {
-		Optional<User> user = userRepository.findByEmail(email);
+		Optional<User> user = ((UserRepository) repository).findByEmail(email);
 		if (user.isEmpty()) {
 			throw new UsernameNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", email));
 		}
@@ -67,7 +67,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public UserDTO create(CreateUserRequest createUserRequest) {
 
-		if (userRepository.findByEmail(createUserRequest.getEmail()).isEmpty()) {
+		if (((UserRepository) repository).findByEmail(createUserRequest.getEmail()).isEmpty()) {
 			Set<RoleDTO> auth = new HashSet<>();
 			UserDTO user = new UserDTO();
 			String randomPassword = passwordGenerator.getPassword(6);
@@ -98,12 +98,12 @@ public class UserService extends PublicService<User, UserDTO> {
 	public Map<Object, Object> processForgotPassword(PasswordResetRequest passwordResetRequest) {
 		String token = UUID.randomUUID().toString();
 
-		var foundUser = userRepository.findByEmail(passwordResetRequest.getEmail())
+		var foundUser = ((UserRepository) repository).findByEmail(passwordResetRequest.getEmail())
 				.orElseThrow(() -> new UserNotFoundException(
 						String.format(USER_NOT_FOUND_MESSAGE, "email", passwordResetRequest.getEmail())));
 
 		foundUser.setResetPasswordToken(token);
-		userRepository.save(foundUser);
+		repository.save(foundUser);
 
 		var link = baseUrl + "/reset_password?token=" + token;
 
@@ -125,12 +125,13 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	private User getUserByResetToken(String token) {
-		return userRepository.findByResetPasswordToken(token)
+		return ((UserRepository) repository).findByResetPasswordToken(token)
 				.orElseThrow(() -> new UserNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", token)));
 	}
 
-	public List<ListOfUsersResponse> getAllUsers() {
-		return super.findAll().stream().map(ListOfUsersResponse::new).collect(Collectors.toList());
+	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) {
+		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
+		return repository.findAll(paging).map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
 	}
 
 	public void deleteUser(Long id) {

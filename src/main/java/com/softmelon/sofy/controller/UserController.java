@@ -32,9 +32,9 @@ public class UserController {
 	@Autowired
 	private UserInformationService userInformationService;
 
-	@GetMapping("/findAll")
-	public ResponseEntity<?> findAllUsers() {
-		return ResponseEntity.status(HttpStatus.OK).body(userService.getAllUsers());
+	@GetMapping("/findAll/{pageNo}/{pageSize}")
+	public ResponseEntity<?> findAllUsers(@PathVariable("pageNo") int pageNo, @PathVariable("pageSize") int pageSize) {
+		return ResponseEntity.status(HttpStatus.OK).body(userService.getAllUsers(pageNo, pageSize));
 	}
 
 	@DeleteMapping("/{userId}")
