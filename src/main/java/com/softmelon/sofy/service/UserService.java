@@ -1,22 +1,5 @@
 package com.softmelon.sofy.service;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
-import java.util.stream.Collectors;
-
-import com.softmelon.sofy.mapper.UserMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.UserExistsException;
@@ -30,8 +13,16 @@ import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
-
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
 
 @Service
 @Slf4j
@@ -132,6 +123,11 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) {
 		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
 		return repository.findAll(paging).map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
+	}
+
+	public List<ListOfUsersResponse> search(String query, Pageable pageable) {
+		return ((UserRepository) repository).findUserQuery(query, pageable)
+				.map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
 	}
 
 	public void deleteUser(Long id) {
