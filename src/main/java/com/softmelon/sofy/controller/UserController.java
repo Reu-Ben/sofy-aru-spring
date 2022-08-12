@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.UserInformationUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
@@ -26,7 +27,7 @@ public class UserController {
 	private UserInformationService userInformationService;
 
 	@GetMapping("/findAll/{pageNo}/{pageSize}")
-	public ResponseEntity<?> findAllUsers(@PathVariable("pageNo") int pageNo, @PathVariable("pageSize") int pageSize) {
+	public ResponseEntity<?> findAllUsers(@PathVariable("pageNo") int pageNo, @PathVariable("pageSize") int pageSize) throws PagableException   {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.getAllUsers(pageNo, pageSize));
 	}
 

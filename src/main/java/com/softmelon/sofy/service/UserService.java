@@ -2,6 +2,7 @@ package com.softmelon.sofy.service;
 
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
+import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -23,6 +24,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -120,14 +122,28 @@ public class UserService extends PublicService<User, UserDTO> {
 				.orElseThrow(() -> new UserNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", token)));
 	}
 
-	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) {
+	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {
+		validatePageNumber(pageNo, pageSize);
 		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
 		return repository.findAll(paging).map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
 	}
 
+	private void validatePageNumber(int pageNumber, int pageSize) throws PagableException {
+		if (pageNumber <= 0)
+			throw new PagableException(" zero-based page index, must not be negative.");
+
+		if (pageSize <= 0)
+			throw new PagableException("the size of the page to be returned, must be greater than 0");
+	}
+
 	public List<ListOfUsersResponse> search(String query, Pageable pageable) {
-		return ((UserRepository) repository).findUserQuery(query, pageable)
-				.map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
+		if(query != null) {
+			 return ((UserRepository) repository).findUserQuery(query, pageable)
+					.map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
+		}
+
+		return repository.findAll().stream()
+				.map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).collect(Collectors.toList());
 	}
 
 	public void deleteUser(Long id) {
@@ -136,10 +152,8 @@ public class UserService extends PublicService<User, UserDTO> {
 		super.update(user);
 	}
 
-
 	private String buildMail(String name, String link) {
-		return "<p>Hello, " + name + "</p>"
-				+ "<p>You have requested to reset your password.</p>"
+		return "<p>Hello, " + name + "</p>" + "<p>You have requested to reset your password.</p>"
 				+ "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
 				+ "\">Change my password</a></p>" + "<br>" + "<p>Ignore this email if you do remember your password, "
 				+ "or you have not made the request.</p>";
