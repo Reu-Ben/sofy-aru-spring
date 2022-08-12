@@ -6,9 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
-import com.softmelon.sofy.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
@@ -19,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
+import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -79,15 +78,18 @@ public class UserService extends PublicService<User, UserDTO> {
 			auth.add(roleService.read(createUserRequest.getRoleId()));
 			user.setAuthority(auth);
 			user.setCountry(countryService.read(createUserRequest.getCountryId()));
-			user.setPassword(passwordEncoder.encode(randomPassword));;
+			user.setPassword(passwordEncoder.encode(randomPassword));
+			;
 			user.setIsAccountNonExpired(true);
 			user.setIsAccountNonLocked(true);
 			user.setIsActive(true);
 			user.setIsCredentialsNonExpired(true);
-			System.out.println("USe password is " +  randomPassword);
+			System.out.println("USe password is " + randomPassword);
 
-			/*emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(), randomPassword),
-					"Here's your default password");*/
+			/*
+			 * emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(),
+			 * randomPassword), "Here's your default password");
+			 */
 
 			return super.create(user);
 		} else {
@@ -129,9 +131,18 @@ public class UserService extends PublicService<User, UserDTO> {
 				.orElseThrow(() -> new UserNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", token)));
 	}
 
-	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) {
+	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {
+		validatePageNumber(pageNo, pageSize);
 		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
 		return repository.findAll(paging).map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
+	}
+
+	private void validatePageNumber(int pageNumber, int pageSize) throws PagableException {
+		if (pageNumber <= 0)
+			throw new PagableException(" zero-based page index, must not be negative.");
+
+		if (pageSize <= 0)
+			throw new PagableException("the size of the page to be returned, must be greater than 0");
 	}
 
 	public void deleteUser(Long id) {
@@ -140,18 +151,15 @@ public class UserService extends PublicService<User, UserDTO> {
 		super.update(user);
 	}
 
-
 	private String buildMail(String name, String link) {
-		return "<p>Hello, " + name + "</p>"
-				+ "<p>You have requested to reset your password.</p>"
+		return "<p>Hello, " + name + "</p>" + "<p>You have requested to reset your password.</p>"
 				+ "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
 				+ "\">Change my password</a></p>" + "<br>" + "<p>Ignore this email if you do remember your password, "
 				+ "or you have not made the request.</p>";
 	}
 
 	private String buildDefaultPasswordMail(String name, String temporalPassword) {
-		return "<p>Hello, " + name + "</p>"
-				+ "<p>Here is your temporal password: <b>" + temporalPassword + "</b></p>"
+		return "<p>Hello, " + name + "</p>" + "<p>Here is your temporal password: <b>" + temporalPassword + "</b></p>"
 				+ "<p>Please update your password after login</p>";
 	}
 

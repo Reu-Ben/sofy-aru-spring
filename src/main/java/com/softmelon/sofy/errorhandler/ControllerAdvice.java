@@ -3,15 +3,16 @@ package com.softmelon.sofy.errorhandler;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.softmelon.sofy.exceptions.CountryNotFoundException;
-import com.softmelon.sofy.exceptions.UserExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.softmelon.sofy.exceptions.CountryNotFoundException;
+import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
+import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 
 @RestControllerAdvice
@@ -47,6 +48,13 @@ public class ControllerAdvice {
 
 	@ExceptionHandler(BadCredentialsException.class)
 	public ResponseEntity<?> handleBadCredentialsException(BadCredentialsException ex) {
+		Map<String, String> response = new HashMap<>();
+		response.put("message", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+	}
+
+	@ExceptionHandler(PagableException.class)
+	public ResponseEntity<?> handlePagableException(PagableException ex) {
 		Map<String, String> response = new HashMap<>();
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
