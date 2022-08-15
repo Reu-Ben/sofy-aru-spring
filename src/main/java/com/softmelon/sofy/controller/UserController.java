@@ -1,5 +1,6 @@
 package com.softmelon.sofy.controller;
 
+import com.softmelon.sofy.request.UpdateAvatarRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -65,4 +66,18 @@ public class UserController {
 										 Pageable pageable) {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.search(query, pageable));
 	}
+
+	@PatchMapping("/{userId}/upload-avatar")
+	public ResponseEntity<?> updateAvatar(@PathVariable("userId") Long userId,
+										  @RequestBody UpdateAvatarRequest updateAvatarRequest) {
+		userService.updateAvatar(userId, updateAvatarRequest);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("message", "avatar updated"));
+	}
+
+	@DeleteMapping("/{userId}/remove-avatar")
+	public ResponseEntity<?> removeAvatar(@PathVariable("userId") Long userId) {
+		userService.deleteAvatar(userId);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", "avatar removed"));
+	}
+
 }

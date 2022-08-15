@@ -11,6 +11,7 @@ import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
+import com.softmelon.sofy.request.UpdateAvatarRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
@@ -144,6 +145,18 @@ public class UserService extends PublicService<User, UserDTO> {
 
 		return repository.findAll().stream()
 				.map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).collect(Collectors.toList());
+	}
+
+	public void updateAvatar(Long userId, UpdateAvatarRequest updateAvatarRequest) {
+		UserDTO user = super.read(userId);
+		user.setAvatar(updateAvatarRequest.getAvatar());
+		super.update(user);
+	}
+
+	public void deleteAvatar(Long userId) {
+		UserDTO user = super.read(userId);
+		user.setAvatar(null);
+		super.update(user);
 	}
 
 	public void deleteUser(Long id) {
