@@ -155,7 +155,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public void deleteAvatar(Long userId) {
 		UserDTO user = super.read(userId);
-		user.setAvatar(null);
+		user.setAvatar("");
 		super.update(user);
 	}
 
