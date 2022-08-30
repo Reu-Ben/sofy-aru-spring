@@ -17,7 +17,7 @@ public class CompanyController {
     @Autowired
     private CompanyService companyService;
 
-    @PostMapping("")
+    @PostMapping()
     public ResponseEntity<?> createCompany(@RequestBody CreateCompanyRequest createCompanyRequest) {
         return ResponseEntity.status(HttpStatus.CREATED).body(companyService.create(createCompanyRequest));
     }
