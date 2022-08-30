@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@CrossOrigin("localhost:4200")
+@CrossOrigin(origins = "*")
 public class TestController {
 
 	@RequestMapping("/im/{name}")
