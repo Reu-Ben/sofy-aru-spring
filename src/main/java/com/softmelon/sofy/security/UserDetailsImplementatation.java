@@ -57,4 +57,9 @@ public class UserDetailsImplementatation implements UserDetails {
 	public boolean isEnabled() {
 		return user.getIsActive();
 	}
+	
+	public String getAvatar() {
+		return user.getAvatar();
+	}
+
 }

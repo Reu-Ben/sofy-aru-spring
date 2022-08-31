@@ -8,6 +8,8 @@ import java.util.function.Function;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.security.UserDetailsImplementatation;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -15,7 +17,6 @@ import io.jsonwebtoken.SignatureAlgorithm;
 @Service
 public class JwtUtil {
 
-	
 	private String SECRET_KEY = "secret";
 
 	public String extractUsername(String token) {
@@ -39,8 +40,12 @@ public class JwtUtil {
 		return extractExpiration(token).before(new Date());
 	}
 
-	public String generateToken(UserDetails userDetails) {
+	public String generateToken(UserDetailsImplementatation userDetails) {
 		Map<String, Object> claims = new HashMap<>();
+		claims.put("email", userDetails.getUsername());
+		claims.put("avatar", userDetails.getAvatar());
+		claims.put("emailVerified", userDetails.isEnabled());
+		claims.put("displayName", userDetails.getUsername());
 		return createToken(claims, userDetails.getUsername());
 	}
 
