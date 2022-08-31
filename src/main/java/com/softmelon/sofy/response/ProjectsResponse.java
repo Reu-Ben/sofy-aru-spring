@@ -2,6 +2,8 @@ package com.softmelon.sofy.response;
 
 import java.util.List;
 
+import com.softmelon.sofy.dto.ProjectDTO;
+
 import lombok.Data;
 
 @Data
@@ -22,5 +24,11 @@ public class ProjectsResponse {
 	private List<ProjectTimeLineResponse> timeLine;
 	
 	private List<ThirdPartyCostResponse> thirdPartyCosts;
+	
+	public ProjectsResponse(ProjectDTO project) {
+		System.out.println(project.getCompany());
+		//company.setId(project.getCompany().getId());
+		
+	}
 	
 }

@@ -33,7 +33,6 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 	public void delete(Long id) {
 		DTO dto = read(id);
 		delete(dto);
-
 	}
 
 	@Override

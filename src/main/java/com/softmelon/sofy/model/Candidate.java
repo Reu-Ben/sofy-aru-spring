@@ -35,5 +35,6 @@ public class Candidate extends AuditModel {
 	private Date date;
 	
 	@ManyToOne
-	private Interaction interaction;
+	private Project project;
+	 
 }

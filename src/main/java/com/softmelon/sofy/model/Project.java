@@ -1,10 +1,16 @@
 package com.softmelon.sofy.model;
 
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -13,18 +19,47 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @Entity
-@EqualsAndHashCode(callSuper=false)
+@EqualsAndHashCode(callSuper = false)
 public class Project extends AuditModel {
 
 	private static final long serialVersionUID = 1L;
 
 	@Id
-	@GeneratedValue(strategy =  GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
-	private String name;
-	
+
+	private String description;
+
+	private Date startDate;
+
+	private Date endDate;
+
+	private String hoursBudget;
+
+	@OneToOne
+	private User projectManager;
+
 	@ManyToOne
 	private Company company;
-	
+
+	@OneToOne
+	private Mandate mandate;
+
+	@OneToMany
+	private List<Candidate> candidates = new ArrayList<>();
+
+	private String notes;
+
+	private String rate;
+
+	@OneToMany
+	private List<Project> refreeProjects;
+
+	private String invoiceReferee;
+
+	@OneToMany
+	private List<ProjectTimeLine> timeLine;
+
+	private String thirdPartyCosts; // TO REVIEW
+
 }

@@ -1,6 +1,7 @@
 package com.softmelon.sofy.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -13,11 +14,7 @@ import com.softmelon.sofy.response.ProjectsResponse;
 public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	public List<ProjectsResponse> getAllProjects() {
-
-		return null;
+		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
 	}
 
-	private String test() {
-		return "work";
-	}
 }
