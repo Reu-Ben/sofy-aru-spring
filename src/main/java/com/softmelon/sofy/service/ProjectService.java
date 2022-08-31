@@ -16,4 +16,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		return null;
 	}
+
+	private String test() {
+		return "work";
+	}
 }
