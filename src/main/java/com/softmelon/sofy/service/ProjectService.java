@@ -29,7 +29,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
 	}
 
-	public void  createProject(CreateProjectRequest request) {
+	public void createProject(CreateProjectRequest request) {
 		ProjectDTO project = new ProjectDTO();
 		List<ProjectDTO> projectReferees = new ArrayList<>();
 
@@ -45,6 +45,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			projectReferees.add(super.read(id));
 		});
 		project.setRefreeProjects(projectReferees);
+		project.setThirdPartyCosts(request.getThirdPartyCosts());
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());

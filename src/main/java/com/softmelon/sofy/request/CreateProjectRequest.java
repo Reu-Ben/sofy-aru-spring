@@ -31,7 +31,9 @@ public class CreateProjectRequest {
 	private List<Long> projectReferees;
 
 	private String invoiceReferee;
-	
+
 	private ProjectChargeTypeEnum chargeType;
+
+	private String thirdPartyCosts;
 
 }
