@@ -13,7 +13,6 @@ import com.softmelon.sofy.response.LoggedUser;
 import com.softmelon.sofy.response.LoginResponse;
 import com.softmelon.sofy.security.service.UserSecurityService;
 
- 
 @RestController
 @CrossOrigin("*")
 public class AuthenticationController {
