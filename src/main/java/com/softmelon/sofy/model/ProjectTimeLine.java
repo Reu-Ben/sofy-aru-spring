@@ -28,4 +28,7 @@ public class ProjectTimeLine {
 	private String mins;
 
 	private String activityDetails;
+
+	@OneToOne
+	private Candidate candidate;
 }

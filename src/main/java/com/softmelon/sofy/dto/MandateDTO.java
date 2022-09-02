@@ -14,6 +14,4 @@ public class MandateDTO extends AuditDTO {
 	private Long id;
 
 	private String type;
-
-	private ProjectDTO project;
 }

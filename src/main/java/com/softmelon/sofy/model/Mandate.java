@@ -4,7 +4,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -23,7 +22,4 @@ public class Mandate extends AuditModel {
 	private Long id;
 
 	private String type;
-	
-	@OneToOne
-	private Project project;
 }

@@ -1,6 +1,5 @@
 package com.softmelon.sofy.model;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -46,7 +45,7 @@ public class Project extends AuditModel {
 	private Mandate mandate;
 
 	@OneToMany
-	private List<Candidate> candidates = new ArrayList<>();
+	private List<Candidate> candidates;
 
 	private String notes;
 
@@ -61,5 +60,4 @@ public class Project extends AuditModel {
 	private List<ProjectTimeLine> timeLine;
 
 	private String thirdPartyCosts; // TO REVIEW
-
 }
