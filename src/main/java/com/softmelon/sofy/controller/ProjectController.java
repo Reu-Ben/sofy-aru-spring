@@ -5,9 +5,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.softmelon.sofy.request.CreateProjectRequest;
+import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.ProjectService;
 
 @RestController
@@ -17,10 +21,15 @@ public class ProjectController {
 
 	@Autowired
 	private ProjectService projectService;
-	
+
 	@GetMapping("/findAll")
-	public ResponseEntity<?> getAllProjects(){
+	public ResponseEntity<?> getAllProjects() {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getAllProjects());
 	}
-	
+
+	@PostMapping("/create")
+	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) {
+		projectService.createProject(request);
+		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
+	}
 }

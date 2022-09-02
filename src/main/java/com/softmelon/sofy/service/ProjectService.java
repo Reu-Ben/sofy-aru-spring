@@ -1,20 +1,54 @@
 package com.softmelon.sofy.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
+import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.response.ProjectsResponse;
 
 @Service
 public class ProjectService extends PublicService<Project, ProjectDTO> {
 
+	@Autowired
+	private CompanyService companyService;
+
+	@Autowired
+	private UserService userService;
+
+	@Autowired
+	private MandateService mandateService;
+
 	public List<ProjectsResponse> getAllProjects() {
 		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
+	}
+
+	public void  createProject(CreateProjectRequest request) {
+		ProjectDTO project = new ProjectDTO();
+		List<ProjectDTO> projectReferees = new ArrayList<>();
+
+		project.setCompany(companyService.read(request.getCompanyId()));
+		project.setProjectManager(userService.read(request.getProjectManagerId()));
+		project.setDescription(request.getDescription());
+		project.setEndDate(request.getEndDate());
+		project.setStartDate(request.getStartDate());
+		project.setRate(request.getTariff());
+		project.setInvoiceReferee(request.getInvoiceReferee());
+		project.setChargeType(request.getChargeType());
+		request.getProjectReferees().forEach(id -> {
+			projectReferees.add(super.read(id));
+		});
+		project.setRefreeProjects(projectReferees);
+		project.setChargeType(request.getChargeType());
+		project.setNotes(request.getNotes());
+		project.setMandate(mandateService.read(request.getMandateId()));
+		super.create(project);
 	}
 
 }

@@ -12,6 +12,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
+import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -27,6 +28,12 @@ public class Project extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	@ManyToOne
+	private Company company;
+
+	@OneToOne
+	private Mandate mandate;
+
 	private String description;
 
 	private Date startDate;
@@ -38,15 +45,6 @@ public class Project extends AuditModel {
 	@OneToOne
 	private User projectManager;
 
-	@ManyToOne
-	private Company company;
-
-	@OneToOne
-	private Mandate mandate;
-
-	@OneToMany
-	private List<Candidate> candidates;
-
 	private String notes;
 
 	private String rate;
@@ -55,6 +53,11 @@ public class Project extends AuditModel {
 	private List<Project> refreeProjects;
 
 	private String invoiceReferee;
+
+	private ProjectChargeTypeEnum chargeType;
+
+	@OneToMany
+	private List<Candidate> candidates;
 
 	@OneToMany
 	private List<ProjectTimeLine> timeLine;
