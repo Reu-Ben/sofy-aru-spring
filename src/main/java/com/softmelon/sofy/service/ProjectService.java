@@ -46,6 +46,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		});
 		project.setRefreeProjects(projectReferees);
 		project.setChargeType(request.getChargeType());
+		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
 		project.setMandate(mandateService.read(request.getMandateId()));
 		super.create(project);
