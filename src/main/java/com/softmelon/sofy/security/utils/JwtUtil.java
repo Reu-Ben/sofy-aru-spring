@@ -43,7 +43,7 @@ public class JwtUtil {
 	public String generateToken(UserDetailsImplementatation userDetails) {
 		Map<String, Object> claims = new HashMap<>();
 		claims.put("email", userDetails.getUsername());
-		claims.put("avatar", userDetails.getAvatar());
+		//claims.put("avatar", userDetails.getAvatar());
 		claims.put("emailVerified", userDetails.isEnabled());
 		claims.put("displayName", userDetails.getUsername());
 		return createToken(claims, userDetails.getUsername());
