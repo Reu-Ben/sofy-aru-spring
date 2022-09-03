@@ -8,6 +8,7 @@ import java.util.function.Function;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.response.UserDetailsResponse;
 import com.softmelon.sofy.security.UserDetailsImplementatation;
 
 import io.jsonwebtoken.Claims;
@@ -42,10 +43,7 @@ public class JwtUtil {
 
 	public String generateToken(UserDetailsImplementatation userDetails) {
 		Map<String, Object> claims = new HashMap<>();
-		claims.put("email", userDetails.getUsername());
-		//claims.put("avatar", userDetails.getAvatar());
-		claims.put("emailVerified", userDetails.isEnabled());
-		claims.put("displayName", userDetails.getUsername());
+		claims.put("userDetails", new UserDetailsResponse(userDetails));
 		return createToken(claims, userDetails.getUsername());
 	}
 
@@ -60,4 +58,5 @@ public class JwtUtil {
 		final String username = extractUsername(token);
 		return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
 	}
+
 }

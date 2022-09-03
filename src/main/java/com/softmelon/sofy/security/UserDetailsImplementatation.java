@@ -57,9 +57,17 @@ public class UserDetailsImplementatation implements UserDetails {
 	public boolean isEnabled() {
 		return user.getIsActive();
 	}
+
+	public String getFullName() {
+		return user.getName() + " " + user.getSurname();
+	}
 	
-	public String getAvatar() {
-		return user.getAvatar();
+	public Long getId() {
+		return user.getId();
+	}
+	
+	public String getEmail() {
+		return user.getEmail();
 	}
 
 }

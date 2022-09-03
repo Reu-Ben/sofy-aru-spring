@@ -1,7 +1,6 @@
 package com.softmelon.sofy.response;
 
 import com.softmelon.sofy.dto.UserDTO;
-
 import lombok.Data;
 
 @Data

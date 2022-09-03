@@ -191,5 +191,4 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ProjectManageresResponse> getProjectManagers() {
 		return super.findAll().stream().map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
 	}
-
 }

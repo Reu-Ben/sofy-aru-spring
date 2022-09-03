@@ -7,6 +7,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
@@ -49,7 +50,7 @@ public class Project extends AuditModel {
 
 	private String rate;
 
-	@OneToMany
+	@ManyToMany
 	private List<Project> refreeProjects;
 
 	private String invoiceReferee;
