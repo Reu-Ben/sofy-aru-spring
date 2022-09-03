@@ -90,5 +90,10 @@ public class UserController {
 		userService.deleteAvatar(userId);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", "avatar removed"));
 	}
-
+	
+	@GetMapping("/project-managers")
+	public ResponseEntity<?> getAllProjectManagers(){
+		return ResponseEntity.status(HttpStatus.OK).body(userService.getProjectManagers());
+	}
+ 
 }

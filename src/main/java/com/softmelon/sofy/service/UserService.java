@@ -1,5 +1,21 @@
 package com.softmelon.sofy.service;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.PagableException;
@@ -14,18 +30,10 @@ import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.request.UpdateAvatarRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.ListOfUsersResponse;
+import com.softmelon.sofy.response.ProjectManageresResponse;
 import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
@@ -73,15 +81,18 @@ public class UserService extends PublicService<User, UserDTO> {
 			auth.add(roleService.read(createUserRequest.getRoleId()));
 			user.setAuthority(auth);
 			user.setCountry(countryService.read(createUserRequest.getCountryId()));
-			user.setPassword(passwordEncoder.encode(randomPassword));;
+			user.setPassword(passwordEncoder.encode(randomPassword));
+			;
 			user.setIsAccountNonExpired(true);
 			user.setIsAccountNonLocked(true);
 			user.setIsActive(true);
 			user.setIsCredentialsNonExpired(true);
-			System.out.println("USe password is " +  randomPassword);
+			System.out.println("USe password is " + randomPassword);
 
-			/*emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(), randomPassword),
-					"Here's your default password");*/
+			/*
+			 * emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(),
+			 * randomPassword), "Here's your default password");
+			 */
 
 			return super.create(user);
 		} else {
@@ -138,13 +149,13 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	public List<ListOfUsersResponse> search(String query, Pageable pageable) {
-		if(query != null) {
-			 return ((UserRepository) repository).findUserQuery(query, pageable)
-					.map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
+		if (query != null) {
+			return ((UserRepository) repository).findUserQuery(query, pageable).map(user -> mapper.toDTO(user))
+					.map(ListOfUsersResponse::new).toList();
 		}
 
-		return repository.findAll().stream()
-				.map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).collect(Collectors.toList());
+		return repository.findAll().stream().map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new)
+				.collect(Collectors.toList());
 	}
 
 	public void updateAvatar(Long userId, UpdateAvatarRequest updateAvatarRequest) {
@@ -173,9 +184,12 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	private String buildDefaultPasswordMail(String name, String temporalPassword) {
-		return "<p>Hello, " + name + "</p>"
-				+ "<p>Here is your temporal password: <b>" + temporalPassword + "</b></p>"
+		return "<p>Hello, " + name + "</p>" + "<p>Here is your temporal password: <b>" + temporalPassword + "</b></p>"
 				+ "<p>Please update your password after login</p>";
+	}
+
+	public List<ProjectManageresResponse> getProjectManagers() {
+		return super.findAll().stream().map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
 	}
 
 }
