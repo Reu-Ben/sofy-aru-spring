@@ -10,12 +10,12 @@ public class CorsConfiguration {
 
 	@Bean
 	public WebMvcConfigurer corsConfigurer() {
-		System.out.println("CORS BEAN INITIALIZED");
 		return new WebMvcConfigurer() {
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
 				registry.addMapping("/**").allowedHeaders("*").allowedOrigins("*").allowCredentials(false)
 						.allowedMethods("*");
+				System.out.println("CORS BEAN INITIALIZED");
 			}
 		};
 	}
