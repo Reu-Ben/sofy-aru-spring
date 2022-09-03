@@ -22,6 +22,7 @@ import com.softmelon.sofy.request.UpdateAvatarRequest;
 import com.softmelon.sofy.request.UserInformationUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.UserAccountDetailsResponse;
+import com.softmelon.sofy.response.UserAvatarResponse;
 import com.softmelon.sofy.response.UserInformationResponse;
 import com.softmelon.sofy.service.UserInformationService;
 import com.softmelon.sofy.service.UserService;
@@ -90,10 +91,15 @@ public class UserController {
 		userService.deleteAvatar(userId);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", "avatar removed"));
 	}
-	
+
 	@GetMapping("/project-managers")
-	public ResponseEntity<?> getAllProjectManagers(){
+	public ResponseEntity<?> getAllProjectManagers() {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.getProjectManagers());
 	}
- 
+
+	@GetMapping("/{userId}/avatar")
+	public ResponseEntity<?> getAvatar(@PathVariable("userId") Long userId) {
+		return ResponseEntity.status(HttpStatus.OK).body(new UserAvatarResponse(userService.read(userId).getAvatar()));
+	}
+
 }

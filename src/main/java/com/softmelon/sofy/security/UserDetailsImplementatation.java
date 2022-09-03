@@ -61,13 +61,17 @@ public class UserDetailsImplementatation implements UserDetails {
 	public String getFullName() {
 		return user.getName() + " " + user.getSurname();
 	}
-	
+
 	public Long getId() {
 		return user.getId();
 	}
-	
+
 	public String getEmail() {
 		return user.getEmail();
+	}
+
+	public String getAvatar() {
+		return user.getAvatar();
 	}
 
 }

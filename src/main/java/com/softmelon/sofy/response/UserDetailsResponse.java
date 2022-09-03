@@ -20,12 +20,14 @@ public class UserDetailsResponse {
 
 	private Boolean isActive;
 
+	private String avatar;
+
 	public UserDetailsResponse(UserDetailsImplementatation user) {
-		this.roles = user.getAuthorities().stream().map(role -> new UserRolesResponse(role.getAuthority()))
+		roles = user.getAuthorities().stream().map(role -> new UserRolesResponse(role.getAuthority()))
 				.collect(Collectors.toList());
 		email = user.getEmail();
 		uId = user.getId();
 		displayName = user.getFullName();
 		isActive = user.isEnabled();
-	}
+ 	}
 }
