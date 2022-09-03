@@ -5,9 +5,9 @@ import lombok.Data;
 @Data
 public class RatesResponse {
 	
-	private String rate;
+	private String type;
 
 	public RatesResponse(String rate) {
-		this.rate = rate;
+		this.type = rate;
 	}
 }
