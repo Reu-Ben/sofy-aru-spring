@@ -1,0 +1,11 @@
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('1','test_owenr', 'test_name');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('2','test_owenr1', 'test_name1');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('3','test_owenr2', 'test_name2');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('4','test_owenr3', 'test_name3');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('5','test_owenr4', 'test_name4');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('6','test_owenr5', 'test_name5');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('7','test_owenr6', 'test_name6');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('8','test_owenr7', 'test_name7');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('9','test_owenr8', 'test_name8');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('10','test_owenr9', 'test_name9');
+INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('11','test_owenr10', 'test_name10');

@@ -24,9 +24,9 @@ public class Candidate extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	private String Name;
+	private String name;
 
-	private String Surname;
+	private String surname;
 
 	private String code;
 

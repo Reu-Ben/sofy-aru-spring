@@ -1,0 +1,11 @@
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('1','test_owner1', 'test_name1', 'test_surname1', 'test_code1', '2023-02-02', 'test_note1', '1');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('2','test_owner2', 'test_name2', 'test_surname2', 'test_code2', '2023-02-02', 'test_note2', '2');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('3','test_owner3', 'test_name3', 'test_surname3', 'test_code3', '2023-02-02', 'test_note3', '3');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('4','test_owner4', 'test_name4', 'test_surname4', 'test_code4', '2023-02-02', 'test_note4', '4');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('5','test_owner5', 'test_name5', 'test_surname5', 'test_code5', '2023-02-02', 'test_note5', '5');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('6','test_owner6', 'test_name6', 'test_surname6', 'test_code6', '2023-02-02', 'test_note6', '6');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('7','test_owner7', 'test_name7', 'test_surname7', 'test_code7', '2023-02-02', 'test_note7', '7');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('8','test_owner8', 'test_name8', 'test_surname8', 'test_code8', '2023-02-02', 'test_note8', '8');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('9','test_owner9', 'test_name9', 'test_surname9', 'test_code9', '2023-02-02', 'test_note9', '9');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('10','test_owner10', 'test_name10', 'test_surname10', 'test_code10', '2023-02-02', 'test_note10', '10');
+INSERT IGNORE INTO sofy.Candidate (`id`,`owner`, `name`, `surname`, `code`, `date`, `note`, `project_id`) VALUES ('11','test_owner11', 'test_name11', 'test_surname11', 'test_code11', '2023-02-02', 'test_note11', '11');
