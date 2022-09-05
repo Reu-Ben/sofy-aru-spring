@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,5 +32,10 @@ public class ProjectController {
 	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) {
 		projectService.createProject(request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
+	}
+	
+	@GetMapping("/{project_id}/related")
+	public ResponseEntity<?> readProjectById(@PathVariable("project_id") Long project_id){
+		return ResponseEntity.ok(projectService.getProjectRelate(project_id));
 	}
 }

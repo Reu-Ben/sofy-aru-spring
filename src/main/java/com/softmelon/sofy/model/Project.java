@@ -34,6 +34,8 @@ public class Project extends AuditModel {
 
 	@OneToOne
 	private Mandate mandate;
+	
+	private String name;
 
 	private String description;
 

@@ -20,6 +20,8 @@ public class ProjectDTO extends AuditDTO {
 	private CompanyDTO company;
 
 	private MandateDTO mandate;
+	
+	private String name;
 
 	private String description;
 

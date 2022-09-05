@@ -11,6 +11,7 @@ import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.request.CreateProjectRequest;
+import com.softmelon.sofy.response.ProjectRelatedResponse;
 import com.softmelon.sofy.response.ProjectsResponse;
 
 @Service
@@ -27,6 +28,13 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	public List<ProjectsResponse> getAllProjects() {
 		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
+	}
+
+	public List<ProjectRelatedResponse> getProjectRelate(Long id) {
+		return super.read(id).getRefreeProjects()
+				.stream()
+				.map(project -> new ProjectRelatedResponse(project))
+				.collect(Collectors.toList());
 	}
 
 	public void createProject(CreateProjectRequest request) {
