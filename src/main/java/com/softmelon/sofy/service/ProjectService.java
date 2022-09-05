@@ -11,6 +11,7 @@ import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.request.CreateProjectRequest;
+import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ProjectRelatedResponse;
 import com.softmelon.sofy.response.ProjectsResponse;
 
@@ -31,16 +32,13 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public List<ProjectRelatedResponse> getProjectRelate(Long id) {
-		return super.read(id).getRefreeProjects()
-				.stream()
-				.map(project -> new ProjectRelatedResponse(project))
+		return super.read(id).getRefreeProjects().stream().map(project -> new ProjectRelatedResponse(project))
 				.collect(Collectors.toList());
 	}
 
 	public void createProject(CreateProjectRequest request) {
 		ProjectDTO project = new ProjectDTO();
 		List<ProjectDTO> projectReferees = new ArrayList<>();
-
 		project.setCompany(companyService.read(request.getCompanyId()));
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
 		project.setDescription(request.getDescription());
@@ -58,7 +56,13 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
 		project.setMandate(mandateService.read(request.getMandateId()));
+		project.setName(request.getName());
 		super.create(project);
+	}
+
+	public List<ListOfProjectsResponse> getListOfprojects() {
+		return super.findAll().stream().map(project -> new ListOfProjectsResponse(project))
+				.collect(Collectors.toList());
 	}
 
 }

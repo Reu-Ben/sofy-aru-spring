@@ -36,4 +36,6 @@ public class CreateProjectRequest {
 
 	private String thirdPartyCosts;
 
+	private String name;
+
 }

@@ -33,9 +33,15 @@ public class ProjectController {
 		projectService.createProject(request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
 	}
-	
+
 	@GetMapping("/{project_id}/related")
-	public ResponseEntity<?> readProjectById(@PathVariable("project_id") Long project_id){
+	public ResponseEntity<?> readProjectById(@PathVariable("project_id") Long project_id) {
 		return ResponseEntity.ok(projectService.getProjectRelate(project_id));
 	}
+
+	@GetMapping("/list-of-projects")
+	public ResponseEntity<?> findAllProjectsList() {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getListOfprojects());
+	}
+
 }
