@@ -14,6 +14,7 @@ import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
+import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -67,4 +68,6 @@ public class Project extends AuditModel {
 
 	@OneToMany
 	private List<ThirdPartyCosts> thirdPartyCosts;
+
+	private ProjectStateEnum state;
 }

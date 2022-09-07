@@ -15,10 +15,18 @@ public class ProjectCardsResponse {
 
 	private Integer numberOfCandidates;
 
+	private Integer timeFrames;
+
+	private String projectManager;
+
+	private String state;
+
 	public ProjectCardsResponse(ProjectDTO project) {
 		companyName = project.getCompany().getName();
 		projectName = project.getName();
 		description = project.getDescription();
 		numberOfCandidates = project.getCandidates().size();
+		state = project.getState().toString();
+		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 	}
 }

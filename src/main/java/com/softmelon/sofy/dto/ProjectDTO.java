@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
+import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -48,4 +49,7 @@ public class ProjectDTO extends AuditDTO {
 	private List<ProjectTimeLineDTO> timeLine;
 
 	private List<ThirdPartyCostsDTO> thirdPartyCosts;
+
+	private ProjectStateEnum state;
+
 }

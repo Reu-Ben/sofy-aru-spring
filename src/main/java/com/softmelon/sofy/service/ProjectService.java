@@ -15,6 +15,7 @@ import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectRelatedResponse;
 import com.softmelon.sofy.response.ProjectsResponse;
+import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
 @Service
 public class ProjectService extends PublicService<Project, ProjectDTO> {
@@ -51,6 +52,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		request.getProjectReferees().forEach(id -> {
 			projectReferees.add(super.read(id));
 		});
+		project.setState(ProjectStateEnum.NON_DEFINITO); 
 		project.setRefreeProjects(projectReferees);
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
