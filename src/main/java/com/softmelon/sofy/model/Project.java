@@ -34,7 +34,7 @@ public class Project extends AuditModel {
 
 	@OneToOne
 	private Mandate mandate;
-	
+
 	private String name;
 
 	private String description;
@@ -65,5 +65,6 @@ public class Project extends AuditModel {
 	@OneToMany
 	private List<ProjectTimeLine> timeLine;
 
-	private String thirdPartyCosts; // TO REVIEW
+	@OneToMany
+	private List<ThirdPartyCosts> thirdPartyCosts;
 }

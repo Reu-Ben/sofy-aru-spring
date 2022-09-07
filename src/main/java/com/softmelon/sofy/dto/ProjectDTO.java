@@ -20,7 +20,7 @@ public class ProjectDTO extends AuditDTO {
 	private CompanyDTO company;
 
 	private MandateDTO mandate;
-	
+
 	private String name;
 
 	private String description;
@@ -47,5 +47,5 @@ public class ProjectDTO extends AuditDTO {
 
 	private List<ProjectTimeLineDTO> timeLine;
 
-	private String thirdPartyCosts; // TO REVIEW
+	private List<ThirdPartyCostsDTO> thirdPartyCosts;
 }

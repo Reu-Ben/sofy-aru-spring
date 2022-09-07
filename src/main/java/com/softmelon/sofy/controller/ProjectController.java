@@ -44,4 +44,9 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getListOfprojects());
 	}
 
+	@GetMapping("/findAll-project-cards")
+	public ResponseEntity<?> getProjectCards() {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCards());
+	}
+
 }

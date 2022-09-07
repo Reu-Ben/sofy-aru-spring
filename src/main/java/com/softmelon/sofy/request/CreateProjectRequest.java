@@ -12,6 +12,8 @@ public class CreateProjectRequest {
 
 	private Long companyId;
 
+	private String name;
+
 	private Long mandateId;
 
 	private String description;
@@ -33,9 +35,5 @@ public class CreateProjectRequest {
 	private String invoiceReferee;
 
 	private ProjectChargeTypeEnum chargeType;
-
-	private String thirdPartyCosts;
-
-	private String name;
 
 }

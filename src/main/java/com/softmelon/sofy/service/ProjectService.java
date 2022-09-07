@@ -12,6 +12,7 @@ import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
+import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectRelatedResponse;
 import com.softmelon.sofy.response.ProjectsResponse;
 
@@ -51,7 +52,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			projectReferees.add(super.read(id));
 		});
 		project.setRefreeProjects(projectReferees);
-		project.setThirdPartyCosts(request.getThirdPartyCosts());
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
@@ -65,4 +65,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				.collect(Collectors.toList());
 	}
 
+	public List<ProjectCardsResponse> getProjectCards() {
+		return super.findAll().stream().map(project -> new ProjectCardsResponse(project)).collect(Collectors.toList());
+	}
 }

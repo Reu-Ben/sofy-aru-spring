@@ -12,7 +12,7 @@ public class ProjectsResponse {
 
 	private CompanyListResponse company;
 
-	private ProjectTypeResponse type; // TO review
+	private ProjectTypeResponse type;
 
 	private String description;
 
@@ -34,10 +34,8 @@ public class ProjectsResponse {
 				.collect(Collectors.toList());
 		timeLine = project.getTimeLine().stream().map(timeLine -> new ProjectTimeLineResponse(timeLine))
 				.collect(Collectors.toList());
-		thirdPartyCosts = project.getThirdPartyCosts();
+		// thirdPartyCosts = project.getThirdPartyCosts();
 		state = true;
-		System.out.println("The type of project is : " + project.getMandate());
 		// type = new ProjectTypeResponse(project.getTimeLine())
 	}
-
 }
