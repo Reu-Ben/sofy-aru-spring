@@ -52,4 +52,6 @@ public class ProjectDTO extends AuditDTO {
 
 	private ProjectStateEnum state;
 
+	private BusinessLineDTO businessline;
+
 }

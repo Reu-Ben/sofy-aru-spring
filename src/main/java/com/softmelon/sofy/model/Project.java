@@ -70,4 +70,7 @@ public class Project extends AuditModel {
 	private List<ThirdPartyCosts> thirdPartyCosts;
 
 	private ProjectStateEnum state;
+
+	@OneToOne
+	private BusinessLine businessline;
 }
