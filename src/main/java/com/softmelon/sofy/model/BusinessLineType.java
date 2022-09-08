@@ -6,6 +6,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
 
 import com.softmelon.sofy.domain.AuditModel;
@@ -26,6 +27,7 @@ public class BusinessLineType extends AuditModel {
 
 	private String type;
 
-	@OneToMany(mappedBy = "type")
+	@OneToMany
+	@JoinColumn(name = "businessLineType_id")
 	private List<BusinessLine> businessLine;
 }

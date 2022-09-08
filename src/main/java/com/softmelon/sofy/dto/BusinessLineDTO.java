@@ -15,5 +15,4 @@ public class BusinessLineDTO extends AuditDTO {
 
 	private String businessLine;
 
-	private BusinessLineTypeDTO type;
 }

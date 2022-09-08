@@ -4,7 +4,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.ManyToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -24,6 +23,5 @@ public class BusinessLine extends AuditModel {
 
 	private String businessLine;
 
-	@ManyToOne
-	private BusinessLineType type;
+
 }
