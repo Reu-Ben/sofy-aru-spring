@@ -29,7 +29,7 @@ public class ProjectController {
 	}
 
 	@PostMapping("/create")
-	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) {
+	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) throws Exception {
 		projectService.createProject(request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
 	}

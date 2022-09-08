@@ -27,7 +27,7 @@ public class ProjectsResponse {
 	private String thirdPartyCosts;
 
 	public ProjectsResponse(ProjectDTO project) {
-	//	company = new CompanyListResponse(project.getCompany());
+		// company = new CompanyListResponse(project.getCompany());
 		description = project.getDescription();
 		projectManager = new ProjectManagerResponse(project.getProjectManager());
 		candidates = project.getCandidates().stream().map(candidate -> new CandidateResponse(candidate))

@@ -3,6 +3,8 @@ package com.softmelon.sofy.request;
 import java.util.Date;
 import java.util.List;
 
+import org.springframework.lang.Nullable;
+
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 
@@ -11,8 +13,11 @@ import lombok.Data;
 @Data
 public class CreateProjectRequest {
 
+	@Nullable
 	private Long companyId;
 
+	private Long personId;
+	
 	private String name;
 
 	private Long mandateId;

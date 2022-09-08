@@ -1,13 +1,15 @@
 package com.softmelon.sofy.model;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 
 import com.softmelon.sofy.domain.AuditModel;
-import com.softmelon.sofy.staticEnum.PersonTypeEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -27,10 +29,7 @@ public class Person extends AuditModel {
 
 	private String surname;
 
-	private String role;
+	@OneToMany
+	private Set<Project> projects = new HashSet<>();
 
-	@ManyToOne
-	private Company company;
-
-	private PersonTypeEnum type;
 }
