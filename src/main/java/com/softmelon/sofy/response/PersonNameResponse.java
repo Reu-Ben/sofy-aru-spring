@@ -11,9 +11,12 @@ public class PersonNameResponse {
 
 	private String name;
 	
+	private String surname;
+	
 	public PersonNameResponse(PersonDTO person){
 		id = person.getId();
 		name = person.getName();
+		surname = person.getSurname();
 		
 	} 
 
