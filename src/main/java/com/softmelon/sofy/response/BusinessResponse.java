@@ -9,10 +9,10 @@ public class BusinessResponse {
 
 	private Long id;
 
-	private String type;
+	private String line;
 
 	public BusinessResponse(BusinessLineDTO business) {
 		this.id = business.getId();
-		this.type = business.getBusinessLine();
+		this.line = business.getBusinessLine();
 	}
 }

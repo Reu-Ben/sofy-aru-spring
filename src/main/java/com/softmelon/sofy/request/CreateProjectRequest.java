@@ -4,6 +4,7 @@ import java.util.Date;
 import java.util.List;
 
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
+import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 
 import lombok.Data;
 
@@ -35,5 +36,7 @@ public class CreateProjectRequest {
 	private String invoiceReferee;
 
 	private ProjectChargeTypeEnum chargeType;
+
+	private ProjectOwnerTypeEnum ownerType;
 
 }

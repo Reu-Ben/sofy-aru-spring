@@ -22,7 +22,6 @@ public class ProjectCardsResponse {
 	private String state;
 
 	public ProjectCardsResponse(ProjectDTO project) {
-		companyName = project.getCompany().getName();
 		projectName = project.getName();
 		description = project.getDescription();
 		numberOfCandidates = project.getCandidates().size();

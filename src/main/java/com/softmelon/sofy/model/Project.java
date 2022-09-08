@@ -14,6 +14,7 @@ import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
+import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
 import lombok.Data;
@@ -30,12 +31,6 @@ public class Project extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@ManyToOne
-	private Company company;
-
-	@OneToOne
-	private Mandate mandate;
-
 	private String name;
 
 	private String description;
@@ -46,7 +41,7 @@ public class Project extends AuditModel {
 
 	private String hoursBudget;
 
-	@OneToOne
+	@ManyToOne
 	private User projectManager;
 
 	private String notes;
@@ -73,4 +68,6 @@ public class Project extends AuditModel {
 
 	@OneToOne
 	private BusinessLine businessline;
+	
+	private ProjectOwnerTypeEnum ownerType;
 }

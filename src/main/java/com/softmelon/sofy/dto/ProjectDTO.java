@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
+import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
 import lombok.Data;
@@ -17,10 +18,6 @@ public class ProjectDTO extends AuditDTO {
 	private static final long serialVersionUID = 1L;
 
 	private Long id;
-
-	private CompanyDTO company;
-
-	private MandateDTO mandate;
 
 	private String name;
 
@@ -53,4 +50,7 @@ public class ProjectDTO extends AuditDTO {
 	private ProjectStateEnum state;
 
 	private BusinessLineDTO businessline;
+	
+	private ProjectOwnerTypeEnum ownerType;
+
 }

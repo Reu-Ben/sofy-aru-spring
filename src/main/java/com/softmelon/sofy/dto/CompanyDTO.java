@@ -1,5 +1,8 @@
 package com.softmelon.sofy.dto;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import com.softmelon.sofy.domain.dto.AuditDTO;
 
 import lombok.Data;
@@ -14,5 +17,7 @@ public class CompanyDTO extends AuditDTO {
 	private Long id;
 
 	private String name;
+
+	private Set<ProjectDTO> projects = new HashSet<>();
 
 }
