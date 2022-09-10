@@ -17,10 +17,8 @@ public class CreateProjectRequest {
 	private Long companyId;
 
 	private Long personId;
-	
-	private String name;
 
-	private Long mandateId;
+	private String name;
 
 	private String description;
 
