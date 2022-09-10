@@ -23,7 +23,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public PersonDTO findByProjectId(Long id) {
-		return super.mapper.toDTO(personRepository.findByProjectId(id));
+		return super.mapper.toDTO(personRepository.findByProjectsId(id));
 	}
 
 }

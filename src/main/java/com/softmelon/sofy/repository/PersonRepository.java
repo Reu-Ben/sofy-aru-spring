@@ -7,6 +7,5 @@ import com.softmelon.sofy.model.Person;
 
 @Repository
 public interface PersonRepository extends GenericRepository<Person> {
-
 	Person findByProjectsId(Long id);
 }
