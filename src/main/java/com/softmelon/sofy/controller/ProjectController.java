@@ -49,4 +49,8 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCards());
 	}
 
+	@GetMapping("/{id}")
+	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.findByProjectId(id));
+	}
 }

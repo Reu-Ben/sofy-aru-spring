@@ -17,6 +17,7 @@ import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectRelatedResponse;
 import com.softmelon.sofy.response.ProjectsResponse;
+import com.softmelon.sofy.response.ReadProjectResponse;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
@@ -91,5 +92,19 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	public List<ProjectCardsResponse> getProjectCards() {
 		return super.findAll().stream().map(project -> new ProjectCardsResponse(project)).collect(Collectors.toList());
+	}
+
+	public ReadProjectResponse findByProjectId(Long id) {
+		ProjectDTO project = super.read(id);
+		PersonDTO person = null;
+		CompanyDTO company = null;
+		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
+			person = personService.findByProjectId(id);
+			return new ReadProjectResponse(project, person);
+		} else if (project.getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
+			company = companyService.findByProjectId(id);
+			return new ReadProjectResponse(project, company);
+		}
+		return null;
 	}
 }

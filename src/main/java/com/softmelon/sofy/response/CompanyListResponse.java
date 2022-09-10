@@ -15,4 +15,6 @@ public class CompanyListResponse {
 		id = company.getId();
 		name = company.getName();
 	}
+	
+
 }
