@@ -1,6 +1,7 @@
 package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -42,19 +43,27 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void createProject(CreateProjectRequest request) {
+
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
-			company.getProjects().add(this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY));
+			company.getProjects().add(
+					this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, setProjectName(company.getId())));
 			companyService.update(company);
 
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
-			person.getProjects().add(setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE));
+			person.getProjects()
+					.add(setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, setProjectName(person.getId())));
 			personService.update(person);
 		}
 	}
 
-	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner) {
+	private String setProjectName(Long entityId) {
+		Date date = new Date();
+		return date.toInstant().toString().split(".")[0] + entityId;
+	}
+
+	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner, String name) {
 		ProjectDTO project = new ProjectDTO();
 		List<ProjectDTO> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
@@ -72,8 +81,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
-		project.setName(request.getName());
 		project.setOwnerType(owner);
+		project.setName(name);
 		return super.create(project);
 	}
 
