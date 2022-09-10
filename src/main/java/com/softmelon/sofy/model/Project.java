@@ -67,7 +67,7 @@ public class Project extends AuditModel {
 	private ProjectStateEnum state;
 
 	@OneToOne
-	private BusinessLine businessline;
+	private BusinessLineType businessline;
 	
 	private ProjectOwnerTypeEnum ownerType;
 }

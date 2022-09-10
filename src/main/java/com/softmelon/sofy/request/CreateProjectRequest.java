@@ -18,6 +18,8 @@ public class CreateProjectRequest {
 
 	@Nullable
 	private Long personId;
+	
+	private Long businessLineId;
 
 	private String description;
 

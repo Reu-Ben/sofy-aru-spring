@@ -1,7 +1,6 @@
 package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -33,6 +32,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	@Autowired
 	private PersonService personService;
 
+	@Autowired
+	private BusinessLineTypeService businessLineTypeService;
+
 	public List<ProjectsResponse> getAllProjects() {
 		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
 	}
@@ -46,21 +48,16 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
-			company.getProjects().add(
-					this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, setProjectName(company.getId())));
+			String projectName = company.getName() + "-" + String.valueOf(company.getProjects().size());
+			company.getProjects().add(this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, projectName));
 			companyService.update(company);
-
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
-			person.getProjects()
-					.add(setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, setProjectName(person.getId())));
+			String projectName = person.getName() + "-" + String.valueOf(person.getProjects().size());
+
+			person.getProjects().add(setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, projectName));
 			personService.update(person);
 		}
-	}
-
-	private String setProjectName(Long entityId) {
-		Date date = new Date();
-		return date.toInstant().toString().split(".")[0] + entityId;
 	}
 
 	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner, String name) {
@@ -77,6 +74,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			projectReferees.add(super.read(id));
 		});
 		project.setState(ProjectStateEnum.NON_DEFINITO);
+		project.setBusinessline(businessLineTypeService.read(request.getBusinessLineId()));
 		project.setRefreeProjects(projectReferees);
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());

@@ -7,6 +7,8 @@ import lombok.Data;
 @Data
 public class ProjectCardsResponse {
 
+	private Long id;
+	
 	private String companyName;
 
 	private String projectName;
@@ -22,6 +24,7 @@ public class ProjectCardsResponse {
 	private String state;
 
 	public ProjectCardsResponse(ProjectDTO project) {
+		id = project.getId();
 		projectName = project.getName();
 		description = project.getDescription();
 		numberOfCandidates = project.getCandidates().size();

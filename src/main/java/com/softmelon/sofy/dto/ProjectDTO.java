@@ -49,7 +49,7 @@ public class ProjectDTO extends AuditDTO {
 
 	private ProjectStateEnum state;
 
-	private BusinessLineDTO businessline;
+	private BusinessLineTypeDTO businessline;
 	
 	private ProjectOwnerTypeEnum ownerType;
 
