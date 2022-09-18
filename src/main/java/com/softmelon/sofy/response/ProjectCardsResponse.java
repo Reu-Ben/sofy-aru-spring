@@ -8,8 +8,8 @@ import lombok.Data;
 public class ProjectCardsResponse {
 
 	private Long id;
-	
-	private String companyName;
+
+	private String ownerName;
 
 	private String projectName;
 
@@ -17,18 +17,20 @@ public class ProjectCardsResponse {
 
 	private Integer numberOfCandidates;
 
-	private Integer timeFrames;
+	private Integer thirdParties;
 
 	private String projectManager;
 
-	private String state;
+	private Boolean isActive;
 
-	public ProjectCardsResponse(ProjectDTO project) {
+	public ProjectCardsResponse(ProjectDTO project, String ownerName) {
 		id = project.getId();
+		this.ownerName = ownerName;
 		projectName = project.getName();
 		description = project.getDescription();
 		numberOfCandidates = project.getCandidates().size();
-		state = project.getState().toString();
+		isActive = project.getIsActive();
+		thirdParties = project.getThirdParties().size();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 	}
 }

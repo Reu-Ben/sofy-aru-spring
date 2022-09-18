@@ -105,7 +105,17 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public List<ProjectCardsResponse> getProjectCards() {
-		return super.findAll().stream().map(project -> new ProjectCardsResponse(project)).collect(Collectors.toList());
+		return super.findAll().stream().map(project -> new ProjectCardsResponse(project, getProjectOwnerName(project)))
+				.collect(Collectors.toList());
+	}
+
+	private String getProjectOwnerName(ProjectDTO project) {
+		if (project.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
+			return companyService.findByProjectId(project.getId()).getName();
+		} else {
+			PersonDTO person = personService.findByProjectId(project.getId());
+			return person.getName() + " " + person.getSurname();
+		}
 	}
 
 	public ReadProjectResponse findByProjectId(Long id) {
