@@ -1,7 +1,9 @@
 package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
+import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.request.CreateProjectRequest;
@@ -49,20 +52,20 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
-			String projectName = company.getName() + "-" + String.valueOf(company.getProjects().size());
-			company.getProjects().add(this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, projectName));
+			company.getProjects().add(this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY));
 			companyService.update(company);
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
-			String projectName = person.getName() + "-" + String.valueOf(person.getProjects().size());
-
-			person.getProjects().add(setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, projectName));
+			person.getProjects().add(setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE));
 			personService.update(person);
 		}
 	}
 
-	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner, String name) {
+	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner) {
+
 		ProjectDTO project = new ProjectDTO();
+		List<ThirdPartyDTO> thirdParties = new ArrayList<>();
+
 		List<ProjectDTO> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
 		project.setDescription(request.getDescription());
@@ -74,6 +77,17 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		request.getProjectReferees().forEach(id -> {
 			projectReferees.add(super.read(id));
 		});
+		request.getThirdParties().forEach(party -> {
+			ThirdPartyDTO thirdParty = new ThirdPartyDTO();
+			thirdParty.setCompany(companyService.read(party.getCompanyId()));
+			thirdParty.setNotes(party.getNotes());
+			thirdParty.setCost(party.getCost());
+			thirdParties.add(thirdParty);
+		});
+		project.setIsActive(true);
+		project.setThirdParties(thirdParties);
+		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
+		project.setProjectId(generateProjectName());
 		project.setState(ProjectStateEnum.NON_DEFINITO);
 		project.setBusinessline(businessLineTypeService.read(request.getBusinessLineId()));
 		project.setRefreeProjects(projectReferees);
@@ -81,7 +95,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
 		project.setOwnerType(owner);
-		project.setName(name);
+		project.setName(request.getName());
 		return super.create(project);
 	}
 
@@ -106,5 +120,10 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			return new ReadProjectResponse(project, company);
 		}
 		return null;
+	}
+
+	private String generateProjectName() {
+		String year = String.valueOf(Calendar.getInstance().get(Calendar.YEAR)).split("0")[1];
+		return String.format(Locale.getDefault(), year + "-" + "000%d", super.findAll().size());
 	}
 }

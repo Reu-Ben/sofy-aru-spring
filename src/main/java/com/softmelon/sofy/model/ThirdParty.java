@@ -1,7 +1,5 @@
 package com.softmelon.sofy.model;
 
-import java.util.Date;
-
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -16,7 +14,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @EqualsAndHashCode(callSuper = false)
-public class ThirdPartyCosts extends AuditModel {
+public class ThirdParty extends AuditModel {
 
 	private static final long serialVersionUID = 1L;
 
@@ -24,12 +22,11 @@ public class ThirdPartyCosts extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	private Date date;
-
 	private String cost;
 
 	private String notes;
 
 	@OneToOne
-	private Company thirdParty;
+	private Company company;
+
 }

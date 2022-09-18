@@ -18,7 +18,7 @@ public class CreateProjectRequest {
 
 	@Nullable
 	private Long personId;
-	
+
 	private Long businessLineId;
 
 	private String description;
@@ -33,6 +33,8 @@ public class CreateProjectRequest {
 
 	private String notes;
 
+	private Date predictedInvoiceDate;
+
 	private String tariff;
 
 	private List<Long> projectReferees;
@@ -42,5 +44,9 @@ public class CreateProjectRequest {
 	private ProjectChargeTypeEnum chargeType;
 
 	private ProjectOwnerTypeEnum ownerType;
+
+	private List<CreateThirdPartyRequest> thirdParties;
+
+	private String name;
 
 }

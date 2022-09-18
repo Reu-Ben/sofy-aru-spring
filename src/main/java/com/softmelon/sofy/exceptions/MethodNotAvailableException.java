@@ -1,4 +1,4 @@
-package com.softmelon.sofy.controller;
+package com.softmelon.sofy.exceptions;
 
 public class MethodNotAvailableException extends Exception {
 	

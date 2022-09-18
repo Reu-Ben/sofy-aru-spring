@@ -9,8 +9,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.softmelon.sofy.controller.MethodNotAvailableException;
 import com.softmelon.sofy.exceptions.CountryNotFoundException;
+import com.softmelon.sofy.exceptions.MethodNotAvailableException;
 import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.exceptions.UserExistsException;

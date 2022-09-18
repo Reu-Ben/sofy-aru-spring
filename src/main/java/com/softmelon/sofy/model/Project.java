@@ -3,6 +3,7 @@ package com.softmelon.sofy.model;
 import java.util.Date;
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -33,11 +34,15 @@ public class Project extends AuditModel {
 
 	private String name;
 
+	private String projectId;
+
 	private String description;
 
 	private Date startDate;
 
 	private Date endDate;
+
+	private Date predictedInvoiceDate;
 
 	private String hoursBudget;
 
@@ -61,13 +66,15 @@ public class Project extends AuditModel {
 	@OneToMany
 	private List<ProjectTimeLine> timeLine;
 
-	@OneToMany
-	private List<ThirdPartyCosts> thirdPartyCosts;
+	@OneToMany(cascade = CascadeType.ALL)
+	private List<ThirdParty> thirdParties;
 
 	private ProjectStateEnum state;
 
 	@OneToOne
 	private BusinessLineType businessline;
-	
+
 	private ProjectOwnerTypeEnum ownerType;
+
+	private Boolean isActive;
 }

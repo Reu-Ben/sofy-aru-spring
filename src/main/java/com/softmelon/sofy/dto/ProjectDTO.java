@@ -21,11 +21,15 @@ public class ProjectDTO extends AuditDTO {
 
 	private String name;
 
+	private String projectId;
+
 	private String description;
 
 	private Date startDate;
 
 	private Date endDate;
+
+	private Date predictedInvoiceDate;
 
 	private String hoursBudget;
 
@@ -45,12 +49,14 @@ public class ProjectDTO extends AuditDTO {
 
 	private List<ProjectTimeLineDTO> timeLine;
 
-	private List<ThirdPartyCostsDTO> thirdPartyCosts;
+	private List<ThirdPartyDTO> thirdParties;
 
 	private ProjectStateEnum state;
 
 	private BusinessLineTypeDTO businessline;
-	
+
 	private ProjectOwnerTypeEnum ownerType;
+
+	private Boolean isActive;
 
 }
