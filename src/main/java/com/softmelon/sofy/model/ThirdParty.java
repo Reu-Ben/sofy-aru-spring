@@ -4,6 +4,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
@@ -27,6 +28,8 @@ public class ThirdParty extends AuditModel {
 	private String notes;
 
 	@OneToOne
-	private Company company;
+	private Company party;
 
+	@ManyToOne
+	private Project project;
 }

@@ -45,6 +45,7 @@ public class CreateProjectRequest {
 
 	private ProjectOwnerTypeEnum ownerType;
 
+	@Nullable
 	private List<CreateThirdPartyRequest> thirdParties;
 
 	private String name;

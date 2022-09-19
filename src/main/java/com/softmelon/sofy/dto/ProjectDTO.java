@@ -49,7 +49,7 @@ public class ProjectDTO extends AuditDTO {
 
 	private List<ProjectTimeLineDTO> timeLine;
 
-	private List<ThirdPartyDTO> thirdParties;
+	// private List<ThirdPartyDTO> thirdParties;
 
 	private ProjectStateEnum state;
 

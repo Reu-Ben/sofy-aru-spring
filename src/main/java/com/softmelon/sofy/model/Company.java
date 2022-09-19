@@ -1,7 +1,6 @@
 package com.softmelon.sofy.model;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -28,6 +27,6 @@ public class Company extends AuditModel {
 	private String name;
 
 	@OneToMany
-	private Set<Project> projects = new HashSet<>();
+	private List<Project> projects;
 
 }

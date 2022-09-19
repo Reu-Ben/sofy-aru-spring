@@ -17,6 +17,8 @@ public class ThirdPartyDTO extends AuditDTO {
 
 	private String notes;
 
-	private CompanyDTO company;
+	private CompanyDTO party;
+
+	private ProjectDTO project;
 
 }

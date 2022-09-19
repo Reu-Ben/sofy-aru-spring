@@ -37,6 +37,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	private PersonService personService;
 
 	@Autowired
+	private ThirdPartyService thirdPartyService;
+
+	@Autowired
 	private BusinessLineTypeService businessLineTypeService;
 
 	public List<ProjectsResponse> getAllProjects() {
@@ -64,7 +67,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner) {
 
 		ProjectDTO project = new ProjectDTO();
-		List<ThirdPartyDTO> thirdParties = new ArrayList<>();
 
 		List<ProjectDTO> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
@@ -77,15 +79,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		request.getProjectReferees().forEach(id -> {
 			projectReferees.add(super.read(id));
 		});
-		request.getThirdParties().forEach(party -> {
-			ThirdPartyDTO thirdParty = new ThirdPartyDTO();
-			thirdParty.setCompany(companyService.read(party.getCompanyId()));
-			thirdParty.setNotes(party.getNotes());
-			thirdParty.setCost(party.getCost());
-			thirdParties.add(thirdParty);
-		});
+
 		project.setIsActive(true);
-		project.setThirdParties(thirdParties);
 		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
 		project.setProjectId(generateProjectName());
 		project.setState(ProjectStateEnum.NON_DEFINITO);
@@ -96,7 +91,19 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setNotes(request.getNotes());
 		project.setOwnerType(owner);
 		project.setName(request.getName());
-		return super.create(project);
+		ProjectDTO saved = super.create(project);
+		if (request.getThirdParties() != null) {
+			request.getThirdParties().forEach(party -> {
+				ThirdPartyDTO thirdParty = new ThirdPartyDTO();
+				thirdParty.setParty(companyService.read(party.getCompanyId()));
+				thirdParty.setNotes(party.getNotes());
+				thirdParty.setCost(party.getCost());
+				thirdParty.setProject(saved);
+				thirdPartyService.create(thirdParty);
+			});
+		}
+		return saved;
+
 	}
 
 	public List<ListOfProjectsResponse> getListOfprojects() {

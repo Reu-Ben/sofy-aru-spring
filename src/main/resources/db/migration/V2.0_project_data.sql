@@ -1,2 +1,0 @@
-INSERT IGNORE INTO sofy.Project (`id`,`owner`,`chargeType`, `description`, `endDate`, `hoursBudget`, `invoiceReferee`, `name`, `notes`,`ownerType`, `rate`, `startDate`, `state`, `businessline_id`, `projectManager_id`) VALUES ('1','admin', '1', 'testDesc1', '2023-02-02', '2', '2', 'test_name_project1', 'test_notes1', '1', 'test_rate1', '2023-02-02', '1', '1','1');
- 

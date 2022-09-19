@@ -52,9 +52,6 @@ public class ReadProjectResponse {
 				.collect(Collectors.toList());
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType().toString();
-		// TO REVIEW
-		// thirdPartyCosts = project.getThirdPartyCosts().stream().map( t -> new
-		// CompanyListResponse(t)).collect(Collectors.toList());
 		personId = null;
 		businessLineId = new BusinessLinesResponse(project.getBusinessline());
 	}
@@ -71,9 +68,6 @@ public class ReadProjectResponse {
 				.collect(Collectors.toList());
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType().toString();
-		// TO REVIEW
-		// thirdPartyCosts = project.getThirdPartyCosts().stream().map( t -> new
-		// CompanyListResponse(t)).collect(Collectors.toList());
 		personId = new PersonNameResponse(person);
 		businessLineId = new BusinessLinesResponse(project.getBusinessline());
 	}

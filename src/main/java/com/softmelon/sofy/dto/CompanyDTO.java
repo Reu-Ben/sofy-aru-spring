@@ -1,7 +1,6 @@
 package com.softmelon.sofy.dto;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
 
@@ -18,6 +17,6 @@ public class CompanyDTO extends AuditDTO {
 
 	private String name;
 
-	private Set<ProjectDTO> projects = new HashSet<>();
+	private List<ProjectDTO> projects;
 
 }

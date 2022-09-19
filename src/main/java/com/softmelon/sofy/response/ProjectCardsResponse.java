@@ -23,6 +23,8 @@ public class ProjectCardsResponse {
 
 	private Boolean isActive;
 
+	private String state;
+
 	public ProjectCardsResponse(ProjectDTO project, String ownerName) {
 		id = project.getId();
 		this.ownerName = ownerName;
@@ -30,7 +32,8 @@ public class ProjectCardsResponse {
 		description = project.getDescription();
 		numberOfCandidates = project.getCandidates().size();
 		isActive = project.getIsActive();
-		thirdParties = project.getThirdParties().size();
+		// thirdParties = project.getThirdParties().size();
+		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 	}
 }
