@@ -105,7 +105,8 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	private Integer getUsersProjects(Long userId) {
-		return projectRepository.findAllByProjectManagerId(userId).size();
+		return projectRepository.findAllByProjectManagerId(userId).stream()
+				.filter(project -> project.getIsActive().equals(true)).collect(Collectors.toList()).size();
 	}
 
 	public Map<Object, Object> processForgotPassword(PasswordResetRequest passwordResetRequest) {
