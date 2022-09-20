@@ -54,10 +54,21 @@ public class ProjectController {
 	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.findByProjectId(id));
 	}
-	
+
 	@PutMapping("/updateProject-state/{projectId}")
-	public ResponseEntity<?> updateProjectState(@PathVariable("projectId") Long projectId){
+	public ResponseEntity<?> updateProjectState(@PathVariable("projectId") Long projectId) {
 		projectService.updateProjectState(projectId);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+
+	@GetMapping("/active")
+	public ResponseEntity<?> activeProjects() {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectByIsActive(true));
+	}
+	
+	@GetMapping("/not-active")
+	public ResponseEntity<?> nonActiveProjects() {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectByIsActive(false));
+	}
+	
 }

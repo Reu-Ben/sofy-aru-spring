@@ -72,5 +72,8 @@ public class Project extends AuditModel {
 
 	private ProjectOwnerTypeEnum ownerType;
 
+	@OneToMany
+	private List<User> team;
+
 	private Boolean isActive;
 }

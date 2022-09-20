@@ -11,4 +11,7 @@ import com.softmelon.sofy.model.Project;
 public interface ProjectRepository extends GenericRepository<Project>{
 
 	public List<Project> findAllByProjectManagerId(Long userId);
+	
+	public List<Project> findAllByIsActive(Boolean isActive);
+
 }

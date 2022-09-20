@@ -57,4 +57,5 @@ public class ProjectDTO extends AuditDTO {
 
 	private Boolean isActive;
 
+	private List<UserDTO> team;
 }

@@ -158,4 +158,11 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public Integer findNumberOfUsersProjects(Long userId) {
 		return ((ProjectRepository) repository).findAllByProjectManagerId(userId).size();
 	}
+
+	public List<ProjectCardsResponse> getProjectByIsActive(Boolean status) {
+		return ((ProjectRepository) repository).findAllByIsActive(status).stream()
+				.map(project -> new ProjectCardsResponse(super.mapper.toDTO(project),
+						getProjectOwnerName(super.mapper.toDTO(project))))
+				.collect(Collectors.toList());
+	}
 }
