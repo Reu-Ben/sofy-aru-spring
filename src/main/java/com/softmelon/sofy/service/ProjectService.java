@@ -13,10 +13,12 @@ import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
+import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.request.CreateProjectRequest;
+import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectRelatedResponse;
@@ -165,4 +167,17 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 						getProjectOwnerName(super.mapper.toDTO(project))))
 				.collect(Collectors.toList());
 	}
+
+	public void createTeams(CreateProjectTeamMembersRequest request, Long projectId) {
+		ProjectDTO project = super.read(projectId);
+		List<UserDTO> users = project.getTeam();
+		if (!request.getUserIds().isEmpty()) {
+			request.getUserIds().forEach(id -> {
+				users.add(userService.read(id));
+			});
+			project.setTeam(users);
+			super.update(project);
+		}
+	}
+
 }

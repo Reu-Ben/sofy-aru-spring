@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreateProjectRequest;
+import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.ProjectService;
 
@@ -65,10 +66,17 @@ public class ProjectController {
 	public ResponseEntity<?> activeProjects() {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectByIsActive(true));
 	}
-	
+
 	@GetMapping("/not-active")
 	public ResponseEntity<?> nonActiveProjects() {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectByIsActive(false));
 	}
-	
+
+	@PostMapping("/teams/{id}")
+	public ResponseEntity<?> createTeam(@RequestBody CreateProjectTeamMembersRequest request,
+			@PathVariable("id") Long id) {
+		projectService.createTeams(request, id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
 }
