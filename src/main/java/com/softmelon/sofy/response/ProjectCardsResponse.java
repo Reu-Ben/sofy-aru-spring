@@ -35,7 +35,7 @@ public class ProjectCardsResponse {
 
 	private String invoiceDueDate;
 
-	public ProjectCardsResponse(ProjectDTO project, String ownerName) {
+	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates) {
 		id = project.getId();
 		projectId = project.getProjectId();
 		startDate = project.getStartDate().toGMTString().substring(0, 11);
@@ -48,5 +48,6 @@ public class ProjectCardsResponse {
 		invoiceDueDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 11);
 		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
+		this.numberOfCandidates = numberOfCandidates;
 	}
 }

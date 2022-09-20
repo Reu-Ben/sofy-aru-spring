@@ -116,8 +116,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public List<ProjectCardsResponse> getProjectCards() {
-		return super.findAll().stream().map(project -> new ProjectCardsResponse(project, getProjectOwnerName(project)))
-				.collect(Collectors.toList());
+		return super.findAll().stream().map(project -> new ProjectCardsResponse(project, getProjectOwnerName(project),
+				personService.findNumberOfPeopleOnAProject(project.getId()))).collect(Collectors.toList());
 	}
 
 	private String getProjectOwnerName(ProjectDTO project) {
@@ -165,7 +165,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public List<ProjectCardsResponse> getProjectByIsActive(Boolean status) {
 		return ((ProjectRepository) repository).findAllByIsActive(status).stream()
 				.map(project -> new ProjectCardsResponse(super.mapper.toDTO(project),
-						getProjectOwnerName(super.mapper.toDTO(project))))
+						getProjectOwnerName(super.mapper.toDTO(project)),
+						personService.findNumberOfPeopleOnAProject(project.getId())))
 				.collect(Collectors.toList());
 	}
 
@@ -193,7 +194,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void createProjectCandidates(Long projectId, CreateProjectTeamMembersRequest request) {
-		
+
 		request.getUserIds().forEach(id -> {
 			List<ProjectDTO> projects = null;
 			PersonDTO person = personService.read(id);
