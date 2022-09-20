@@ -211,4 +211,10 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				.collect(Collectors.toList());
 	}
 
+	public void removeCandidateFromAProject(Long projectId, Long candidateId) {
+		PersonDTO person = personService.read(candidateId);
+		person.getCandidatedProjects().removeIf(project -> project.getId().equals(projectId));
+		personService.update(person);
+	}
+
 }

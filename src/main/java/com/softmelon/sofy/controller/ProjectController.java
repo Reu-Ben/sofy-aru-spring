@@ -103,4 +103,11 @@ public class ProjectController {
 	public ResponseEntity<?> getProjectCandidates(@PathVariable("projectId") Long projectId) {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCandidates(projectId));
 	}
+
+	@DeleteMapping("/project-candidates/{projectId}/{candidateId}")
+	public ResponseEntity<?> getProjectCandidates(@PathVariable("projectId") Long projectId,
+			@PathVariable("candidateId") Long candidateId) {
+		projectService.removeCandidateFromAProject(projectId, candidateId);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
 }
