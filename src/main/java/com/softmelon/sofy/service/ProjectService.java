@@ -15,6 +15,7 @@ import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
+import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
@@ -142,5 +143,19 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	private String generateProjectName() {
 		String year = String.valueOf(Calendar.getInstance().get(Calendar.YEAR)).split("0")[1];
 		return String.format(Locale.getDefault(), year + "-" + "000%d", super.findAll().size());
+	}
+
+	public void updateProjectState(Long projectId) {
+		ProjectDTO project = super.read(projectId);
+		if (project.getIsActive()) {
+			project.setIsActive(false);
+		} else {
+			project.setIsActive(true);
+		}
+		super.update(project);
+	}
+
+	public Integer findNumberOfUsersProjects(Long userId) {
+		return ((ProjectRepository) repository).findAllByProjectManagerId(userId).size();
 	}
 }

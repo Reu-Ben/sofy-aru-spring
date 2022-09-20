@@ -25,6 +25,19 @@ public class ListOfUsersResponse {
 
 	private String avatar;
 
+	private Integer numberOfProjects;
+
+	public ListOfUsersResponse(UserDTO user, Integer numberOfProjects) {
+		id = user.getId();
+		email = user.getEmail();
+		role = user.getAuthority().stream().map(RoleDTO::getRole).collect(Collectors.toList());
+		name = user.getName();
+		this.numberOfProjects = numberOfProjects;
+		surname = user.getSurname();
+		status = user.getIsActive();
+		avatar = user.getAvatar();
+	}
+
 	public ListOfUsersResponse(UserDTO user) {
 		id = user.getId();
 		email = user.getEmail();

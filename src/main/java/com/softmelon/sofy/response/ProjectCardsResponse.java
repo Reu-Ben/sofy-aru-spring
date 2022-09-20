@@ -9,6 +9,8 @@ public class ProjectCardsResponse {
 
 	private Long id;
 
+	private String projectId;
+
 	private String ownerName;
 
 	private String projectName;
@@ -25,8 +27,16 @@ public class ProjectCardsResponse {
 
 	private String state;
 
+	private String startDate;
+
+	private String projectType;
+
 	public ProjectCardsResponse(ProjectDTO project, String ownerName) {
 		id = project.getId();
+		projectId = project.getProjectId();
+		startDate = project.getStartDate().toGMTString();
+		projectType = project.getBusinessline().getType();
+
 		this.ownerName = ownerName;
 		projectName = project.getName();
 		description = project.getDescription();

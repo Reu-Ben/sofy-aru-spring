@@ -23,6 +23,7 @@ import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.User;
+import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
@@ -50,6 +51,9 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	@Autowired
 	private RandomPasswordGenerator passwordGenerator;
+
+	@Autowired
+	private ProjectRepository projectRepository;
 
 	@Autowired
 	private EmailService emailService;
@@ -100,6 +104,10 @@ public class UserService extends PublicService<User, UserDTO> {
 		}
 	}
 
+	private Integer getUsersProjects(Long userId) {
+		return projectRepository.findAllByProjectManagerId(userId).size();
+	}
+
 	public Map<Object, Object> processForgotPassword(PasswordResetRequest passwordResetRequest) {
 		String token = UUID.randomUUID().toString();
 
@@ -137,7 +145,8 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {
 		validatePageNumber(pageNo, pageSize);
 		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
-		return repository.findAll(paging).map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new).toList();
+		return repository.findAll(paging).map(user -> mapper.toDTO(user))
+				.map(user -> new ListOfUsersResponse(user, getUsersProjects(user.getId()))).toList();
 	}
 
 	private void validatePageNumber(int pageNumber, int pageSize) throws PagableException {
