@@ -1,6 +1,7 @@
 package com.softmelon.sofy.dto;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
@@ -28,4 +29,7 @@ public class PersonDTO extends AuditDTO {
 	private PersonTypeEnum type;
 
 	private Set<ProjectDTO> projects = new HashSet<>();
+
+	private List<ProjectDTO> candidate;
+
 }
