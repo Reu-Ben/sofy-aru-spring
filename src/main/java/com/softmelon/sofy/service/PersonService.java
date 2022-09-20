@@ -29,5 +29,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	public Integer findNumberOfPeopleOnAProject(Long id) {
 		return personRepository.findAllBycandidatedProjectsId(id).size();	
 	}
+	
+	public List<PersonDTO> findAllPeopleOnAProject(Long projectId) {
+		return super.mapper.toDTO(personRepository.findAllBycandidatedProjectsId(projectId));
+	}
 
 }

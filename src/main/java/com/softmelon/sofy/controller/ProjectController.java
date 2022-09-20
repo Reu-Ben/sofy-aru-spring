@@ -99,4 +99,8 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
+	@GetMapping("/project-candidates/{projectId}")
+	public ResponseEntity<?> getProjectCandidates(@PathVariable("projectId") Long projectId) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCandidates(projectId));
+	}
 }

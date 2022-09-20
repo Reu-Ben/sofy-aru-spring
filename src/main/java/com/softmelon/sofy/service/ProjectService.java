@@ -20,6 +20,7 @@ import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
+import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectRelatedResponse;
 import com.softmelon.sofy.response.ProjectTeamMembersResponse;
@@ -203,7 +204,11 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			person.setCandidatedProjects(projects);
 			personService.update(person);
 		});
+	}
 
+	public List<PersonNameResponse> getProjectCandidates(Long projectId) {
+		return personService.findAllPeopleOnAProject(projectId).stream().map(person -> new PersonNameResponse(person))
+				.collect(Collectors.toList());
 	}
 
 }
