@@ -31,18 +31,22 @@ public class ProjectCardsResponse {
 
 	private String projectType;
 
+	private String ammount;
+
+	private String invoiceDueDate;
+
 	public ProjectCardsResponse(ProjectDTO project, String ownerName) {
 		id = project.getId();
 		projectId = project.getProjectId();
-		startDate = project.getStartDate().toGMTString();
+		startDate = project.getStartDate().toGMTString().substring(0,11);
 		projectType = project.getBusinessline().getType();
-
 		this.ownerName = ownerName;
 		projectName = project.getName();
 		description = project.getDescription();
 		numberOfCandidates = project.getCandidates().size();
 		isActive = project.getIsActive();
-		// thirdParties = project.getThirdParties().size();
+		ammount = project.getRate();
+		invoiceDueDate = project.getPredictedInvoiceDate().toGMTString().substring(0,11);
 		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 	}
