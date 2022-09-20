@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -76,6 +77,18 @@ public class ProjectController {
 	public ResponseEntity<?> createTeam(@RequestBody CreateProjectTeamMembersRequest request,
 			@PathVariable("id") Long id) {
 		projectService.createTeams(request, id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	@GetMapping("/teams/{id}")
+	public ResponseEntity<?> getProjectTeamMembers(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectsTeamMemebers(id));
+	}
+
+	@DeleteMapping("/remove-team-member/{projectId}/{teamMemberId}")
+	public ResponseEntity<?> deleteTeamMember(@PathVariable("projectId") Long projectId,
+			@PathVariable("teamMemberId") Long teamMemberId) {
+		projectService.removeTeamMember(projectId, teamMemberId);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 

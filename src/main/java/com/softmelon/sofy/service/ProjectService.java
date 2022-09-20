@@ -22,6 +22,7 @@ import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectRelatedResponse;
+import com.softmelon.sofy.response.ProjectTeamMembersResponse;
 import com.softmelon.sofy.response.ProjectsResponse;
 import com.softmelon.sofy.response.ReadProjectResponse;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
@@ -178,6 +179,17 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			project.setTeam(users);
 			super.update(project);
 		}
+	}
+
+	public List<ProjectTeamMembersResponse> getProjectsTeamMemebers(Long projectid) {
+		return super.read(projectid).getTeam().stream().map(member -> new ProjectTeamMembersResponse(member))
+				.collect(Collectors.toList());
+	}
+
+	public void removeTeamMember(Long projectId, Long teamMemberId) {
+		ProjectDTO project = super.read(projectId);
+		project.getTeam().removeIf(user -> user.getId().equals(teamMemberId));
+		super.update(project);
 	}
 
 }
