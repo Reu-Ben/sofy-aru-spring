@@ -35,8 +35,6 @@ public class ProjectDTO extends AuditDTO {
 
 	private UserDTO projectManager;
 
-	private List<CandidateDTO> candidates;
-
 	private ProjectChargeTypeEnum chargeType;
 
 	private String notes;

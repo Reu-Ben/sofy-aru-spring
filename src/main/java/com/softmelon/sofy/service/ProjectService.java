@@ -192,4 +192,17 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		super.update(project);
 	}
 
+	public void createProjectCandidates(Long projectId, CreateProjectTeamMembersRequest request) {
+		
+		request.getUserIds().forEach(id -> {
+			List<ProjectDTO> projects = null;
+			PersonDTO person = personService.read(id);
+			projects = person.getCandidatedProjects();
+			projects.add(super.read(projectId));
+			person.setCandidatedProjects(projects);
+			personService.update(person);
+		});
+
+	}
+
 }

@@ -35,6 +35,6 @@ public class Person extends AuditModel {
 	private Set<Project> projects = new HashSet<>();
 
 	@ManyToMany
-	private List<Project> candidate;
+	private List<Project> candidatedProjects;
 
 }

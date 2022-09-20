@@ -60,9 +60,6 @@ public class Project extends AuditModel {
 	private ProjectChargeTypeEnum chargeType;
 
 	@OneToMany
-	private List<Candidate> candidates;
-
-	@OneToMany
 	private List<ProjectTimeLine> timeLine;
 
 	private ProjectStateEnum state;

@@ -30,6 +30,6 @@ public class PersonDTO extends AuditDTO {
 
 	private Set<ProjectDTO> projects = new HashSet<>();
 
-	private List<ProjectDTO> candidate;
+	private List<ProjectDTO> candidatedProjects;
 
 }

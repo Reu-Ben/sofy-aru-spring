@@ -86,10 +86,17 @@ public class ProjectController {
 		projectService.removeTeamMember(projectId, teamMemberId);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
-	
+
 	@GetMapping("/teams/{id}")
 	public ResponseEntity<?> getProjectTeamMembers(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectsTeamMemebers(id));
+	}
+
+	@PostMapping("/project-candidates/{projectId}")
+	public ResponseEntity<?> createCandidates(@PathVariable("projectId") Long projectId,
+			@RequestBody CreateProjectTeamMembersRequest request) {
+		projectService.createProjectCandidates(projectId, request);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
 }
