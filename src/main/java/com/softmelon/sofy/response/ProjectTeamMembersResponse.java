@@ -4,7 +4,7 @@ import com.softmelon.sofy.dto.UserDTO;
 
 import lombok.Data;
 
-@Data	
+@Data
 public class ProjectTeamMembersResponse {
 
 	private Long id;
