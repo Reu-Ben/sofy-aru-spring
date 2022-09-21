@@ -95,8 +95,8 @@ public class ReadProjectResponse {
 		projectManagerId = new ProjectManageresResponse(project.getProjectManager());
 		notes = project.getNotes();
 		tariff = project.getRate();
-		projectReferees = project.getRefreeProjects().stream().map(pro -> new ListOfProjectsResponse(pro))
-				.collect(Collectors.toList());
+	//	projectReferees = project.getRefreeProjects().stream().map(pro -> new ListOfProjectsResponse(pro))
+		//		.collect(Collectors.toList());
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType().toString();
 		personId = null;
@@ -112,8 +112,8 @@ public class ReadProjectResponse {
 		projectManagerId = new ProjectManageresResponse(project.getProjectManager());
 		notes = project.getNotes();
 		tariff = project.getRate();
-		projectReferees = project.getRefreeProjects().stream().map(pro -> new ListOfProjectsResponse(pro))
-				.collect(Collectors.toList());
+	//	projectReferees = project.getRefreeProjects().stream().map(pro -> new ListOfProjectsResponse(pro))
+		//		.collect(Collectors.toList());
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType().toString();
 		personId = new PersonNameResponse(person);

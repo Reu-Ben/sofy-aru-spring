@@ -25,6 +25,4 @@ public class ProjectTimeLineDTO extends AuditDTO {
 
 	private String activityDetails;
 
-	private CandidateDTO candidate;
-
 }

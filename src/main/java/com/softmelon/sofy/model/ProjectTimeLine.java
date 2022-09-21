@@ -29,6 +29,5 @@ public class ProjectTimeLine {
 
 	private String activityDetails;
 
-	@OneToOne
-	private Candidate candidate;
+
 }

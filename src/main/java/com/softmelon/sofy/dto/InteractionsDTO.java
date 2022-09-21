@@ -22,8 +22,6 @@ public class InteractionsDTO extends AuditDTO {
 
 	private List<ProjectDTO> projectName;
 
-	private List<CandidateDTO> candidate;
-
 	private List<UserDTO> collaborator;
 
 	private String activity;

@@ -37,11 +37,6 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
 	}
 
-	@GetMapping("/{project_id}/related")
-	public ResponseEntity<?> readProjectById(@PathVariable("project_id") Long project_id) {
-		return ResponseEntity.ok(projectService.getProjectRelate(project_id));
-	}
-
 	@GetMapping("/list-of-projects")
 	public ResponseEntity<?> findAllProjectsList() {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getListOfprojects());
@@ -108,6 +103,12 @@ public class ProjectController {
 	public ResponseEntity<?> getProjectCandidates(@PathVariable("projectId") Long projectId,
 			@PathVariable("candidateId") Long candidateId) {
 		projectService.removeCandidateFromAProject(projectId, candidateId);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	@DeleteMapping("/{projectId}")
+	public ResponseEntity<?> deleteProject(@PathVariable("projectId") Long projectId) {
+		projectService.deleteProject(projectId);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 }

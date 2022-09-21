@@ -41,7 +41,7 @@ public class ProjectDTO extends AuditDTO {
 
 	private String rate;
 
-	private List<ProjectDTO> refreeProjects;
+	private List<Long> refreeProjectIds;
 
 	private String invoiceReferee;
 

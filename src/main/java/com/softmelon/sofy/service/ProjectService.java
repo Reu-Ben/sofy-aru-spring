@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,6 @@ import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
-import com.softmelon.sofy.response.ProjectRelatedResponse;
 import com.softmelon.sofy.response.ProjectTeamMembersResponse;
 import com.softmelon.sofy.response.ProjectsResponse;
 import com.softmelon.sofy.response.ReadProjectResponse;
@@ -51,11 +51,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
 	}
 
-	public List<ProjectRelatedResponse> getProjectRelate(Long id) {
-		return super.read(id).getRefreeProjects().stream().map(project -> new ProjectRelatedResponse(project))
-				.collect(Collectors.toList());
-	}
-
 	public void createProject(CreateProjectRequest request) {
 
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
@@ -73,7 +68,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		ProjectDTO project = new ProjectDTO();
 
-		List<ProjectDTO> projectReferees = new ArrayList<>();
+		List<Long> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
 		project.setDescription(request.getDescription());
 		project.setEndDate(request.getEndDate());
@@ -82,7 +77,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setInvoiceReferee(request.getInvoiceReferee());
 		project.setChargeType(request.getChargeType());
 		request.getProjectReferees().forEach(id -> {
-			projectReferees.add(super.read(id));
+			projectReferees.add(super.read(id).getId());
 		});
 
 		project.setIsActive(true);
@@ -90,7 +85,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setProjectId(generateProjectName());
 		project.setState(ProjectStateEnum.NON_DEFINITO);
 		project.setBusinessline(businessLineTypeService.read(request.getBusinessLineId()));
-		project.setRefreeProjects(projectReferees);
+		project.setRefreeProjectIds(projectReferees);
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
@@ -172,15 +167,21 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void createTeams(CreateProjectTeamMembersRequest request, Long projectId) {
+
 		ProjectDTO project = super.read(projectId);
 		List<UserDTO> users = project.getTeam();
+
 		if (!request.getUserIds().isEmpty()) {
 			request.getUserIds().forEach(id -> {
-				users.add(userService.read(id));
+				Optional<UserDTO> present = users.stream().filter(p -> p.getId().equals(id)).findFirst();
+				if (!present.isPresent()) {
+					users.add(userService.read(id));
+				}
 			});
 			project.setTeam(users);
 			super.update(project);
 		}
+
 	}
 
 	public List<ProjectTeamMembersResponse> getProjectsTeamMemebers(Long projectid) {
@@ -200,9 +201,14 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			List<ProjectDTO> projects = null;
 			PersonDTO person = personService.read(id);
 			projects = person.getCandidatedProjects();
-			projects.add(super.read(projectId));
-			person.setCandidatedProjects(projects);
-			personService.update(person);
+			
+			Optional<ProjectDTO> present = projects.stream().filter(p -> p.getId().equals(id)).findFirst();
+			
+			if(!present.isPresent()) {
+				projects.add(super.read(projectId));
+				person.setCandidatedProjects(projects);
+				personService.update(person);
+			}
 		});
 	}
 
@@ -215,6 +221,21 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		PersonDTO person = personService.read(candidateId);
 		person.getCandidatedProjects().removeIf(project -> project.getId().equals(projectId));
 		personService.update(person);
+	}
+
+	public void deleteProject(Long projectId) {
+		ProjectDTO project = super.read(projectId);
+		if (project.getOwnerType().toString().equals("COMPANY")) {
+			CompanyDTO company = companyService.findByProjectId(projectId);
+			company.getProjects().removeIf(p -> p.getId().equals(projectId));
+			thirdPartyService.findAllByProjectId(projectId).forEach(party -> {
+				thirdPartyService.delete(party);
+			});
+			companyService.update(company);
+			super.delete(project);
+		} else if (project.getOwnerType().toString().equals("PRIVATE")) {
+
+		}
 	}
 
 }

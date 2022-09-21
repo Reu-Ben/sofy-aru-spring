@@ -20,8 +20,6 @@ public class ProjectsResponse {
 
 	private Boolean state;
 
-	private List<CandidateResponse> candidates;
-
 	private List<ProjectTimeLineResponse> timeLine;
 
 	private String thirdPartyCosts;

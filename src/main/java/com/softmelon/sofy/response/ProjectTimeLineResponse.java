@@ -11,8 +11,6 @@ public class ProjectTimeLineResponse {
 
 	private Long id;
 
-	private CandidateResponse candidate;
-
 	private ActivityTypeResponse activity;
 
 	private Date date;
@@ -25,7 +23,6 @@ public class ProjectTimeLineResponse {
 
 	public ProjectTimeLineResponse(ProjectTimeLineDTO timeLine) {
 		id = timeLine.getId();
-		candidate = new CandidateResponse(timeLine.getCandidate());
 		activity = new ActivityTypeResponse(timeLine.getActivityType());
 		date = timeLine.getDate();
 		hours = timeLine.getHours();

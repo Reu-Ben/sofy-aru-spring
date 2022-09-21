@@ -1,8 +1,10 @@
 package com.softmelon.sofy.model;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -52,8 +54,8 @@ public class Project extends AuditModel {
 
 	private String rate;
 
-	@ManyToMany
-	private List<Project> refreeProjects;
+	@ElementCollection
+	private List<Long> refreeProjectIds = new ArrayList<>();
 
 	private String invoiceReferee;
 
