@@ -37,6 +37,13 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
 	}
 
+	@PutMapping("/update/{id}")
+	public ResponseEntity<?> updateProject(@RequestBody CreateProjectRequest request, @PathVariable("id") Long id)
+			throws Exception {
+		projectService.updateProject(request, id);
+		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
+	}
+
 	@GetMapping("/list-of-projects")
 	public ResponseEntity<?> findAllProjectsList() {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getListOfprojects());

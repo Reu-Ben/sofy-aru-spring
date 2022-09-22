@@ -52,7 +52,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void createProject(CreateProjectRequest request) {
-
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
 			company.getProjects().add(this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY));
@@ -64,9 +63,35 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		}
 	}
 
-	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner) {
+	public void updateProject(CreateProjectRequest request, Long id) {
+		ProjectDTO project = super.read(id);
+		cleanProjectOwnerBeforeUpdate(project);
+		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
+			CompanyDTO company = companyService.read(request.getCompanyId());
+			company.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, project));
+			companyService.update(company);
+		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
+			PersonDTO person = personService.read(request.getPersonId());
+			person.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, project));
+			personService.update(person);
+		}
+	}
 
-		ProjectDTO project = new ProjectDTO();
+	private void cleanProjectOwnerBeforeUpdate(ProjectDTO project) {
+		if (project.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
+			CompanyDTO company = companyService.findByProjectId(project.getId());
+			company.getProjects().removeIf(p -> p.getId().equals(project.getId()));
+			companyService.update(company);
+		} else if (project.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
+			PersonDTO person = personService.findByProjectId(project.getId());
+			person.getProjects().removeIf(p -> p.getId().equals(project.getId()));
+			personService.update(person);
+		}
+		project.setOwnerType(null);
+	}
+
+	private ProjectDTO updateProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner,
+			ProjectDTO project) {
 
 		List<Long> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
@@ -80,6 +105,44 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			projectReferees.add(super.read(id).getId());
 		});
 
+		project.setIsActive(true);
+		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
+		project.setProjectId(generateProjectName());
+		project.setState(ProjectStateEnum.NON_DEFINITO);
+		project.setBusinessline(businessLineTypeService.read(request.getBusinessLineId()));
+		project.setRefreeProjectIds(projectReferees);
+		project.setChargeType(request.getChargeType());
+		project.setHoursBudget(request.getHourBudget());
+		project.setNotes(request.getNotes());
+		project.setOwnerType(owner);
+		project.setName(request.getName());
+		ProjectDTO saved = super.create(project);
+		if (request.getThirdParties() != null) {
+			request.getThirdParties().forEach(party -> {
+				ThirdPartyDTO thirdParty = new ThirdPartyDTO();
+				thirdParty.setParty(companyService.read(party.getCompanyId()));
+				thirdParty.setNotes(party.getNotes());
+				thirdParty.setCost(party.getCost());
+				thirdParty.setProject(saved);
+				thirdPartyService.create(thirdParty);
+			});
+		}
+		return saved;
+	}
+
+	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner) {
+		ProjectDTO project = new ProjectDTO();
+		List<Long> projectReferees = new ArrayList<>();
+		project.setProjectManager(userService.read(request.getProjectManagerId()));
+		project.setDescription(request.getDescription());
+		project.setEndDate(request.getEndDate());
+		project.setStartDate(request.getStartDate());
+		project.setRate(request.getTariff());
+		project.setInvoiceReferee(request.getInvoiceReferee());
+		project.setChargeType(request.getChargeType());
+		request.getProjectReferees().forEach(id -> {
+			projectReferees.add(super.read(id).getId());
+		});
 		project.setIsActive(true);
 		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
 		project.setProjectId(generateProjectName());
@@ -129,11 +192,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		ProjectDTO project = super.read(id);
 		List<ThirdPartyDTO> thirdParties = thirdPartyService.findAllByProjectId(id);
 		List<ListOfProjectsResponse> relatedProjects = new ArrayList<>();
-
 		project.getRefreeProjectIds().forEach(projectId -> {
 			relatedProjects.add(new ListOfProjectsResponse(super.read(projectId)));
 		});
-
 		PersonDTO person = null;
 		CompanyDTO company = null;
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
@@ -174,10 +235,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void createTeams(CreateProjectTeamMembersRequest request, Long projectId) {
-
 		ProjectDTO project = super.read(projectId);
 		List<UserDTO> users = project.getTeam();
-
 		if (!request.getUserIds().isEmpty()) {
 			request.getUserIds().forEach(id -> {
 				Optional<UserDTO> present = users.stream().filter(p -> p.getId().equals(id)).findFirst();
@@ -188,7 +247,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			project.setTeam(users);
 			super.update(project);
 		}
-
 	}
 
 	public List<ProjectTeamMembersResponse> getProjectsTeamMemebers(Long projectid) {
@@ -244,5 +302,4 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		}
 	}
-
 }
