@@ -1,25 +1,20 @@
 package com.softmelon.sofy.response;
 
-import java.util.Date;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import org.springframework.lang.Nullable;
 
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
-import com.softmelon.sofy.request.CreateThirdPartyRequest;
+import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
-import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 
 import lombok.Data;
 
 @Data
 public class ReadProjectResponse {
 
-	private ProjectOwnerResonse companyId;
-	
 	private String ownerType;
 
 	private String no;
@@ -30,95 +25,76 @@ public class ReadProjectResponse {
 
 	private String hourBudget;
 
-	private ProjectManageresResponse projectManagerId;
-
 	private String notes;
 
-	private String tariff;
-
-	private List<ListOfProjectsResponse> projectReferees;
-
-	private String invoiceReferee;
-
-	private String chargeType;
-
-	private List<CompanyListResponse> thirdPartyCosts;
-
-	private PersonNameResponse personId;
-
-	private BusinessLinesResponse businessLineId;
-	
-	/*
-	 * 	@Nullable
-	private Long companyId;
-
-	@Nullable
-	private Long personId;
-
-	private Long businessLineId;
+	private String name;
 
 	private String description;
 
-	private Date startDate;
-
-	private Date endDate;
-
-	private String hourBudget;
-
-	private Long projectManagerId;
-
-	private String notes;
-
-	private Date predictedInvoiceDate;
-
-	private String tariff;
-
-	private List<Long> projectReferees;
+	private List<ListOfProjectsResponse> relatedProjects = new ArrayList<>();
 
 	private String invoiceReferee;
 
+	private List<ThirdPartyResponse> thirdParties;
+
+	private PersonNameResponse personId;
+
+	private List<BusinessLinesResponse> businessLineId = new ArrayList<>();
+
+	private List<ProjectManageresResponse> projectManagerId = new ArrayList<>();
+
+	private String predictedInvoiceDate;
+
+	private List<CompanyListResponse> companyId = new ArrayList<>();
+
+	private String rate;
+
 	private ProjectChargeTypeEnum chargeType;
 
-	@Nullable
-	private List<CreateThirdPartyRequest> thirdParties;
+	private List<PersonNameResponse> privates = new ArrayList<>();
 
-	private String name;
-	 * 
-	 * 
-	 */
-
-	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO) {
-		companyId = new ProjectOwnerResonse(companyDTO);
-		startDate = project.getStartDate().toString();
-		endDate = project.getEndDate().toString();
+	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO, List<ThirdPartyDTO> thirdParties,
+			List<ListOfProjectsResponse> relatedProjects) {
+		startDate = project.getStartDate().toString().substring(0, 10);
+		this.companyId.add(new CompanyListResponse(companyDTO));
+		endDate = project.getEndDate().toString().substring(0, 10);
+		name = project.getName();
 		hourBudget = project.getHoursBudget();
-		projectManagerId = new ProjectManageresResponse(project.getProjectManager());
+		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
 		notes = project.getNotes();
-		tariff = project.getRate();
-	//	projectReferees = project.getRefreeProjects().stream().map(pro -> new ListOfProjectsResponse(pro))
-		//		.collect(Collectors.toList());
+		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
+				.collect(Collectors.toList());
+		description = project.getDescription();
+		rate = project.getRate();
 		invoiceReferee = project.getInvoiceReferee();
-		chargeType = project.getChargeType().toString();
+		chargeType = project.getChargeType();
 		personId = null;
-		businessLineId = new BusinessLinesResponse(project.getBusinessline());
+		businessLineId.add(new BusinessLinesResponse(project.getBusinessline()));
+		predictedInvoiceDate = project.getPredictedInvoiceDate().toString().substring(0, 10);
 		ownerType = "COMPANY";
+		this.relatedProjects = relatedProjects;
+
 	}
 
-	public ReadProjectResponse(ProjectDTO project, PersonDTO person) {
-		companyId = new ProjectOwnerResonse(person);
+	public ReadProjectResponse(ProjectDTO project, PersonDTO person, List<ThirdPartyDTO> thirdParties,
+			List<ListOfProjectsResponse> relatedProjects) {
+
+		this.privates.add(new PersonNameResponse(person));
+		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
+				.collect(Collectors.toList());
+		name = project.getName();
 		startDate = project.getStartDate().toString();
 		endDate = project.getEndDate().toString();
 		hourBudget = project.getHoursBudget();
-		projectManagerId = new ProjectManageresResponse(project.getProjectManager());
+		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
 		notes = project.getNotes();
-		tariff = project.getRate();
-	//	projectReferees = project.getRefreeProjects().stream().map(pro -> new ListOfProjectsResponse(pro))
-		//		.collect(Collectors.toList());
+		this.description = project.getDescription();
+		rate = project.getRate();
 		invoiceReferee = project.getInvoiceReferee();
-		chargeType = project.getChargeType().toString();
+		chargeType = project.getChargeType();
 		personId = new PersonNameResponse(person);
-		businessLineId = new BusinessLinesResponse(project.getBusinessline());
-		ownerType="PRIVATE";
+		businessLineId.add(new BusinessLinesResponse(project.getBusinessline()));
+		ownerType = "PRIVATE";
+		this.relatedProjects = relatedProjects;
 	}
-
 }

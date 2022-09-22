@@ -41,6 +41,10 @@ public class UserInformation extends AuditModel {
 
 	private SexEnum gender;
 
+	private Boolean notifyBirthday;
+
+	private String hourCost;
+
 	@OneToOne
 	private User user;
 

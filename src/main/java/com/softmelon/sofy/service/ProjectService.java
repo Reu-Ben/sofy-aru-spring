@@ -127,14 +127,21 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	public ReadProjectResponse findByProjectId(Long id) {
 		ProjectDTO project = super.read(id);
+		List<ThirdPartyDTO> thirdParties = thirdPartyService.findAllByProjectId(id);
+		List<ListOfProjectsResponse> relatedProjects = new ArrayList<>();
+
+		project.getRefreeProjectIds().forEach(projectId -> {
+			relatedProjects.add(new ListOfProjectsResponse(super.read(projectId)));
+		});
+
 		PersonDTO person = null;
 		CompanyDTO company = null;
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
 			person = personService.findByProjectId(id);
-			return new ReadProjectResponse(project, person);
+			return new ReadProjectResponse(project, person, thirdParties, relatedProjects);
 		} else if (project.getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
 			company = companyService.findByProjectId(id);
-			return new ReadProjectResponse(project, company);
+			return new ReadProjectResponse(project, company, thirdParties, relatedProjects);
 		}
 		return null;
 	}
@@ -201,10 +208,10 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			List<ProjectDTO> projects = null;
 			PersonDTO person = personService.read(id);
 			projects = person.getCandidatedProjects();
-			
+
 			Optional<ProjectDTO> present = projects.stream().filter(p -> p.getId().equals(id)).findFirst();
-			
-			if(!present.isPresent()) {
+
+			if (!present.isPresent()) {
 				projects.add(super.read(projectId));
 				person.setCandidatedProjects(projects);
 				personService.update(person);

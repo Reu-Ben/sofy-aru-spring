@@ -62,7 +62,7 @@ public class User extends AuditModel {
 
 	@Column(columnDefinition = "boolean default false")
 	private Boolean isAccountNonLocked;
-	
+
 	private Boolean firstLogin;
 
 }

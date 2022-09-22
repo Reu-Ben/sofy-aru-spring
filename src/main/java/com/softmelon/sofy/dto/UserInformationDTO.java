@@ -33,4 +33,9 @@ public class UserInformationDTO extends AuditDTO {
 	private UserDTO user;
 
 	private Set<LanguageDTO> languages = new HashSet<>();
+
+	private String hourCost;
+
+	private Boolean notifyBirthday;
+
 }
