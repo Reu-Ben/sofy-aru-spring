@@ -95,6 +95,7 @@ public class ReadProjectResponse {
 		personId = new PersonNameResponse(person);
 		businessLineId.add(new BusinessLinesResponse(project.getBusinessline()));
 		ownerType = "PRIVATE";
+		predictedInvoiceDate = project.getPredictedInvoiceDate().toString().substring(0, 10);
 		this.relatedProjects = relatedProjects;
 	}
 }

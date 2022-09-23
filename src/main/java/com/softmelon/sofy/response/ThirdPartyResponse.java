@@ -11,17 +11,17 @@ public class ThirdPartyResponse {
 
 	private String companyName;
 
-	private Long companyId;
-
 	private String notes;
 
 	private String cost;
+	
+	private Long thirdPartyId;
 
 	public ThirdPartyResponse(ThirdPartyDTO dto) {
-		id = dto.getId();
-		companyName = dto.getParty().getName();
+ 		companyName = dto.getParty().getName();
 		notes = dto.getNotes();
 		cost = dto.getCost();
-		companyId = dto.getParty().getId();
+		id = dto.getParty().getId();
+		thirdPartyId = dto.getId();
 	}
 }

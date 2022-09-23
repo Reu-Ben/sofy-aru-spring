@@ -9,6 +9,8 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
@@ -63,6 +65,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		}
 	}
 
+	@Transactional(propagation = Propagation.REQUIRED)
 	public void updateProject(CreateProjectRequest request, Long id) {
 		ProjectDTO project = super.read(id);
 		cleanProjectOwnerBeforeUpdate(project);
@@ -117,16 +120,22 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setOwnerType(owner);
 		project.setName(request.getName());
 		ProjectDTO saved = super.create(project);
+
 		if (request.getThirdParties() != null) {
 			request.getThirdParties().forEach(party -> {
-				ThirdPartyDTO thirdParty = new ThirdPartyDTO();
-				thirdParty.setParty(companyService.read(party.getCompanyId()));
-				thirdParty.setNotes(party.getNotes());
-				thirdParty.setCost(party.getCost());
-				thirdParty.setProject(saved);
-				thirdPartyService.create(thirdParty);
+				if (party.getThirdPartyId() == null) {
+					ThirdPartyDTO thirdParty = new ThirdPartyDTO();
+					thirdParty.setParty(companyService.read(party.getCompanyId()));
+					thirdParty.setNotes(party.getNotes());
+					thirdParty.setCost(party.getCost());
+					thirdParty.setProject(saved);
+					thirdPartyService.create(thirdParty);
+				} else {
+					System.out.println("THIRD PARTY IS ALREADY PRESE£NT");
+				}
 			});
 		}
+
 		return saved;
 	}
 

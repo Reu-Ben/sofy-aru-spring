@@ -24,7 +24,7 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 		Optional<Entity> entity = repository.findById(id);
 
 		if (!entity.isPresent()) {
-			throw new ResourceNotFoundException("The specified Id isnt present");
+			throw new ResourceNotFoundException("The specified Id isnt present " + entity.getClass().getName()  + " ID :" + id);
 		}
 		return mapper.toDTO(entity.get());
 	}
