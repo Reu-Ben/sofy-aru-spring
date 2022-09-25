@@ -35,6 +35,8 @@ public class ProjectCardsResponse {
 
 	private String invoiceDueDate;
 
+	private String businessLine;
+
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates) {
 		id = project.getId();
 		projectId = project.getProjectId();
@@ -49,5 +51,6 @@ public class ProjectCardsResponse {
 		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 		this.numberOfCandidates = numberOfCandidates;
+		businessLine = project.getBusinessline().getType();
 	}
 }

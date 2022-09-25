@@ -184,8 +184,30 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public List<ProjectCardsResponse> getProjectCards() {
-		return super.findAll().stream().map(project -> new ProjectCardsResponse(project, getProjectOwnerName(project),
-				personService.findNumberOfPeopleOnAProject(project.getId()))).collect(Collectors.toList());
+
+		List<ProjectCardsResponse> projects = new ArrayList<>();
+
+		companyService.findAll().forEach(company -> {
+			company.getProjects().forEach(project -> {
+				projects.add(new ProjectCardsResponse(project, company.getName(),
+						personService.findNumberOfPeopleOnAProject(project.getId())));
+			});
+		});
+
+		personService.findAll().forEach(person -> {
+			person.getProjects().forEach(project -> {
+				projects.add(new ProjectCardsResponse(project, person.getName() + " " + person.getSurname(),
+						personService.findNumberOfPeopleOnAProject(project.getId())));
+			});
+		});
+
+		return projects;
+		/*
+		 * return super.findAll().stream().map(project -> new
+		 * ProjectCardsResponse(project, getProjectOwnerName(project),
+		 * personService.findNumberOfPeopleOnAProject(project.getId()))).collect(
+		 * Collectors.toList());
+		 */
 	}
 
 	private String getProjectOwnerName(ProjectDTO project) {
@@ -306,9 +328,23 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				thirdPartyService.delete(party);
 			});
 			companyService.update(company);
-			super.delete(project);
 		} else if (project.getOwnerType().toString().equals("PRIVATE")) {
-
+			PersonDTO person = personService.findByProjectId(projectId);
+			person.getProjects().removeIf(p -> p.getId().equals(projectId));
+			thirdPartyService.findAllByProjectId(projectId).forEach(party -> {
+				thirdPartyService.delete(party);
+			});
+			personService.update(person);
 		}
+
+		if (project.getRefreeProjectIds() != null) {
+			project.getRefreeProjectIds().clear();
+		}
+
+		if (project.getTeam() != null) {
+			project.getTeam().clear();
+		}
+		super.update(project);
+		super.delete(project);
 	}
 }
