@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.softmelon.sofy.exceptions.CountryNotFoundException;
+import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.exceptions.MethodNotAvailableException;
 import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
@@ -67,5 +68,14 @@ public class ControllerAdvice {
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
+	
+	@ExceptionHandler(FileUploadFailedException.class)
+	public ResponseEntity<?> handleFileUploadFailedException(FileUploadFailedException ex) {
+		Map<String, String> response = new HashMap<>();
+		response.put("message", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+	}
 
+	
+	
 }

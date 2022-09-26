@@ -4,6 +4,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.springframework.lang.Nullable;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;

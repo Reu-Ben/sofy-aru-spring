@@ -1,5 +1,7 @@
 package com.softmelon.sofy.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,11 +13,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
+import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.response.ProjectCreatedResponse;
 import com.softmelon.sofy.service.ProjectService;
 
 @RestController
@@ -33,8 +39,7 @@ public class ProjectController {
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) throws Exception {
-		projectService.createProject(request);
-		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
+		return ResponseEntity.status(HttpStatus.CREATED).body(new ProjectCreatedResponse(projectService.createProject(request)));
 	}
 
 	@PutMapping("/update/{id}")
@@ -116,6 +121,13 @@ public class ProjectController {
 	@DeleteMapping("/{projectId}")
 	public ResponseEntity<?> deleteProject(@PathVariable("projectId") Long projectId) {
 		projectService.deleteProject(projectId);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	@PostMapping("/uploadProjectFile/{id}")
+	public ResponseEntity<?> uploadProjectFile(@PathVariable("id") Long id,
+			@RequestParam("file") List<MultipartFile> file) throws FileUploadFailedException {
+		projectService.uploadProjectFiles(file, id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 }

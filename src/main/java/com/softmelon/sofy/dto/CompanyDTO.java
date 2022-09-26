@@ -1,5 +1,6 @@
 package com.softmelon.sofy.dto;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
@@ -17,6 +18,6 @@ public class CompanyDTO extends AuditDTO {
 
 	private String name;
 
-	private List<ProjectDTO> projects;
+	private List<ProjectDTO> projects = new ArrayList<>();
 
 }

@@ -1,5 +1,6 @@
 package com.softmelon.sofy.dto;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -54,6 +55,8 @@ public class ProjectDTO extends AuditDTO {
 	private ProjectOwnerTypeEnum ownerType;
 
 	private Boolean isActive;
+
+	private List<String> projectFiles = new ArrayList<>();
 
 	private List<UserDTO> team;
 }

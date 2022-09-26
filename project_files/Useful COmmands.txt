@@ -1,0 +1,6 @@
+php -S localhost:8000 -t public
+
+
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
+
+

@@ -1,0 +1,33 @@
+Person can be a (candidate, Person, referee, cliente). 
+
+If referee -> add Personal contacts & comapny contacts, a referee to an invoice 
+if candidate -> Skills, Languages
+if cliente -> possibility to be a referee to an invoice , open projects , create invoice.
+
+To generate doc, it's best to use word.
+
+Company can have many projects at the same time. @OneTOMany
+
+A candidate can  be candidated for more projects @OneToMany
+
+A project can have an a recursion to other projects.
+
+Create a history attached to companies and person to be able to review offers made in time. 
+(Description , Date, referedPerson, boolean (Conclusion), businessLine(sector), notes (Description))
+
+POssibility to find Name of city once we have a cap and vice versa.
+
+Priority state  (swizz, Italy)
+
+Relationship table is basically a history track
+
+// User 
+CAN be ADMIN, USER @ManyToMany
+
+CRUD operations on sector
+
+Drop down of languages
+
+
+
+

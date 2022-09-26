@@ -1,5 +1,9 @@
 package com.softmelon.sofy.service;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -11,12 +15,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.dto.UserDTO;
+import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.repository.ProjectRepository;
@@ -49,20 +55,29 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	@Autowired
 	private BusinessLineTypeService businessLineTypeService;
 
+	private String UPLOADED_FOLDER = System.getProperty("user.dir") + "\\project_files\\";
+
 	public List<ProjectsResponse> getAllProjects() {
 		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
 	}
 
-	public void createProject(CreateProjectRequest request) {
+	public Long createProject(CreateProjectRequest request) {
+
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
-			company.getProjects().add(this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY));
-			companyService.update(company);
+			ProjectDTO project = this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY);
+			company.getProjects().add(project);
+			company = companyService.update(company);
+			return company.getProjects().get(company.getProjects().size() - 1).getId();
+
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
-			person.getProjects().add(setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE));
-			personService.update(person);
+			ProjectDTO project = setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE);
+			person.getProjects().add(project);
+			person = personService.update(person);
+			return person.getProjects().get(person.getProjects().size() - 1).getId();
 		}
+		return null;
 	}
 
 	@Transactional(propagation = Propagation.REQUIRED)
@@ -347,4 +362,35 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		super.update(project);
 		super.delete(project);
 	}
+
+	public Object findByName(String name) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void uploadProjectFiles(List<MultipartFile> files, Long id) throws FileUploadFailedException {
+
+		List<String> paths = new ArrayList<>();
+		ProjectDTO project = super.read(id);
+
+		for (MultipartFile file : files) {
+			if (file.isEmpty()) {
+				throw new FileUploadFailedException("THE CURRENT FILE IS EMPTY");
+			}
+		}
+
+		for (MultipartFile file : files) {
+			try {
+				byte[] bytes = file.getBytes();
+				Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+				Files.write(path, bytes);
+				paths.add(path.toString());
+			} catch (IOException e) {
+				throw new FileUploadFailedException(e.getMessage());
+			}
+		}
+		project.setProjectFiles(paths);
+		super.update(project);
+	}
+
 }

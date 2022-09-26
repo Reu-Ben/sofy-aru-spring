@@ -73,6 +73,9 @@ public class Project extends AuditModel {
 
 	@ManyToMany
 	private List<User> team;
+	
+	@ElementCollection
+	private List<String> projectFiles = new ArrayList<>();
 
 	private Boolean isActive;
 }
