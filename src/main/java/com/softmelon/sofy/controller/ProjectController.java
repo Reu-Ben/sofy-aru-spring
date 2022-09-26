@@ -39,7 +39,8 @@ public class ProjectController {
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) throws Exception {
-		return ResponseEntity.status(HttpStatus.CREATED).body(new ProjectCreatedResponse(projectService.createProject(request)));
+		return ResponseEntity.status(HttpStatus.CREATED)
+				.body(new ProjectCreatedResponse(projectService.createProject(request)));
 	}
 
 	@PutMapping("/update/{id}")

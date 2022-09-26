@@ -1,9 +1,5 @@
 package com.softmelon.sofy.service;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -55,7 +51,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	@Autowired
 	private BusinessLineTypeService businessLineTypeService;
 
-	private String UPLOADED_FOLDER = System.getProperty("user.dir") + "\\project_files\\";
+	@Autowired
+	private FileService fileService;
 
 	public List<ProjectsResponse> getAllProjects() {
 		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
@@ -351,7 +348,11 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			});
 			personService.update(person);
 		}
-
+		if (project.getProjectFiles() != null) {
+			project.getProjectFiles().forEach(f -> {
+				fileService.deleteFile(f);
+			});
+		}
 		if (project.getRefreeProjectIds() != null) {
 			project.getRefreeProjectIds().clear();
 		}
@@ -363,33 +364,14 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		super.delete(project);
 	}
 
-	public Object findByName(String name) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 	public void uploadProjectFiles(List<MultipartFile> files, Long id) throws FileUploadFailedException {
-
-		List<String> paths = new ArrayList<>();
 		ProjectDTO project = super.read(id);
-
 		for (MultipartFile file : files) {
 			if (file.isEmpty()) {
 				throw new FileUploadFailedException("THE CURRENT FILE IS EMPTY");
 			}
 		}
-
-		for (MultipartFile file : files) {
-			try {
-				byte[] bytes = file.getBytes();
-				Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
-				Files.write(path, bytes);
-				paths.add(path.toString());
-			} catch (IOException e) {
-				throw new FileUploadFailedException(e.getMessage());
-			}
-		}
-		project.setProjectFiles(paths);
+		project.setProjectFiles(fileService.uploadProjectFiles(files, id));
 		super.update(project);
 	}
 
