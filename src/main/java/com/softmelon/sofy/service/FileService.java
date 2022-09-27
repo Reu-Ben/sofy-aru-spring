@@ -2,12 +2,15 @@ package com.softmelon.sofy.service;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,7 +29,6 @@ public class FileService {
 				throw new FileUploadFailedException("THE CURRENT FILE IS EMPTY");
 			}
 		}
-
 		for (MultipartFile file : files) {
 			try {
 				byte[] bytes = file.getBytes();
@@ -39,14 +41,23 @@ public class FileService {
 		}
 		return paths;
 	}
-	
+
 	public Boolean deleteFile(String path) {
 		File file = new File(path);
-		if(file.delete()) {
+		if (file.delete()) {
 			return true;
-		}else {
+		} else {
 			return false;
 		}
+	}
+
+	public List<Resource> loadProjectFiles(String path) {
+		try {
+			Resource r = new UrlResource(path);
+		} catch (MalformedURLException exception) {
+
+		}
+		return null;
 	}
 
 }

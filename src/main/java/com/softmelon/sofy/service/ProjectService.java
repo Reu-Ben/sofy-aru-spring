@@ -195,6 +195,16 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				.collect(Collectors.toList());
 	}
 
+	public List<ListOfProjectsResponse> getCompanyProjects(Long companyId) {
+		return companyService.read(companyId).getProjects().stream().map(project -> new ListOfProjectsResponse(project))
+				.collect(Collectors.toList());
+	}
+
+	public List<ListOfProjectsResponse> getPersonProjectsById(Long personId) {
+		return personService.read(personId).getProjects().stream().map(project -> new ListOfProjectsResponse(project))
+				.collect(Collectors.toList());
+	}
+
 	public List<ProjectCardsResponse> getProjectCards() {
 
 		List<ProjectCardsResponse> projects = new ArrayList<>();

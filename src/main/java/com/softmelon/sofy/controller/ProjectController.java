@@ -55,6 +55,16 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getListOfprojects());
 	}
 
+	@GetMapping("/find-company-projects/{id}")
+	public ResponseEntity<?> findCompanyProjectsById(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getCompanyProjects(id));
+	}
+	
+	@GetMapping("/find-person-projects/{id}")
+	public ResponseEntity<?> findPersonProject(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getPersonProjectsById(id));
+	}
+	
 	@GetMapping("/findAll-project-cards")
 	public ResponseEntity<?> getProjectCards() {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCards());
