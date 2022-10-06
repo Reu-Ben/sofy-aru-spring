@@ -1,6 +1,6 @@
 package com.softmelon.sofy.request;
 
-import com.softmelon.sofy.staticEnum.clientType;
+import com.softmelon.sofy.staticEnum.clientTypeEnum;
 
 import lombok.Data;
 
@@ -25,7 +25,7 @@ public class CreateCompanyRequest {
 
 	private Long countryId;
 
-	private clientType clientType;
+	private clientTypeEnum clientType;
 
 	private Long sectorId;
 
@@ -42,4 +42,6 @@ public class CreateCompanyRequest {
 	private String notes;
 
 	private Boolean noTouch;
+	
+	private String web;
 }

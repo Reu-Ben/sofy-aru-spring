@@ -47,11 +47,11 @@ public class CompanyListResponse {
 		email = company.getEmail();
 		npa = company.getNpa();
 		officePhone = company.getOfficePhone();
-		clientType = company.getClientTypeEnum().toString();
+		clientType = company.getClientType().toString();
 		sector = company.getSector().getName();
 		code = company.getCode();
 		subject = company.getSubject();
-		numberOfEmployees = company.getNumberOfEmployees();
+		numberOfEmployees = company.getNumberOfEmployees().toString();
 		aruReferee = company.getAruReferee().getName() + " " + company.getAruReferee().getSurname();
 		country = company.getCountry().getName();
 		notes = company.getNotes();

@@ -10,7 +10,8 @@ import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
-import com.softmelon.sofy.staticEnum.clientType;
+import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
+import com.softmelon.sofy.staticEnum.clientTypeEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -36,12 +37,12 @@ public class Company extends AuditModel {
 	private String email;
 
 	private String npa;
-	
+
 	private String address;
 
 	private String officePhone;
 
-	private clientType ClientTypeEnum;
+	private clientTypeEnum ClientType;
 
 	@OneToOne
 	private Sector sector;
@@ -49,8 +50,6 @@ public class Company extends AuditModel {
 	private String code;
 
 	private String subject;
-
-	private String numberOfEmployees;
 
 	@OneToOne
 	private User aruReferee;
@@ -61,5 +60,9 @@ public class Company extends AuditModel {
 	private String notes;
 
 	private Boolean noTouch;
+
+	private String web;
+	
+	private NumOfEmployeesEnum numberOfEmployees;
 
 }

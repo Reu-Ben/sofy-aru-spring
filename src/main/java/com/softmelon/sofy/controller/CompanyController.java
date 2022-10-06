@@ -32,4 +32,13 @@ public class CompanyController {
 		companyService.createCompany(request);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+
+	@GetMapping("/clientTypes")
+	public ResponseEntity<?> getClientTypes() {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.getClientTypes());
+	}
+
+	@GetMapping("/numberOfEmployees")
+	public ResponseEntity<?> getNumberOfEmployees() {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.getNumberOfEmployees());		}
 }
