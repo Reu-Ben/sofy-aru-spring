@@ -11,10 +11,51 @@ public class CompanyListResponse {
 
 	private String name;
 
+	private String municipality;
+
+	private String address;
+
+	private String email;
+
+	private String npa;
+
+	private String officePhone;
+
+	private String clientType;
+
+	private String sector;
+
+	private String code;
+
+	private String subject;
+
+	private String numberOfEmployees;
+
+	private String aruReferee;
+
+	private String country;
+
+	private String notes;
+
+	private Boolean noTouch;
+
 	public CompanyListResponse(CompanyDTO company) {
 		id = company.getId();
 		name = company.getName();
+		municipality = company.getMunicipality();
+		address = company.getAddress();
+		email = company.getEmail();
+		npa = company.getNpa();
+		officePhone = company.getOfficePhone();
+		clientType = company.getClientTypeEnum().toString();
+		sector = company.getSector().getName();
+		code = company.getCode();
+		subject = company.getSubject();
+		numberOfEmployees = company.getNumberOfEmployees();
+		aruReferee = company.getAruReferee().getName() + " " + company.getAruReferee().getSurname();
+		country = company.getCountry().getName();
+		notes = company.getNotes();
+		noTouch = company.getNoTouch();
 	}
-	
 
 }

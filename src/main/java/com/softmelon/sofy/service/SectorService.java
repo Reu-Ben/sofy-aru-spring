@@ -1,0 +1,19 @@
+package com.softmelon.sofy.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+
+import com.softmelon.sofy.dto.SectorDTO;
+import com.softmelon.sofy.generics.service.PublicService;
+import com.softmelon.sofy.model.Sector;
+import com.softmelon.sofy.response.ListOfSectors;
+
+@Service
+public class SectorService extends PublicService<Sector, SectorDTO> {
+
+	public List<ListOfSectors> getSectors() {
+		return super.findAll().stream().map(sector -> new ListOfSectors(sector)).collect(Collectors.toList());
+	}
+}

@@ -1,9 +1,9 @@
 package com.softmelon.sofy.dto;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
+import com.softmelon.sofy.staticEnum.clientType;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,6 +18,33 @@ public class CompanyDTO extends AuditDTO {
 
 	private String name;
 
-	private List<ProjectDTO> projects = new ArrayList<>();
+	private List<ProjectDTO> projects;
 
+	private String municipality;
+
+	private String address;
+
+	private String email;
+
+	private String npa;
+
+	private String officePhone;
+
+	private clientType ClientTypeEnum;
+
+	private SectorDTO sector;
+
+	private String code;
+
+	private String subject;
+
+	private String numberOfEmployees;
+
+	private UserDTO aruReferee;
+
+	private CountryDTO country;
+
+	private String notes;
+
+	private Boolean noTouch;
 }

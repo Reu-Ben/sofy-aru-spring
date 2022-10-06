@@ -6,6 +6,6 @@ import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.model.Company;
 
 @Mapper(componentModel = "spring")
-public interface CompanyMapper extends IMapper<Company, CompanyDTO>{
+public interface CompanyMapper extends IMapper<Company, CompanyDTO> {
 
 }

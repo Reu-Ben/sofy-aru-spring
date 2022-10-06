@@ -11,8 +11,8 @@ import com.softmelon.sofy.model.BusinessLineType;
 import com.softmelon.sofy.response.BusinessLinesResponse;
 
 @Service
-public class BusinessLineTypeService extends PublicService<BusinessLineType,BusinessLineTypeDTO>{
-
+public class BusinessLineTypeService extends PublicService<BusinessLineType, BusinessLineTypeDTO> {
+	
 	public List<BusinessLinesResponse> findBusinessLines() {
 		return super.findAll().stream().map(business -> new BusinessLinesResponse(business))
 				.collect(Collectors.toList());

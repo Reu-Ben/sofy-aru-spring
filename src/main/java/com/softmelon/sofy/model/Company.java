@@ -7,8 +7,10 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
+import com.softmelon.sofy.staticEnum.clientType;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -28,5 +30,36 @@ public class Company extends AuditModel {
 
 	@OneToMany
 	private List<Project> projects;
+
+	private String municipality;
+
+	private String email;
+
+	private String npa;
+	
+	private String address;
+
+	private String officePhone;
+
+	private clientType ClientTypeEnum;
+
+	@OneToOne
+	private Sector sector;
+
+	private String code;
+
+	private String subject;
+
+	private String numberOfEmployees;
+
+	@OneToOne
+	private User aruReferee;
+
+	@OneToOne
+	private Country country;
+
+	private String notes;
+
+	private Boolean noTouch;
 
 }
