@@ -23,8 +23,6 @@ public class CreateCompanyRequest {
 
 	private String officePhone;
 
-	private Long countryId;
-
 	private clientTypeEnum clientType;
 
 	private Long sectorId;
@@ -37,7 +35,7 @@ public class CreateCompanyRequest {
 
 	private Long aruRefereeId;
 
-	private Long nationId;
+	private Long nation;
 
 	private String notes;
 

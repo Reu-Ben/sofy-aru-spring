@@ -44,6 +44,8 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	public void createCompany(CreateCompanyRequest request) {
 		CompanyDTO company = new CompanyDTO();
+		
+		System.out.println("REQ : " + request.toString());
 		company.setName(request.getName());
 		company.setMunicipality(request.getMunicipality());
 		company.setEmail(request.getEmail());
@@ -53,9 +55,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setSector(sectorService.read(request.getSectorId()));
 		company.setCode(request.getCode());
 		company.setSubject(request.getSubject());
-		company.setNumberOfEmployees(NumOfEmployeesEnum.valueOf(request.getNumberOfEmployees()));
+		//company.setNumberOfEmployees(NumOfEmployeesEnum.valueOf(request.getNumberOfEmployees()));
 		company.setAruReferee(userService.read(request.getAruRefereeId()));
-		company.setCountry(countryService.read(request.getCountryId()));
+		company.setCountry(countryService.read(request.getNation()));
 		company.setNotes(request.getNotes());
 		company.setNoTouch(request.getNoTouch());
 		company.setAddress(request.getAddress());
