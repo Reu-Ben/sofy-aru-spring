@@ -1,5 +1,6 @@
 package com.softmelon.sofy.request;
 
+import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
 import com.softmelon.sofy.staticEnum.clientTypeEnum;
 
 import lombok.Data;
@@ -13,11 +14,7 @@ public class CreateCompanyRequest {
 
 	private String municipality;
 
-	private String sector;
-
 	private String address;
-
-	private String phone;
 
 	private String email;
 
@@ -29,7 +26,7 @@ public class CreateCompanyRequest {
 
 	private String subject;
 
-	private String numberOfEmployees;
+	private NumOfEmployeesEnum numberOfEmployees;
 
 	private String code;
 
@@ -40,6 +37,6 @@ public class CreateCompanyRequest {
 	private String notes;
 
 	private Boolean noTouch;
-	
+
 	private String web;
 }
