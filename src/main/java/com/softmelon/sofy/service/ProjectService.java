@@ -384,5 +384,15 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setProjectFiles(fileService.uploadProjectFiles(files, id));
 		super.update(project);
 	}
+	
+	@Override
+	public void delete(Long id) {
+		CompanyDTO companyDTO = companyService.read(id);
+		List<ProjectDTO> projects = companyDTO.getProjects();
+		projects.forEach(c -> {
+			deleteProject(c.getId());
+		});
+		companyService.delete(id);	
+	}
 
 }

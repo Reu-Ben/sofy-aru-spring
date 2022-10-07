@@ -28,7 +28,7 @@ public class Company extends AuditModel {
 	private Long id;
 
 	private String name;
-
+    
 	@OneToMany
 	private List<Project> projects;
 
