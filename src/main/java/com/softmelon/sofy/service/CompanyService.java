@@ -43,8 +43,8 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	}
 
 	public void createCompany(CreateCompanyRequest request) {
-		CompanyDTO company = new CompanyDTO();		
- 		company.setName(request.getName());
+		CompanyDTO company = new CompanyDTO();
+		company.setName(request.getName());
 		company.setMunicipality(request.getMunicipality());
 		company.setEmail(request.getEmail());
 		company.setNpa(request.getNpa());
@@ -61,6 +61,27 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setAddress(request.getAddress());
 		company.setWeb(request.getWeb());
 		super.create(company);
+	}
+
+	public void update(CreateCompanyRequest request, Long id) {
+		CompanyDTO company = super.read(id);
+		company.setName(request.getName());
+		company.setMunicipality(request.getMunicipality());
+		company.setEmail(request.getEmail());
+		company.setNpa(request.getNpa());
+		company.setOfficePhone(request.getOfficePhone());
+		company.setClientType(request.getClientType());
+		company.setSector(sectorService.read(request.getSectorId()));
+		company.setCode(request.getCode());
+		company.setSubject(request.getSubject());
+		company.setNumberOfEmployees(request.getNumberOfEmployees());
+		company.setAruReferee(userService.read(request.getAruRefereeId()));
+		company.setCountry(countryService.read(request.getNation()));
+		company.setNotes(request.getNotes());
+		company.setNoTouch(request.getNoTouch());
+		company.setAddress(request.getAddress());
+		company.setWeb(request.getWeb());
+		super.update(company);
 	}
 
 	public List<ClientTypeResponse> getClientTypes() {

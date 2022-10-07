@@ -47,7 +47,9 @@ public class CompanyListResponse {
 		email = company.getEmail();
 		npa = company.getNpa();
 		officePhone = company.getOfficePhone();
-		clientType = company.getClientType().toString();
+		if (company.getClientType() != null) {
+			clientType = company.getClientType().toString();
+		}
 		sector = company.getSector().getName();
 		code = company.getCode();
 		subject = company.getSubject();
