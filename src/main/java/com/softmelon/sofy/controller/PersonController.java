@@ -41,5 +41,12 @@ public class PersonController {
 		personService.updatePerson(request, id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+	
+	@GetMapping("/belonging-lists")
+	public ResponseEntity<?> getBelongingLists(){
+		return ResponseEntity.status(HttpStatus.OK).body(personService.getBelongingLists());
+
+	}
+	
 
 }

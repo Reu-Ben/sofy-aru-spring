@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -92,5 +93,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setBelongingList(request.getBelongingList());
 		person.setNotes(request.getNotes());
 		super.update(person);
+	}
+	
+	public List<HashMap<Long, String>> getBelongingLists(){
+		for(Belon)
 	}
 }
