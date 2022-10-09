@@ -394,5 +394,15 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		});
 		companyService.delete(id);	
 	}
+	
+	public void deletePtojectToPerson(Long id) {
+		PersonDTO personDTO = personService.read(id);
+		List<ProjectDTO> project = personDTO.getProjects();
+		project.forEach(c -> {
+			deleteProject(c.getId());
+		});
+		personService.delete(id);
+		
+	}
 
 }

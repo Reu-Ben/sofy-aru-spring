@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +17,7 @@ import com.softmelon.sofy.request.CreatePersonRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.UpdatePersonRequest;
 import com.softmelon.sofy.service.PersonService;
+import com.softmelon.sofy.service.ProjectService;
 
 @RestController
 @RequestMapping("/api/v1/persons")
@@ -24,6 +26,9 @@ public class PersonController {
 
 	@Autowired
 	private PersonService personService;
+	
+	@Autowired
+	private ProjectService projectService;
 
 	@GetMapping("/findAll")
 	public ResponseEntity<?> readPersonByIdAndName() {
@@ -42,11 +47,11 @@ public class PersonController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 	
-	@GetMapping("/belonging-lists")
-	public ResponseEntity<?> getBelongingLists(){
-		return ResponseEntity.status(HttpStatus.OK).body(personService.getBelongingLists());
-
-	}
 	
+	@DeleteMapping("/delete/{id}")
+	public ResponseEntity<?> deltePerson(@PathVariable("id") Long id){
+		projectService.deletePtojectToPerson(id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
 
 }

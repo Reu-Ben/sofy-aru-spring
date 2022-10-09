@@ -94,8 +94,5 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNotes(request.getNotes());
 		super.update(person);
 	}
-	
-	public List<HashMap<Long, String>> getBelongingLists(){
-		for(Belon)
-	}
+	 
 }
