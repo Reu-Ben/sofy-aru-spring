@@ -12,6 +12,7 @@ import com.softmelon.sofy.model.Person;
 import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
 import com.softmelon.sofy.response.PersonNameResponse;
+import com.softmelon.sofy.response.UpdatePersonRequest;
 
 @Service
 public class PersonService extends PublicService<Person, PersonDTO> {
@@ -67,4 +68,29 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		super.create(person);
 	}
 
+	public void updatePerson(UpdatePersonRequest request, Long id) {
+		PersonDTO person = super.read(id);
+		person.setName(request.getName());
+		person.setSurname(request.getSurname());
+		person.setSex(request.getSex());
+		person.setNation(countryService.read(request.getCountryId()));
+		person.setDateOfBirth(request.getDateOfBirth());
+		person.setMobile(request.getMobile());
+		person.setPrivateMail(request.getPrivateMail());
+		person.setNationality(request.getNationality());
+		person.setMail(request.getMail());
+		person.setNoTouch(request.getNoTouch());
+		person.setTelephoneNumber(request.getTelephoneNumber());
+		person.setMunicipality(request.getMunicipality());
+		person.setState(request.getState());
+		person.setTribute(request.getTribute());
+		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
+		person.setResidenceAddress(request.getResidenceAddress());
+		person.setNpa(request.getNpa());
+		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
+		person.setEductionalTitle(request.getEductionalTitle());
+		person.setBelongingList(request.getBelongingList());
+		person.setNotes(request.getNotes());
+		super.update(person);
+	}
 }
