@@ -12,9 +12,6 @@ import com.softmelon.sofy.model.Person;
 import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
 import com.softmelon.sofy.response.PersonNameResponse;
-import com.softmelon.sofy.staticEnum.BelonginListEnum;
-import com.softmelon.sofy.staticEnum.SexEnum;
-import com.softmelon.sofy.staticEnum.StateEnum;
 
 @Service
 public class PersonService extends PublicService<Person, PersonDTO> {
@@ -60,7 +57,6 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setMunicipality(request.getMunicipality());
 		person.setState(request.getState());
 		person.setTribute(request.getTribute());
-		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
 		person.setResidenceAddress(request.getResidenceAddress());
 		person.setNpa(request.getNpa());
