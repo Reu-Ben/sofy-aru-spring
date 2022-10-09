@@ -1,11 +1,2 @@
 INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('1','test_owenr', 'CPU XTM');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('2','test_owenr1', 'J & J limited');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('3','test_owenr2', 'Jim Nacksis');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('4','test_owenr3', 'Brizzi Days');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('5','test_owenr4', 'Softmelon Engineering');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('6','test_owenr5', 'FAANG');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('7','test_owenr6', 'GOOGLE');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('8','test_owenr7', 'NETFLIX');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('9','test_owenr8', 'AMAZON');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('10','test_owenr9', 'EBAY');
-INSERT IGNORE INTO sofy.Company (`id`,`owner`, `name`) VALUES ('11','test_owenr10', 'SLACK');
+ 
