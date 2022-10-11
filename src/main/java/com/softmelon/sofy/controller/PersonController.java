@@ -26,7 +26,7 @@ public class PersonController {
 
 	@Autowired
 	private PersonService personService;
-	
+
 	@Autowired
 	private ProjectService projectService;
 
@@ -40,18 +40,21 @@ public class PersonController {
 		personService.createPerson(request);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
-	
+
 	@PutMapping("/update/{id}")
-	public ResponseEntity<?> updatePerson(@PathVariable("id") Long id, @RequestBody UpdatePersonRequest request){
+	public ResponseEntity<?> updatePerson(@PathVariable("id") Long id, @RequestBody UpdatePersonRequest request) {
 		personService.updatePerson(request, id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
-	
-	
+
 	@DeleteMapping("/delete/{id}")
-	public ResponseEntity<?> deltePerson(@PathVariable("id") Long id){
+	public ResponseEntity<?> deltePerson(@PathVariable("id") Long id) {
 		projectService.deletePtojectToPerson(id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
+	@GetMapping("/personCards")
+	public ResponseEntity<?> getAllPeople() {
+		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllPeople());
+	}
 }

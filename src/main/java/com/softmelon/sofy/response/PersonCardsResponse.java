@@ -1,0 +1,74 @@
+package com.softmelon.sofy.response;
+
+import com.softmelon.sofy.dto.PersonDTO;
+
+import lombok.Data;
+
+@Data
+public class PersonCardsResponse {
+
+	private Long id;
+
+	private String fullName;
+
+	private String dateOfBirth;
+
+	private String state;
+
+	private String residenceAddress;
+
+	private String npa;
+
+	private String municipality;
+
+	private String country;
+
+	private String nationality;
+
+	private String eductionalTitle;
+
+	private String belongingList;
+
+	private Boolean noTouch;
+
+	private Boolean tribute;
+
+	private String telephoneNumber;
+
+	private String privatePhoneNumber;
+
+	private String mobile;
+
+	private String mail;
+
+	private String privateMail;
+
+	private String professionalSector;
+
+	private String notes;
+
+	private String sex;
+
+	public PersonCardsResponse(PersonDTO dto) {
+		id = dto.getId();
+		sex = dto.getSex().toString();
+		fullName = dto.getName() + " " + dto.getSurname();
+		dateOfBirth = dto.getDateOfBirth().toGMTString().substring(0, 11);
+		state = dto.getState().toString();
+		residenceAddress = dto.getResidenceAddress();
+		npa = dto.getNpa();
+		municipality = dto.getMunicipality();
+		country = dto.getNation().getName();
+		nationality = dto.getNationality();
+		eductionalTitle = dto.getEductionalTitle();
+		belongingList = dto.getBelongingList().toString();
+		noTouch = dto.getNoTouch();
+		tribute = dto.getTribute();
+		telephoneNumber = dto.getTelephoneNumber();
+		privateMail = dto.getPrivateMail();
+		privatePhoneNumber = dto.getPrivatePhoneNumber();
+		mobile = dto.getMobile();
+		professionalSector = dto.getProfessionalSector().getName();
+		notes = dto.getNotes();
+	}
+}

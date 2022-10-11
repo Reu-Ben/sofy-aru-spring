@@ -1,6 +1,5 @@
 package com.softmelon.sofy.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -12,6 +11,7 @@ import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Person;
 import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
+import com.softmelon.sofy.response.PersonCardsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.UpdatePersonRequest;
 
@@ -50,10 +50,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setSex(request.getSex());
 		person.setNation(countryService.read(request.getCountryId()));
 		person.setDateOfBirth(request.getDateOfBirth());
-		person.setMobile(request.getMobile());
-		person.setPrivateMail(request.getPrivateMail());
+ 		person.setPrivateMail(request.getPrivateMail());
 		person.setNationality(request.getNationality());
-		person.setMail(request.getMail());
+ 		person.setMail(request.getMail());
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setMunicipality(request.getMunicipality());
@@ -94,5 +93,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNotes(request.getNotes());
 		super.update(person);
 	}
-	 
+
+	public List<PersonCardsResponse> findAllPeople() {
+		return super.findAll().stream().map(person -> new PersonCardsResponse(person)).collect(Collectors.toList());
+	}
+
 }
