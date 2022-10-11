@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreatePersonRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.response.PersonRespone;
 import com.softmelon.sofy.response.UpdatePersonRequest;
 import com.softmelon.sofy.service.PersonService;
 import com.softmelon.sofy.service.ProjectService;
@@ -33,6 +34,11 @@ public class PersonController {
 	@GetMapping("/findAll")
 	public ResponseEntity<?> readPersonByIdAndName() {
 		return ResponseEntity.ok(personService.getAllPersonName());
+	}
+
+	@GetMapping("/findById/{id}")
+	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(new PersonRespone(personService.read(id)));
 	}
 
 	@PostMapping("/create")

@@ -50,12 +50,21 @@ public class CompanyListResponse {
 		if (company.getClientType() != null) {
 			clientType = company.getClientType().toString();
 		}
-		sector = company.getSector().getName();
+		if (company.getSector() != null) {
+			sector = company.getSector().getName();
+		}
 		code = company.getCode();
 		subject = company.getSubject();
-		numberOfEmployees = company.getNumberOfEmployees().toString();
-		aruReferee = company.getAruReferee().getName() + " " + company.getAruReferee().getSurname();
-		country = company.getCountry().getName();
+		if (company.getNumberOfEmployees() != null) {
+			numberOfEmployees = company.getNumberOfEmployees().toString();
+		}
+		if (company.getAruReferee() != null) {
+			aruReferee = company.getAruReferee().getName() + " " + company.getAruReferee().getSurname();
+
+		}
+		if (company.getCountry() != null) {
+			country = company.getCountry().getName();
+		}
 		notes = company.getNotes();
 		noTouch = company.getNoTouch();
 	}
