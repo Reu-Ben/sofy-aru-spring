@@ -67,7 +67,7 @@ public class PersonCardsResponse {
 		telephoneNumber = dto.getTelephoneNumber();
 		privateMail = dto.getPrivateMail();
 		privatePhoneNumber = dto.getPrivatePhoneNumber();
-		mobile = dto.getMobile();
+		mobile = dto.getTelephoneNumber();
 		professionalSector = dto.getProfessionalSector().getName();
 		notes = dto.getNotes();
 	}

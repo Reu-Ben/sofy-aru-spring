@@ -66,8 +66,6 @@ public class Person extends AuditModel {
 
 	private String privatePhoneNumber;
 
-	private String mobile;
-
 	private String mail;
 
 	private String privateMail;

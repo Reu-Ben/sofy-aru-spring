@@ -61,7 +61,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
 		person.setResidenceAddress(request.getResidenceAddress());
 		person.setNpa(request.getNpa());
-		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
+  		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
 		person.setEductionalTitle(request.getEductionalTitle());
 		person.setBelongingList(request.getBelongingList());
 		person.setNotes(request.getNotes());
@@ -75,8 +75,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setSex(request.getSex());
 		person.setNation(countryService.read(request.getCountryId()));
 		person.setDateOfBirth(request.getDateOfBirth());
-		person.setMobile(request.getMobile());
-		person.setPrivateMail(request.getPrivateMail());
+ 		person.setPrivateMail(request.getPrivateMail());
 		person.setNationality(request.getNationality());
 		person.setMail(request.getMail());
 		person.setNoTouch(request.getNoTouch());
