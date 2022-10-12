@@ -4,9 +4,7 @@ import lombok.Data;
 
 @Data
 public class UpdateUserRequest {
-
-	private String password;
-
+	
 	private String email;
 
 	private String name;

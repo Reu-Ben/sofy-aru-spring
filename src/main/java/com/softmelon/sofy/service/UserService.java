@@ -129,18 +129,14 @@ public class UserService extends PublicService<User, UserDTO> {
 		user.setSurname(createUserRequest.getSurname());
 		user.setEmail(createUserRequest.getEmail());
 		user.setInitials(createUserRequest.getInitials());
-		if(createUserRequest.getPassword() != null) {
-			user.setPassword(passwordEncoder.encode(createUserRequest.getPassword()));
-		}
 		super.update(user);
 		HourlyRateDTO rate = hourlyRateService.findByUserId(id);
 		rate.setHourCost(createUserRequest.getHourlyRateRequest().getHourCost());
 		rate.setHourTarriff(createUserRequest.getHourlyRateRequest().getHourTarriff());
 		rate.setValidFrom(createUserRequest.getHourlyRateRequest().getValidFrom());
 		hourlyRateService.update(rate);
-
-		mailService.sendEMailWithAuthentication(user.getEmail(), "Hello " + user.getName() + ", Update has been done correctly" ,"Update Communication");
-
+		mailService.sendEMailWithAuthentication(user.getEmail(),
+				"Hello " + user.getName() + ", Update has been done correctly", "Update Communication");
 	}
 
 	private Integer getUsersProjects(Long userId) {
