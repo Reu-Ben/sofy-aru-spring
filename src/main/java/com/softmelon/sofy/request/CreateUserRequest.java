@@ -16,9 +16,11 @@ public class CreateUserRequest {
 	private String surname;
 
 	private String initials;
-	
+
+	private String message;
+
 	private String contact;
-	
+
 	private HourlyRateRequest hourlyRateRequest;
 
 }

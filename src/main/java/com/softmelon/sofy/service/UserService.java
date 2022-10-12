@@ -107,7 +107,8 @@ public class UserService extends PublicService<User, UserDTO> {
 			hourlyRateService.create(rate);
 
 			mailService.sendEMailWithAuthentication(created.getEmail(),
-					this.buildDefaultPasswordMail(created.getSurname(), randomPassword), "Password Communication");
+					this.buildDefaultPasswordMail(created.getSurname(), randomPassword, createUserRequest.getMessage()),
+					"Password Communication");
 
 		} else {
 			throw new UserExistsException();
@@ -201,9 +202,9 @@ public class UserService extends PublicService<User, UserDTO> {
 				+ "or you have not made the request.</p>";
 	}
 
-	private String buildDefaultPasswordMail(String name, String temporalPassword) {
+	private String buildDefaultPasswordMail(String name, String temporalPassword, String message) {
 		return "Hello, " + name + " Here is your temporal password: " + temporalPassword
-				+ " <br/> Please update your password after login";
+				+ "Please update your password after login. " + message;
 	}
 
 	public List<ProjectManageresResponse> getProjectManagers() {
