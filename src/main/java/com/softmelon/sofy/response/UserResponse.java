@@ -5,15 +5,13 @@ import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.HourlyRateDTO;
 import com.softmelon.sofy.dto.UserDTO;
-import com.softmelon.sofy.request.CreateUserRequest;
-import com.softmelon.sofy.request.HourlyRateRequest;
 
 import lombok.Data;
 
 @Data
 public class UserResponse {
 
-	private List<RolesResponse> roleId;
+	private List<RolesResponse> role;
 
 	private String email;
 
@@ -23,15 +21,13 @@ public class UserResponse {
 
 	private String initials;
 
-	private String message;
-
 	private String contact;
 
 	private HourlyRateResponse hourlyRateResponse;
 
 	public UserResponse(UserDTO user, HourlyRateDTO hourlyRateDTO) {
-
-		roleId = user.getAuthority().stream().map(role -> new RolesResponse(role)).collect(Collectors.toList());
+		surname = user.getSurname();
+		role = user.getAuthority().stream().map(role -> new RolesResponse(role)).collect(Collectors.toList());
 		email = user.getEmail();
 		name = user.getSurname();
 		initials = user.getInitials();

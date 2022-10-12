@@ -96,6 +96,7 @@ public class UserService extends PublicService<User, UserDTO> {
 			createUserRequest.getRoleId().forEach(id -> {
 				auth.add(roleService.read(id));
 			});
+			user.setContact(createUserRequest.getContact());
 			user.setInitials(createUserRequest.getInitials());
 			user.setAuthority(auth);
 			user.setPassword(passwordEncoder.encode(randomPassword));
@@ -244,8 +245,8 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ProjectManageresResponse> getProjectManagers() {
 		return super.findAll().stream().map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
 	}
-	
+
 	public UserResponse userRead(Long id) {
-		return new UserResponse(super.read(id),hourlyRateService.findByUserId(id));
+		return new UserResponse(super.read(id), hourlyRateService.findByUserId(id));
 	}
 }
