@@ -139,14 +139,14 @@ public class UserService extends PublicService<User, UserDTO> {
 		mailService.sendEMailWithAuthentication(user.getEmail(),
 				"Hello " + user.getName() + ", Update has been done correctly", "Update Communication");
 	}
-	
+
 	@org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRED)
 	public void updateUserPassword(UpdateUserPassword updateUserPasswordRequest, Long id) {
 		UserDTO user = super.read(id);
 		user.setPassword(passwordEncoder.encode(updateUserPasswordRequest.getPassword()));
+		user.setEmail(updateUserPasswordRequest.getMail());
 		super.update(user);
 	}
-	
 
 	private Integer getUsersProjects(Long userId) {
 		return projectRepository.findAllByProjectManagerId(userId).stream()
