@@ -37,6 +37,7 @@ import com.softmelon.sofy.request.UpdateUserRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.response.ProjectManageresResponse;
+import com.softmelon.sofy.response.UserResponse;
 import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
 
 import lombok.extern.slf4j.Slf4j;
@@ -242,5 +243,9 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public List<ProjectManageresResponse> getProjectManagers() {
 		return super.findAll().stream().map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
+	}
+	
+	public UserResponse userRead(Long id) {
+		return new UserResponse(super.read(id),hourlyRateService.findByUserId(id));
 	}
 }

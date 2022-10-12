@@ -25,6 +25,7 @@ import com.softmelon.sofy.request.UserInformationUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.UserAccountDetailsResponse;
 import com.softmelon.sofy.response.UserInformationResponse;
+import com.softmelon.sofy.response.UserResponse;
 import com.softmelon.sofy.service.UserInformationService;
 import com.softmelon.sofy.service.UserService;
 
@@ -71,6 +72,12 @@ public class UserController {
 	@GetMapping("/{id}")
 	public ResponseEntity<?> findByUserId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(new UserAccountDetailsResponse(userService.read(id)));
+	}
+	
+	@GetMapping("/user-information/{userId}")
+	public ResponseEntity<?> getUserInformationUpdate(@PathVariable("userId") Long userId) {
+		return ResponseEntity.status(HttpStatus.OK)
+				.body(userService.userRead(userId));
 	}
 
 	@GetMapping("/{userId}/user_information")

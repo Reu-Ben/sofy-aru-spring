@@ -61,5 +61,7 @@ public class User extends AuditModel {
 	private Boolean firstLogin;
 
 	private String initials;
+	
+	private String contact;
 
 }

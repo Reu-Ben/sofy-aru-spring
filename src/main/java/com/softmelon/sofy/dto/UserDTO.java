@@ -42,4 +42,6 @@ public class UserDTO extends AbstractDTO {
 	private Boolean firstLogin;
 
 	private String initials;
+	
+	private String contact;
 }
