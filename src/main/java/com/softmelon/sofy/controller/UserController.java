@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.UpdateAvatarRequest;
+import com.softmelon.sofy.request.UpdateUserRequest;
 import com.softmelon.sofy.request.UserInformationUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.UserAccountDetailsResponse;
@@ -36,6 +37,12 @@ public class UserController {
 
 	@Autowired
 	private UserInformationService userInformationService;
+
+	@PutMapping("/update/{id}")
+	public ResponseEntity<?> findAllUsers(@PathVariable("id") Long id, @RequestBody UpdateUserRequest request) {
+		userService.updateUser(request, id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
 
 	@GetMapping("/findAll/{pageNo}/{pageSize}")
 	public ResponseEntity<?> findAllUsers(@PathVariable("pageNo") int pageNo, @PathVariable("pageSize") int pageSize)

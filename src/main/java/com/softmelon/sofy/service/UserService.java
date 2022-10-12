@@ -8,8 +8,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import javax.transaction.Transactional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
@@ -34,6 +32,7 @@ import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.PasswordUpdateRequest;
 import com.softmelon.sofy.request.UpdateAvatarRequest;
+import com.softmelon.sofy.request.UpdateUserRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.response.ProjectManageresResponse;
@@ -117,6 +116,31 @@ public class UserService extends PublicService<User, UserDTO> {
 		} else {
 			throw new UserExistsException();
 		}
+	}
+
+	@org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRED)
+	public void updateUser(UpdateUserRequest createUserRequest, Long id) {
+		UserDTO user = super.read(id);
+
+		if (!mailService.isValidEmailAddress(createUserRequest.getEmail())) {
+			throw new EmailInvalid("The specified Email is Invalid");
+		}
+		user.setName(createUserRequest.getName());
+		user.setSurname(createUserRequest.getSurname());
+		user.setEmail(createUserRequest.getEmail());
+		user.setInitials(createUserRequest.getInitials());
+		if(createUserRequest.getPassword() != null) {
+			user.setPassword(passwordEncoder.encode(createUserRequest.getPassword()));
+		}
+		super.update(user);
+		HourlyRateDTO rate = hourlyRateService.findByUserId(id);
+		rate.setHourCost(createUserRequest.getHourlyRateRequest().getHourCost());
+		rate.setHourTarriff(createUserRequest.getHourlyRateRequest().getHourTarriff());
+		rate.setValidFrom(createUserRequest.getHourlyRateRequest().getValidFrom());
+		hourlyRateService.update(rate);
+
+		mailService.sendEMailWithAuthentication(user.getEmail(), "Hello " + user.getName() + ", Update has been done correctly" ,"Update Communication");
+
 	}
 
 	private Integer getUsersProjects(Long userId) {
