@@ -4,13 +4,13 @@ import lombok.Data;
 
 @Data
 public class UpdateUserPassword {
-	
+
 	private String mail;
-	
-	private String password1;
-	
-	private String password2;
-	
+
+	private String newPassword;
+
+	private String repeatNewPassword;
+
 	private String oldPassword;
 
 }

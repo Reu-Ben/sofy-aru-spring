@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -18,14 +17,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.request.CreateUserRequest;
-import com.softmelon.sofy.request.UpdateAvatarRequest;
 import com.softmelon.sofy.request.UpdateUserPassword;
 import com.softmelon.sofy.request.UpdateUserRequest;
 import com.softmelon.sofy.request.UserInformationUpdateRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.UserAccountDetailsResponse;
 import com.softmelon.sofy.response.UserInformationResponse;
-import com.softmelon.sofy.response.UserResponse;
 import com.softmelon.sofy.service.UserInformationService;
 import com.softmelon.sofy.service.UserService;
 
@@ -97,19 +94,6 @@ public class UserController {
 	public ResponseEntity<?> searchUsers(@RequestParam(value = "query", required = false) String query,
 			Pageable pageable) {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.search(query, pageable));
-	}
-
-	@PatchMapping("/{userId}/upload-avatar")
-	public ResponseEntity<?> updateAvatar(@PathVariable("userId") Long userId,
-			@RequestBody UpdateAvatarRequest updateAvatarRequest) {
-		userService.updateAvatar(userId, updateAvatarRequest);
-		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("message", "avatar updated"));
-	}
-
-	@DeleteMapping("/{userId}/remove-avatar")
-	public ResponseEntity<?> removeAvatar(@PathVariable("userId") Long userId) {
-		userService.deleteAvatar(userId);
-		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", "avatar removed"));
 	}
 
 	@GetMapping("/project-managers")

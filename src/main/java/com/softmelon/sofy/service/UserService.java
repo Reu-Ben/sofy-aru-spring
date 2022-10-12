@@ -31,8 +31,6 @@ import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
-import com.softmelon.sofy.request.PasswordUpdateRequest;
-import com.softmelon.sofy.request.UpdateAvatarRequest;
 import com.softmelon.sofy.request.UpdateUserPassword;
 import com.softmelon.sofy.request.UpdateUserRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
@@ -146,9 +144,11 @@ public class UserService extends PublicService<User, UserDTO> {
 	@org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRED)
 	public void updateUserPassword(UpdateUserPassword updateUserPasswordRequest, Long id) {
 		UserDTO user = super.read(id);
-		if (passwordEncoder.matches(updateUserPasswordRequest.getOldPassword(),user.getPassword())
-				&& updateUserPasswordRequest.getPassword1().equals(updateUserPasswordRequest.getPassword2())) {
-			user.setPassword(passwordEncoder.encode(updateUserPasswordRequest.getPassword2()));
+		if (passwordEncoder.matches(updateUserPasswordRequest.getOldPassword(), user.getPassword())) {
+			if (updateUserPasswordRequest.getRepeatNewPassword().equals(updateUserPasswordRequest.getNewPassword())) {
+				throw new PasswordMisMatchException("THE NEW PASSWORD DOES NOT MATCH THE REPEAT NEW PASSWORD");
+			}
+			user.setPassword(passwordEncoder.encode(updateUserPasswordRequest.getNewPassword()));
 			user.setEmail(updateUserPasswordRequest.getMail());
 			super.update(user);
 		} else
@@ -179,22 +179,6 @@ public class UserService extends PublicService<User, UserDTO> {
 		return CustomResponseBuilder.build("reset_password_token", token);
 	}
 
-	public void processResetPassword(String token) {
-		this.getUserByResetToken(token);
-	}
-
-	public Map<Object, Object> updatePassword(PasswordUpdateRequest passwordUpdateRequest) {
-		var userByResetToken = this.getUserByResetToken(passwordUpdateRequest.getToken());
-		var encodedPassword = passwordEncoder.encode(passwordUpdateRequest.getPassword());
-		userByResetToken.setPassword(encodedPassword);
-		return CustomResponseBuilder.build("message", "password update successful");
-	}
-
-	private User getUserByResetToken(String token) {
-		return ((UserRepository) repository).findByResetPasswordToken(token)
-				.orElseThrow(() -> new UserNotFoundException(String.format(USER_NOT_FOUND_MESSAGE, "email", token)));
-	}
-
 	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {
 		validatePageNumber(pageNo, pageSize);
 		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
@@ -218,16 +202,6 @@ public class UserService extends PublicService<User, UserDTO> {
 
 		return repository.findAll().stream().map(user -> mapper.toDTO(user)).map(ListOfUsersResponse::new)
 				.collect(Collectors.toList());
-	}
-
-	public void updateAvatar(Long userId, UpdateAvatarRequest updateAvatarRequest) {
-		UserDTO user = super.read(userId);
-		super.update(user);
-	}
-
-	public void deleteAvatar(Long userId) {
-		UserDTO user = super.read(userId);
-		super.update(user);
 	}
 
 	public void deleteUser(Long id) {
