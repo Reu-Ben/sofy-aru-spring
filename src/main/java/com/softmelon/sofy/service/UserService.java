@@ -22,6 +22,7 @@ import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.EmailInvalid;
 import com.softmelon.sofy.exceptions.PagableException;
+import com.softmelon.sofy.exceptions.PasswordMisMatchException;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -145,9 +146,14 @@ public class UserService extends PublicService<User, UserDTO> {
 	@org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRED)
 	public void updateUserPassword(UpdateUserPassword updateUserPasswordRequest, Long id) {
 		UserDTO user = super.read(id);
-		user.setPassword(passwordEncoder.encode(updateUserPasswordRequest.getPassword()));
-		user.setEmail(updateUserPasswordRequest.getMail());
-		super.update(user);
+		if (passwordEncoder.matches(updateUserPasswordRequest.getOldPassword(),user.getPassword())
+				&& updateUserPasswordRequest.getPassword1().equals(updateUserPasswordRequest.getPassword2())) {
+			user.setPassword(passwordEncoder.encode(updateUserPasswordRequest.getPassword2()));
+			user.setEmail(updateUserPasswordRequest.getMail());
+			super.update(user);
+		} else
+			throw new PasswordMisMatchException(
+					"the old password does not coincide with the one entered or the two passwords do not match");
 	}
 
 	private Integer getUsersProjects(Long userId) {

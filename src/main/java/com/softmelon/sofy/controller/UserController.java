@@ -45,6 +45,7 @@ public class UserController {
 		userService.updateUser(request, id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+
 	@PutMapping("/update-password/{id}")
 	public ResponseEntity<?> updateUserPassword(@PathVariable("id") Long id, @RequestBody UpdateUserPassword request) {
 		userService.updateUserPassword(request, id);
@@ -73,11 +74,10 @@ public class UserController {
 	public ResponseEntity<?> findByUserId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(new UserAccountDetailsResponse(userService.read(id)));
 	}
-	
+
 	@GetMapping("/user-information/{userId}")
 	public ResponseEntity<?> getUserInformationUpdate(@PathVariable("userId") Long userId) {
-		return ResponseEntity.status(HttpStatus.OK)
-				.body(userService.userRead(userId));
+		return ResponseEntity.status(HttpStatus.OK).body(userService.userRead(userId));
 	}
 
 	@GetMapping("/{userId}/user_information")

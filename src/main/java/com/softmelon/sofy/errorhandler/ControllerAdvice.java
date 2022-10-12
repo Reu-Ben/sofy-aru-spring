@@ -14,6 +14,7 @@ import com.softmelon.sofy.exceptions.EmailInvalid;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.exceptions.MethodNotAvailableException;
 import com.softmelon.sofy.exceptions.PagableException;
+import com.softmelon.sofy.exceptions.PasswordMisMatchException;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
@@ -79,6 +80,13 @@ public class ControllerAdvice {
 	
 	@ExceptionHandler(EmailInvalid.class)
 	public ResponseEntity<?> handleEmailInvalidException(EmailInvalid ex) {
+		Map<String, String> response = new HashMap<>();
+		response.put("message", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+	}
+	
+	@ExceptionHandler(PasswordMisMatchException.class)
+	public ResponseEntity<?> handlePasswordMisMatchException(PasswordMisMatchException ex) {
 		Map<String, String> response = new HashMap<>();
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
