@@ -9,9 +9,7 @@ import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.Lob;
 import javax.persistence.ManyToMany;
-import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -38,12 +36,6 @@ public class User extends AuditModel {
 	private String name;
 
 	private String surname;
-
-	@Lob
-	private String avatar;
-
-	@OneToOne
-	private Country country;
 
 	@ManyToMany(fetch = FetchType.EAGER)
 	private Set<Role> authority = new HashSet<>();

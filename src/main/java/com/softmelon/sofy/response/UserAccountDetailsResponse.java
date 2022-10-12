@@ -27,7 +27,6 @@ public class UserAccountDetailsResponse {
 	public UserAccountDetailsResponse(UserDTO user) {
 		id = user.getId();
 		name = user.getName();
-		avatar = user.getAvatar();
 		surname = user.getSurname();
 		email = user.getEmail();
 		status = user.getIsActive();

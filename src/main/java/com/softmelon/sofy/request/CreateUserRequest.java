@@ -1,21 +1,22 @@
 package com.softmelon.sofy.request;
 
+import java.util.List;
+
 import lombok.Data;
 
 @Data
 public class CreateUserRequest {
 
+	private List<Long> roleId;
+
+	private String email;
+
 	private String name;
 
 	private String surname;
 
-	private String email;
-
-	private String avatar;
-
+	private String initials;
+	
 	private String contact;
 
-	private Long countryId;
-
-	private Long roleId;
 }

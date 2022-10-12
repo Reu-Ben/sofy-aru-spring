@@ -70,8 +70,4 @@ public class UserDetailsImplementatation implements UserDetails {
 		return user.getEmail();
 	}
 
-	public String getAvatar() {
-		return user.getAvatar();
-	}
-
 }

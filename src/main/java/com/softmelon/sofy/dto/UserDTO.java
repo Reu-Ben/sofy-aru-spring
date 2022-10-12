@@ -2,9 +2,11 @@ package com.softmelon.sofy.dto;
 
 import java.util.HashSet;
 import java.util.Set;
-import javax.persistence.Lob;
+
 import org.springframework.lang.Nullable;
+
 import com.softmelon.sofy.domain.dto.AbstractDTO;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -24,11 +26,6 @@ public class UserDTO extends AbstractDTO {
 	private String email;
 
 	private String password;
-
-	@Lob
-	private String avatar;
-
-	private CountryDTO country;
 
 	private Set<RoleDTO> authority = new HashSet<>();
 

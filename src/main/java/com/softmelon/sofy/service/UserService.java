@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
+import com.softmelon.sofy.exceptions.EmailInvalid;
 import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
@@ -42,9 +43,6 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	@Autowired
 	private PasswordEncoder passwordEncoder;
-
-	@Autowired
-	private CountryService countryService;
 
 	@Autowired
 	private RoleService roleService;
@@ -77,17 +75,19 @@ public class UserService extends PublicService<User, UserDTO> {
 	public void create(CreateUserRequest createUserRequest) {
 
 		if (((UserRepository) repository).findByEmail(createUserRequest.getEmail()).isEmpty()) {
+			if (!mailService.isValidEmailAddress(createUserRequest.getEmail())) {
+				throw new EmailInvalid("The specified Email is Invalid");
+			}
 			Set<RoleDTO> auth = new HashSet<>();
 			UserDTO user = new UserDTO();
 			String randomPassword = passwordGenerator.getPassword(6);
-			System.out.println("Password : " + randomPassword);
 			user.setName(createUserRequest.getName());
 			user.setSurname(createUserRequest.getSurname());
 			user.setEmail(createUserRequest.getEmail());
-			user.setAvatar(createUserRequest.getAvatar());
-			auth.add(roleService.read(createUserRequest.getRoleId()));
+			createUserRequest.getRoleId().forEach(id -> {
+				auth.add(roleService.read(id));
+			});
 			user.setAuthority(auth);
-			user.setCountry(countryService.read(createUserRequest.getCountryId()));
 			user.setPassword(passwordEncoder.encode(randomPassword));
 			user.setIsAccountNonExpired(true);
 			user.setIsAccountNonLocked(true);
@@ -96,7 +96,6 @@ public class UserService extends PublicService<User, UserDTO> {
 			UserDTO created = super.create(user);
 			mailService.sendEMailWithAuthentication(created.getEmail(),
 					this.buildDefaultPasswordMail(created.getSurname(), randomPassword), "Password Communication");
-			
 
 		} else {
 			throw new UserExistsException();
@@ -169,13 +168,11 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public void updateAvatar(Long userId, UpdateAvatarRequest updateAvatarRequest) {
 		UserDTO user = super.read(userId);
-		user.setAvatar(updateAvatarRequest.getAvatar());
 		super.update(user);
 	}
 
 	public void deleteAvatar(Long userId) {
 		UserDTO user = super.read(userId);
-		user.setAvatar("");
 		super.update(user);
 	}
 
@@ -193,7 +190,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	private String buildDefaultPasswordMail(String name, String temporalPassword) {
-		return "Hello, " + name  + " Here is your temporal password: " + temporalPassword 
+		return "Hello, " + name + " Here is your temporal password: " + temporalPassword
 				+ " <br/> Please update your password after login";
 	}
 

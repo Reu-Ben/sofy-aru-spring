@@ -23,8 +23,6 @@ public class ListOfUsersResponse {
 
 	private Boolean status;
 
-	private String avatar;
-
 	private Integer numberOfProjects;
 
 	public ListOfUsersResponse(UserDTO user, Integer numberOfProjects) {
@@ -35,7 +33,6 @@ public class ListOfUsersResponse {
 		this.numberOfProjects = numberOfProjects;
 		surname = user.getSurname();
 		status = user.getIsActive();
-		avatar = user.getAvatar();
 	}
 
 	public ListOfUsersResponse(UserDTO user) {
@@ -45,6 +42,5 @@ public class ListOfUsersResponse {
 		name = user.getName();
 		surname = user.getSurname();
 		status = user.getIsActive();
-		avatar = user.getAvatar();
 	}
 }
