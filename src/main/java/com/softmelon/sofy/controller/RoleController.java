@@ -20,6 +20,6 @@ public class RoleController {
 
 	@GetMapping("/findAll")
 	public ResponseEntity<?> findAll() {
-		return ResponseEntity.status(HttpStatus.OK).body(roleService.findAll());
+		return ResponseEntity.status(HttpStatus.OK).body(roleService.findAllRoles());
 	}
 }
