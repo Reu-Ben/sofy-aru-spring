@@ -16,6 +16,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.dto.HourlyRateDTO;
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.EmailInvalid;
@@ -54,6 +55,9 @@ public class UserService extends PublicService<User, UserDTO> {
 	private ProjectRepository projectRepository;
 
 	@Autowired
+	private HourlyCostService hourlyRateService;
+
+	@Autowired
 	private EmailService emailService;
 
 	@Autowired // CORRECT MAIL SEVICE
@@ -87,6 +91,7 @@ public class UserService extends PublicService<User, UserDTO> {
 			createUserRequest.getRoleId().forEach(id -> {
 				auth.add(roleService.read(id));
 			});
+			user.setInitials(createUserRequest.getInitials());
 			user.setAuthority(auth);
 			user.setPassword(passwordEncoder.encode(randomPassword));
 			user.setIsAccountNonExpired(true);
@@ -94,6 +99,13 @@ public class UserService extends PublicService<User, UserDTO> {
 			user.setIsActive(true);
 			user.setIsCredentialsNonExpired(true);
 			UserDTO created = super.create(user);
+			HourlyRateDTO rate = new HourlyRateDTO();
+			rate.setHourCost(createUserRequest.getHourlyRateRequest().getHourCost());
+			rate.setHourTarriff(createUserRequest.getHourlyRateRequest().getHourTarriff());
+			rate.setValidFrom(createUserRequest.getHourlyRateRequest().getValidFrom());
+			rate.setUser(created);
+			hourlyRateService.create(rate);
+
 			mailService.sendEMailWithAuthentication(created.getEmail(),
 					this.buildDefaultPasswordMail(created.getSurname(), randomPassword), "Password Communication");
 

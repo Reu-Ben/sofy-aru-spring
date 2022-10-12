@@ -40,4 +40,6 @@ public class UserDTO extends AbstractDTO {
 	private Boolean isAccountNonLocked;
 
 	private Boolean firstLogin;
+
+	private String initials;
 }

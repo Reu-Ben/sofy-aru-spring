@@ -18,5 +18,7 @@ public class CreateUserRequest {
 	private String initials;
 	
 	private String contact;
+	
+	private HourlyRateRequest hourlyRateRequest;
 
 }
