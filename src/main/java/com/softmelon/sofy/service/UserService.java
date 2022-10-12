@@ -58,6 +58,9 @@ public class UserService extends PublicService<User, UserDTO> {
 	@Autowired
 	private EmailService emailService;
 
+	@Autowired // CORRECT MAIL SEVICE
+	private MailServiceV2 mailService;
+
 	@Value("${app.baseUrl}")
 	private String baseUrl;
 
@@ -71,13 +74,13 @@ public class UserService extends PublicService<User, UserDTO> {
 		return super.mapper.toDTO(user.get());
 	}
 
-	public UserDTO create(CreateUserRequest createUserRequest) {
+	public void create(CreateUserRequest createUserRequest) {
 
 		if (((UserRepository) repository).findByEmail(createUserRequest.getEmail()).isEmpty()) {
 			Set<RoleDTO> auth = new HashSet<>();
 			UserDTO user = new UserDTO();
 			String randomPassword = passwordGenerator.getPassword(6);
-
+			System.out.println("Password : " + randomPassword);
 			user.setName(createUserRequest.getName());
 			user.setSurname(createUserRequest.getSurname());
 			user.setEmail(createUserRequest.getEmail());
@@ -86,19 +89,15 @@ public class UserService extends PublicService<User, UserDTO> {
 			user.setAuthority(auth);
 			user.setCountry(countryService.read(createUserRequest.getCountryId()));
 			user.setPassword(passwordEncoder.encode(randomPassword));
-			;
 			user.setIsAccountNonExpired(true);
 			user.setIsAccountNonLocked(true);
 			user.setIsActive(true);
 			user.setIsCredentialsNonExpired(true);
-			System.out.println("USe password is " + randomPassword);
+			UserDTO created = super.create(user);
+			mailService.sendEMailWithAuthentication(created.getEmail(),
+					this.buildDefaultPasswordMail(created.getSurname(), randomPassword), "Password Communication");
+			
 
-			/*
-			 * emailService.send(user.getEmail(), buildDefaultPasswordMail(user.getName(),
-			 * randomPassword), "Here's your default password");
-			 */
-
-			return super.create(user);
 		} else {
 			throw new UserExistsException();
 		}
@@ -194,8 +193,8 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	private String buildDefaultPasswordMail(String name, String temporalPassword) {
-		return "<p>Hello, " + name + "</p>" + "<p>Here is your temporal password: <b>" + temporalPassword + "</b></p>"
-				+ "<p>Please update your password after login</p>";
+		return "Hello, " + name  + " Here is your temporal password: " + temporalPassword 
+				+ " <br/> Please update your password after login";
 	}
 
 	public List<ProjectManageresResponse> getProjectManagers() {

@@ -52,7 +52,8 @@ public class UserController {
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createUser(@RequestBody CreateUserRequest createUserRequest) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(userService.create(createUserRequest));
+		userService.create(createUserRequest);
+		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
 	}
 
 	@GetMapping("/{id}")
