@@ -63,4 +63,6 @@ public class PersonController {
 	public ResponseEntity<?> getAllPeople() {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllPeople());
 	}
+	
+
 }
