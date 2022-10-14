@@ -1,16 +1,16 @@
 package com.softmelon.sofy.response;
 
 import java.util.Date;
+import java.util.List;
 
 import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
-import com.softmelon.sofy.staticEnum.StateEnum;
 
 import lombok.Data;
 
 @Data
 public class UpdatePersonRequest {
-	
+
 	private String name;
 
 	private String surname;
@@ -19,7 +19,7 @@ public class UpdatePersonRequest {
 
 	private Date dateOfBirth;
 
-	private StateEnum state;
+	private List<Long> personTypeIds;
 
 	private String residenceAddress;
 

@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -7,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.PersonDTO;
+import com.softmelon.sofy.dto.PersonTypeDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Person;
 import com.softmelon.sofy.repository.PersonRepository;
@@ -23,6 +25,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	@Autowired
 	private CountryService countryService;
+
+	@Autowired
+	private PersonTypeService personTypeService;
 
 	@Autowired
 	private SectorService sectorService;
@@ -45,6 +50,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	public void createPerson(CreatePersonRequest request) {
 		PersonDTO person = new PersonDTO();
+		List<PersonTypeDTO> type = new ArrayList<>();
 		person.setName(request.getName());
 		person.setSurname(request.getSurname());
 		person.setSex(request.getSex());
@@ -56,7 +62,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setMunicipality(request.getMunicipality());
-		// person.setState(request.getState());
+
+		request.getPersonTypeIds().forEach(id -> {
+			type.add(personTypeService.read(id));
+		});
+		person.setType(type);
 		person.setTribute(request.getTribute());
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
 		person.setResidenceAddress(request.getResidenceAddress());

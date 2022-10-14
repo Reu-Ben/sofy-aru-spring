@@ -1,10 +1,10 @@
 package com.softmelon.sofy.request;
 
 import java.util.Date;
+import java.util.List;
 
 import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
-import com.softmelon.sofy.staticEnum.StateEnum;
 
 import lombok.Data;
 
@@ -19,7 +19,7 @@ public class CreatePersonRequest {
 
 	private Date dateOfBirth;
 
-	private StateEnum state;
+	private List<Long> personTypeIds;
 
 	private String residenceAddress;
 
