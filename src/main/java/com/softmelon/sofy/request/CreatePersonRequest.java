@@ -3,6 +3,8 @@ package com.softmelon.sofy.request;
 import java.util.Date;
 import java.util.List;
 
+import org.springframework.lang.Nullable;
+
 import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
 
@@ -53,6 +55,7 @@ public class CreatePersonRequest {
 
 	private String notes;
 
-	// private Eductaion education; :TODO
+	@Nullable
+	private CreateEducationRequest education;
 
 }

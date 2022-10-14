@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.dto.EductaionDTO;
+import com.softmelon.sofy.dto.LanguageDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.PersonTypeDTO;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -31,6 +33,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	@Autowired
 	private SectorService sectorService;
+
+	@Autowired
+	private LanguageService languageService;
 
 	public List<PersonNameResponse> getAllPersonName() {
 		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
@@ -75,6 +80,16 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setEductionalTitle(request.getEductionalTitle());
 		person.setBelongingList(request.getBelongingList());
 		person.setNotes(request.getNotes());
+
+		EductaionDTO education = new EductaionDTO();
+		List<LanguageDTO> languages = new ArrayList<>();
+
+		education.setSalary(request.getEducation().getSalary());
+		request.getEducation().getLanguageIds().forEach(id -> {
+			languages.add(languageService.read(id));
+		});
+		education.setLanguages(languages);
+		education.setEducation(request.getEducation().getEducation());
 		super.create(person);
 	}
 
