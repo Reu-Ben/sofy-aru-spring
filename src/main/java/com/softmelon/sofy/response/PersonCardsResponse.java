@@ -54,7 +54,7 @@ public class PersonCardsResponse {
 		sex = dto.getSex().toString();
 		fullName = dto.getName() + " " + dto.getSurname();
 		dateOfBirth = dto.getDateOfBirth().toGMTString().substring(0, 11);
-		state = dto.getState().toString();
+		// state = dto.getState().toString();
 		residenceAddress = dto.getResidenceAddress();
 		npa = dto.getNpa();
 		municipality = dto.getMunicipality();

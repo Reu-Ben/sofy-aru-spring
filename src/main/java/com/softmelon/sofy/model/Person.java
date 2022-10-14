@@ -17,7 +17,6 @@ import org.springframework.lang.Nullable;
 import com.softmelon.sofy.domain.AuditModel;
 import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
-import com.softmelon.sofy.staticEnum.StateEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -41,7 +40,8 @@ public class Person extends AuditModel {
 
 	private Date dateOfBirth;
 
-	private StateEnum state;
+	@OneToMany
+	private List<PersonType> type;
 
 	private String residenceAddress;
 

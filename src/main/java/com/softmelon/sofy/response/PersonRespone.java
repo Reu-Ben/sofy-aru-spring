@@ -61,7 +61,7 @@ public class PersonRespone {
 		surname = person.getSurname();
 		sex = person.getSex().toString();
 		dateOfBirth = person.getDateOfBirth();
-		state = person.getState().toString();
+		// state = person.getState().toString();
 		country.add(new ListOfCoutrieResponse(person.getNation()));
 		residenceAddress = person.getResidenceAddress();
 		npa = person.getNpa();

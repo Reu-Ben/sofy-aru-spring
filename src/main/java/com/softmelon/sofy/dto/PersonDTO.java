@@ -12,7 +12,6 @@ import javax.persistence.ManyToMany;
 import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
-import com.softmelon.sofy.staticEnum.StateEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -35,7 +34,7 @@ public class PersonDTO extends AuditDTO {
 
 	private Date dateOfBirth;
 
-	private StateEnum state;
+	private List<PersonTypeDTO> type;
 
 	private String residenceAddress;
 
