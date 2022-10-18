@@ -1,7 +1,8 @@
 package com.softmelon.sofy.request;
 
+import java.util.List;
+
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
-import com.softmelon.sofy.staticEnum.clientTypeEnum;
 
 import lombok.Data;
 
@@ -20,7 +21,7 @@ public class CreateCompanyRequest {
 
 	private String officePhone;
 
-	private clientTypeEnum clientType;
+	private List<Long> clientTypeIds;
 
 	private Long sectorId;
 

@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
-import com.softmelon.sofy.staticEnum.clientTypeEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -31,7 +30,7 @@ public class CompanyDTO extends AuditDTO {
 
 	private String officePhone;
 
-	private clientTypeEnum ClientType;
+	private List<ClientTypesDTO> ClientType;
 
 	private SectorDTO sector;
 

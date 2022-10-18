@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.dto.ClientTypesDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Company;
@@ -34,6 +35,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	@Autowired
 	private SectorService sectorService;
 
+	@Autowired
+	private ClientTypesService clientTypeService;
+
 	public List<CompanyListResponse> getAllCompanies() {
 		return super.findAll().stream().map(company -> new CompanyListResponse(company)).collect(Collectors.toList());
 	}
@@ -44,12 +48,16 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	public void createCompany(CreateCompanyRequest request) {
 		CompanyDTO company = new CompanyDTO();
+		List<ClientTypesDTO> clientTypes = new ArrayList<>();
+		request.getClientTypeIds().forEach(id -> {
+			clientTypes.add(clientTypeService.read(id));
+		});
 		company.setName(request.getName());
 		company.setMunicipality(request.getMunicipality());
 		company.setEmail(request.getEmail());
 		company.setNpa(request.getNpa());
 		company.setOfficePhone(request.getOfficePhone());
-		company.setClientType(request.getClientType());
+		company.setClientType(clientTypes);
 		company.setSector(sectorService.read(request.getSectorId()));
 		company.setCode(request.getCode());
 		company.setSubject(request.getSubject());
@@ -65,12 +73,16 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	public void update(CreateCompanyRequest request, Long id) {
 		CompanyDTO company = super.read(id);
+		List<ClientTypesDTO> clientTypes = new ArrayList<>();
+		request.getClientTypeIds().forEach(iD -> {
+			clientTypes.add(clientTypeService.read(iD));
+		});
 		company.setName(request.getName());
 		company.setMunicipality(request.getMunicipality());
 		company.setEmail(request.getEmail());
 		company.setNpa(request.getNpa());
 		company.setOfficePhone(request.getOfficePhone());
-		company.setClientType(request.getClientType());
+		company.setClientType(clientTypes);
 		company.setSector(sectorService.read(request.getSectorId()));
 		company.setCode(request.getCode());
 		company.setSubject(request.getSubject());

@@ -54,7 +54,7 @@ public class CompanyResponse {
 		address = company.getAddress();
 		email = company.getEmail();
 		officePhone = company.getOfficePhone();
-		clientType.add(company.getClientType());
+	//	clientType.add(company.getClientType());
 		sector.add(new ListOfSectors(company.getSector()));
 		subject = company.getSubject();
 		numberOfEmployees = company.getNumberOfEmployees();
