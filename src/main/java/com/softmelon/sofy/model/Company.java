@@ -61,6 +61,8 @@ public class Company extends AuditModel {
 
 	private Boolean noTouch;
 
+	private Boolean isActive;
+
 	private String web;
 
 	private NumOfEmployeesEnum numberOfEmployees;

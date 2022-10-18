@@ -39,5 +39,7 @@ public class CreateCompanyRequest {
 
 	private Boolean noTouch;
 
+	private Boolean isActive;
+
 	private String web;
 }
