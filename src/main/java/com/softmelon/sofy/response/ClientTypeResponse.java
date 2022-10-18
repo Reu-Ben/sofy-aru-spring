@@ -1,5 +1,7 @@
 package com.softmelon.sofy.response;
 
+import com.softmelon.sofy.dto.ClientTypesDTO;
+
 import lombok.Data;
 
 @Data
@@ -9,8 +11,8 @@ public class ClientTypeResponse {
 
 	private String type;
 
-	public ClientTypeResponse(Long id, String type) {
-		this.id = id;
-		this.type = type;
+	public ClientTypeResponse(ClientTypesDTO dto) {
+		id = dto.getId();
+		type = dto.getType();
 	}
 }

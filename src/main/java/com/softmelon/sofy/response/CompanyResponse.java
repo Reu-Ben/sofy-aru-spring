@@ -2,10 +2,10 @@ package com.softmelon.sofy.response;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
-import com.softmelon.sofy.staticEnum.clientTypeEnum;
 
 import lombok.Data;
 
@@ -26,7 +26,7 @@ public class CompanyResponse {
 
 	private String officePhone;
 
-	private List<clientTypeEnum> clientType = new ArrayList<>();
+	private List<String> clientType = new ArrayList<>();
 
 	private List<ListOfSectors> sector = new ArrayList<>();
 
@@ -54,7 +54,7 @@ public class CompanyResponse {
 		address = company.getAddress();
 		email = company.getEmail();
 		officePhone = company.getOfficePhone();
-	//	clientType.add(company.getClientType());
+		clientType.addAll(company.getClientType().stream().map(type -> type.getType()).collect(Collectors.toList()));
 		sector.add(new ListOfSectors(company.getSector()));
 		subject = company.getSubject();
 		numberOfEmployees = company.getNumberOfEmployees();

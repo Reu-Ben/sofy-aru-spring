@@ -18,7 +18,6 @@ import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
 import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
-import com.softmelon.sofy.staticEnum.clientTypeEnum;
 
 @Service
 public class CompanyService extends PublicService<Company, CompanyDTO> {
@@ -97,13 +96,8 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	}
 
 	public List<ClientTypeResponse> getClientTypes() {
-		List<ClientTypeResponse> types = new ArrayList<>();
-		Long i = 1L;
-		for (clientTypeEnum y : clientTypeEnum.class.getEnumConstants()) {
-			types.add(new ClientTypeResponse(i, y.toString()));
-			i++;
-		}
-		return types;
+		return clientTypeService.findAll().stream().map(client -> new ClientTypeResponse(client))
+				.collect(Collectors.toList());
 	}
 
 	public Map<String, String> getNumberOfEmployees() {
