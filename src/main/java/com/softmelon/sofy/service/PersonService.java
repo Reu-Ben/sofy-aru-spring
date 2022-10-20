@@ -17,6 +17,7 @@ import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
 import com.softmelon.sofy.response.PersonCardsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
+import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.UpdatePersonRequest;
 
 @Service
@@ -120,6 +121,14 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	public List<PersonCardsResponse> findAllPeople() {
 		return super.findAll().stream().map(person -> new PersonCardsResponse(person)).collect(Collectors.toList());
+	}
+
+	public List<ProjectCardsResponse> findProjectsByPersonId(Long id) {
+		PersonDTO person = super.read(id);
+		return person
+				.getProjects().stream().map(p -> new ProjectCardsResponse(p,
+						person.getName() + " " + person.getSurname(), findNumberOfPeopleOnAProject(p.getId())))
+				.collect(Collectors.toList());
 	}
 
 }
