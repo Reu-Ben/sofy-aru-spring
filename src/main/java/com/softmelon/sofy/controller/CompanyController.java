@@ -26,10 +26,10 @@ public class CompanyController {
 
 	@Autowired
 	private CompanyService companyService;
-	
+
 	@Autowired
 	private ProjectService projectService;
-	
+
 	@GetMapping("/findAll")
 	public ResponseEntity<?> getAll() {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.getAllCompanies());
@@ -61,10 +61,15 @@ public class CompanyController {
 		companyService.update(request, id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
-	
+
 	@DeleteMapping("/delete/{id}")
-	public ResponseEntity<?> deleteCompany(@PathVariable("id") Long id){
+	public ResponseEntity<?> deleteCompany(@PathVariable("id") Long id) {
 		projectService.delete(id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	@GetMapping("/{id}/getProjects")
+	public ResponseEntity<?> findCompanyProjects(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.findProjectsByCompanyId(id));
 	}
 }

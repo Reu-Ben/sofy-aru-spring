@@ -16,6 +16,7 @@ import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
 import com.softmelon.sofy.response.NumberOfEmployeesResponse;
+import com.softmelon.sofy.response.ProjectCardsResponse;
 
 @Service
 public class CompanyService extends PublicService<Company, CompanyDTO> {
@@ -34,6 +35,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	@Autowired
 	private ClientTypesService clientTypeService;
+
+	@Autowired
+	private PersonService personService;
 
 	@Autowired
 	private NumberOfEmployeesService numberOfEmployeesService;
@@ -105,5 +109,11 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	public List<NumberOfEmployeesResponse> getNumberOfEmployees() {
 		return numberOfEmployeesService.findAll().stream().map(n -> new NumberOfEmployeesResponse(n))
 				.collect(Collectors.toList());
+	}
+
+	public List<ProjectCardsResponse> findProjectsByCompanyId(Long id) {
+		CompanyDTO company = super.read(id);
+		return company.getProjects().stream().map(project -> new ProjectCardsResponse(project, company.getName(),
+				personService.findNumberOfPeopleOnAProject(project.getId()))).collect(Collectors.toList());
 	}
 }

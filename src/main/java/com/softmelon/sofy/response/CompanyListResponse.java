@@ -41,6 +41,8 @@ public class CompanyListResponse {
 	private String notes;
 
 	private Boolean noTouch;
+	
+	private Boolean isActive;
 
 	public CompanyListResponse(CompanyDTO company) {
 		id = company.getId();
@@ -70,6 +72,7 @@ public class CompanyListResponse {
 		}
 		notes = company.getNotes();
 		noTouch = company.getNoTouch();
+		isActive = company.getIsActive();
 	}
 
 }
