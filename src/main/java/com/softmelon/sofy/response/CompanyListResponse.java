@@ -1,5 +1,8 @@
 package com.softmelon.sofy.response;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import com.softmelon.sofy.dto.CompanyDTO;
 
 import lombok.Data;
@@ -21,7 +24,7 @@ public class CompanyListResponse {
 
 	private String officePhone;
 
-	private String clientType;
+	private List<String> clientType;
 
 	private String sector;
 
@@ -48,7 +51,7 @@ public class CompanyListResponse {
 		npa = company.getNpa();
 		officePhone = company.getOfficePhone();
 		if (company.getClientType() != null) {
-			clientType = company.getClientType().toString();
+			clientType = company.getClientType().stream().map(type -> type.getType()).collect(Collectors.toList());
 		}
 		if (company.getSector() != null) {
 			sector = company.getSector().getName();
