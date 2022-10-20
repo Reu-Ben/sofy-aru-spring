@@ -40,7 +40,7 @@ public class Person extends AuditModel {
 
 	private Date dateOfBirth;
 
-	@OneToMany
+	@ManyToMany
 	private List<PersonType> type;
 
 	private String residenceAddress;

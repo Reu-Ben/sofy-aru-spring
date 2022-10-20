@@ -1,13 +1,11 @@
 package com.softmelon.sofy.dto;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.ManyToMany;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.staticEnum.BelonginListEnum;
@@ -19,6 +17,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper = false)
 public class PersonDTO extends AuditDTO {
+
 
 	private static final long serialVersionUID = 1L;
 
@@ -68,9 +67,8 @@ public class PersonDTO extends AuditDTO {
 
 	private EductaionDTO education;
 
-	private List<ProjectDTO> projects = new ArrayList<>();
+	private List<ProjectDTO> projects;
 
-	@ManyToMany
 	private List<ProjectDTO> candidatedProjects;
 
 }

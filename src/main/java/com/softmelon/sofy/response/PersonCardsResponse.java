@@ -59,6 +59,7 @@ public class PersonCardsResponse {
 		npa = dto.getNpa();
 		municipality = dto.getMunicipality();
 		country = dto.getNation().getName();
+		mail = dto.getMail();
 		nationality = dto.getNationality();
 		eductionalTitle = dto.getEductionalTitle();
 		belongingList = dto.getBelongingList().toString();
