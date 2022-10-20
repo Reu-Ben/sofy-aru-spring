@@ -8,7 +8,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
-import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
@@ -47,7 +46,7 @@ public class PersonDTO extends AuditDTO {
 
 	private String eductionalTitle;
 
-	private BelonginListEnum belongingList;
+	private List<PersonBelonginListDTO> belongingList;
 
 	private Boolean noTouch;
 
@@ -70,5 +69,7 @@ public class PersonDTO extends AuditDTO {
 	private List<ProjectDTO> projects;
 
 	private List<ProjectDTO> candidatedProjects;
+	
+	private Boolean birthDayReminder;
 
 }

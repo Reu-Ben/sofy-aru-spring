@@ -9,12 +9,14 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.EductaionDTO;
 import com.softmelon.sofy.dto.LanguageDTO;
+import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.PersonTypeDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Person;
 import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
+import com.softmelon.sofy.response.BelongingListResponse;
 import com.softmelon.sofy.response.PersonCardsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
@@ -38,6 +40,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	@Autowired
 	private LanguageService languageService;
 
+	@Autowired
+	private PersonBelonginListService personBelonginListService;
+
 	public List<PersonNameResponse> getAllPersonName() {
 		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
 	}
@@ -54,8 +59,15 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return super.mapper.toDTO(personRepository.findAllBycandidatedProjectsId(projectId));
 	}
 
+	public List<BelongingListResponse> getBelongingsLists() {
+		return personBelonginListService.findAll().stream().map(p -> new BelongingListResponse(p))
+				.collect(Collectors.toList());
+	}
+
 	public void createPerson(CreatePersonRequest request) {
 		PersonDTO person = new PersonDTO();
+		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
+
 		List<PersonTypeDTO> type = new ArrayList<>();
 		person.setName(request.getName());
 		person.setSurname(request.getSurname());
@@ -79,9 +91,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNpa(request.getNpa());
 		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
 		person.setEductionalTitle(request.getEductionalTitle());
-		person.setBelongingList(request.getBelongingList());
+		request.getBelongingListIds().forEach(id -> {
+			personBelongings.add(personBelonginListService.read(id));
+		});
+		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
-
+		person.setBirthDayReminder(request.getBirthDayReminder());
 		EductaionDTO education = new EductaionDTO();
 		List<LanguageDTO> languages = new ArrayList<>();
 
@@ -96,6 +111,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	public void updatePerson(UpdatePersonRequest request, Long id) {
 		PersonDTO person = super.read(id);
+		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
 		person.setName(request.getName());
 		person.setSurname(request.getSurname());
 		person.setSex(request.getSex());
@@ -114,7 +130,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNpa(request.getNpa());
 		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
 		person.setEductionalTitle(request.getEductionalTitle());
-		person.setBelongingList(request.getBelongingList());
+
+		request.getBelongingListIds().forEach(ids -> {
+			personBelongings.add(personBelonginListService.read(ids));
+		});
+		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
 		super.update(person);
 	}

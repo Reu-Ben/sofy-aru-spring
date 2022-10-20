@@ -15,7 +15,6 @@ import javax.persistence.OneToOne;
 import org.springframework.lang.Nullable;
 
 import com.softmelon.sofy.domain.AuditModel;
-import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
@@ -56,7 +55,8 @@ public class Person extends AuditModel {
 
 	private String eductionalTitle;
 
-	private BelonginListEnum belongingList;
+	@ManyToMany
+	private List<PersonBelonginList> belongingList;
 
 	private Boolean noTouch;
 
@@ -84,5 +84,7 @@ public class Person extends AuditModel {
 
 	@ManyToMany
 	private List<Project> candidatedProjects;
+
+	private Boolean birthDayReminder;
 
 }

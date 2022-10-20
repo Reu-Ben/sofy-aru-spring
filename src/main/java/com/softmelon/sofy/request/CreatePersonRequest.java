@@ -5,7 +5,6 @@ import java.util.List;
 
 import org.springframework.lang.Nullable;
 
-import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
@@ -35,7 +34,7 @@ public class CreatePersonRequest {
 
 	private String eductionalTitle;
 
-	private BelonginListEnum belongingList;
+	private List<Long> belongingListIds;
 
 	private Boolean noTouch;
 
@@ -55,6 +54,8 @@ public class CreatePersonRequest {
 
 	private String notes;
 
+	private Boolean birthDayReminder;
+	
 	@Nullable
 	private CreateEducationRequest education;
 

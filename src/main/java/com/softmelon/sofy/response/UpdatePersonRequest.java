@@ -3,7 +3,6 @@ package com.softmelon.sofy.response;
 import java.util.Date;
 import java.util.List;
 
-import com.softmelon.sofy.staticEnum.BelonginListEnum;
 import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
@@ -33,7 +32,7 @@ public class UpdatePersonRequest {
 
 	private String eductionalTitle;
 
-	private BelonginListEnum belongingList;
+	private List<Long> belongingListIds;
 
 	private Boolean noTouch;
 
