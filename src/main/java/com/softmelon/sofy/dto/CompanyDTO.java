@@ -3,7 +3,6 @@ package com.softmelon.sofy.dto;
 import java.util.List;
 
 import com.softmelon.sofy.domain.dto.AuditDTO;
-import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -38,7 +37,7 @@ public class CompanyDTO extends AuditDTO {
 
 	private String subject;
 
-	private NumOfEmployeesEnum numberOfEmployees;
+	private NumberOfEmployeesDTO numberOfEmployees;
 
 	private UserDTO aruReferee;
 

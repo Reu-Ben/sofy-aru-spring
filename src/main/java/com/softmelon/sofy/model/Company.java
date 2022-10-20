@@ -6,11 +6,11 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToMany;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
-import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -41,7 +41,7 @@ public class Company extends AuditModel {
 
 	private String officePhone;
 
-	@OneToMany
+	@ManyToMany
 	private List<ClientTypes> ClientType;
 
 	@OneToOne
@@ -55,6 +55,9 @@ public class Company extends AuditModel {
 	private User aruReferee;
 
 	@OneToOne
+	private NumberOfEmployees numberOfEmployees;
+
+	@OneToOne
 	private Country country;
 
 	private String notes;
@@ -64,7 +67,5 @@ public class Company extends AuditModel {
 	private Boolean isActive;
 
 	private String web;
-
-	private NumOfEmployeesEnum numberOfEmployees;
 
 }

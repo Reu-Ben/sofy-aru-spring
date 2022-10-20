@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.CompanyDTO;
-import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
 
 import lombok.Data;
 
@@ -32,7 +31,7 @@ public class CompanyResponse {
 
 	private String subject;
 
-	private NumOfEmployeesEnum numberOfEmployees;
+	private String numberOfEmployees;
 
 	private String code;
 
@@ -57,7 +56,7 @@ public class CompanyResponse {
 		clientType.addAll(company.getClientType().stream().map(type -> type.getType()).collect(Collectors.toList()));
 		sector.add(new ListOfSectors(company.getSector()));
 		subject = company.getSubject();
-		numberOfEmployees = company.getNumberOfEmployees();
+		numberOfEmployees = company.getNumberOfEmployees().getNumber();
 		code = company.getCode();
 		aruReferee.add(new ProjectManageresResponse(company.getAruReferee()));
 		nation.add(new ListOfCoutrieResponse(company.getCountry()));

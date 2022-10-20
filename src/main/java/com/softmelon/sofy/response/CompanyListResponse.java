@@ -56,7 +56,7 @@ public class CompanyListResponse {
 		code = company.getCode();
 		subject = company.getSubject();
 		if (company.getNumberOfEmployees() != null) {
-			numberOfEmployees = company.getNumberOfEmployees().toString();
+			numberOfEmployees = company.getNumberOfEmployees().getNumber();
 		}
 		if (company.getAruReferee() != null) {
 			aruReferee = company.getAruReferee().getName() + " " + company.getAruReferee().getSurname();

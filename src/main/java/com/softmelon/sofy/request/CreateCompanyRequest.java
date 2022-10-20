@@ -2,8 +2,6 @@ package com.softmelon.sofy.request;
 
 import java.util.List;
 
-import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
-
 import lombok.Data;
 
 @Data
@@ -27,9 +25,7 @@ public class CreateCompanyRequest {
 
 	private String subject;
 
-	private NumOfEmployeesEnum numberOfEmployees;
-
-	private String code;
+	private Long numberOfEmployeesId;
 
 	private Long aruRefereeId;
 

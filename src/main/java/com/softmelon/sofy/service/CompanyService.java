@@ -1,9 +1,7 @@
 package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +15,7 @@ import com.softmelon.sofy.repository.CompanyRepository;
 import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
-import com.softmelon.sofy.staticEnum.NumOfEmployeesEnum;
+import com.softmelon.sofy.response.NumberOfEmployeesResponse;
 
 @Service
 public class CompanyService extends PublicService<Company, CompanyDTO> {
@@ -36,6 +34,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	@Autowired
 	private ClientTypesService clientTypeService;
+
+	@Autowired
+	private NumberOfEmployeesService numberOfEmployeesService;
 
 	public List<CompanyListResponse> getAllCompanies() {
 		return super.findAll().stream().map(company -> new CompanyListResponse(company)).collect(Collectors.toList());
@@ -58,15 +59,15 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setOfficePhone(request.getOfficePhone());
 		company.setClientType(clientTypes);
 		company.setSector(sectorService.read(request.getSectorId()));
-		company.setCode(request.getCode());
 		company.setSubject(request.getSubject());
-		company.setNumberOfEmployees(request.getNumberOfEmployees());
+		company.setNumberOfEmployees(numberOfEmployeesService.read(request.getNumberOfEmployeesId()));
 		company.setAruReferee(userService.read(request.getAruRefereeId()));
 		company.setCountry(countryService.read(request.getNation()));
 		company.setNotes(request.getNotes());
 		company.setNoTouch(request.getNoTouch());
 		company.setAddress(request.getAddress());
 		company.setWeb(request.getWeb());
+		company.setCode(String.valueOf(super.findAll().size()));
 		super.create(company);
 	}
 
@@ -83,9 +84,8 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setOfficePhone(request.getOfficePhone());
 		company.setClientType(clientTypes);
 		company.setSector(sectorService.read(request.getSectorId()));
-		company.setCode(request.getCode());
 		company.setSubject(request.getSubject());
-		company.setNumberOfEmployees(request.getNumberOfEmployees());
+		company.setNumberOfEmployees(numberOfEmployeesService.read(request.getNumberOfEmployeesId()));
 		company.setAruReferee(userService.read(request.getAruRefereeId()));
 		company.setCountry(countryService.read(request.getNation()));
 		company.setNotes(request.getNotes());
@@ -100,12 +100,8 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 				.collect(Collectors.toList());
 	}
 
-	public Map<String, String> getNumberOfEmployees() {
-		Map<String, String> employees = new HashMap<>();
-		employees.put("1-10", NumOfEmployeesEnum.oneToTen.toString());
-		employees.put("10-50", NumOfEmployeesEnum.tenToFifty.toString());
-		employees.put("50-100", NumOfEmployeesEnum.fiftyToHundred.toString());
-		employees.put("100 + ", NumOfEmployeesEnum.hundredPlus.toString());
-		return employees;
+	public List<NumberOfEmployeesResponse> getNumberOfEmployees() {
+		return numberOfEmployeesService.findAll().stream().map(n -> new NumberOfEmployeesResponse(n))
+				.collect(Collectors.toList());
 	}
 }
