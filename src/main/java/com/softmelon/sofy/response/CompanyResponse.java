@@ -25,13 +25,13 @@ public class CompanyResponse {
 
 	private String officePhone;
 
-	private List<String> clientType = new ArrayList<>();
+	private List<ClientTypeResponse> clientType = new ArrayList<>();
 
 	private List<ListOfSectors> sector = new ArrayList<>();
 
 	private String subject;
 
-	private String numberOfEmployees;
+	private List<NumberOfEmployeesResponse> numberOfEmployees = new ArrayList<>();
 
 	private String code;
 
@@ -40,6 +40,8 @@ public class CompanyResponse {
 	private List<ListOfCoutrieResponse> nation = new ArrayList<>();
 
 	private String notes;
+
+	private Boolean isActive;
 
 	private Boolean noTouch;
 
@@ -53,15 +55,17 @@ public class CompanyResponse {
 		address = company.getAddress();
 		email = company.getEmail();
 		officePhone = company.getOfficePhone();
-		clientType.addAll(company.getClientType().stream().map(type -> type.getType()).collect(Collectors.toList()));
+		clientType.addAll(company.getClientType().stream().map(cType -> new ClientTypeResponse(cType))
+				.collect(Collectors.toList()));
 		sector.add(new ListOfSectors(company.getSector()));
 		subject = company.getSubject();
-		numberOfEmployees = company.getNumberOfEmployees().getNumber();
+		numberOfEmployees.add(new NumberOfEmployeesResponse(company.getNumberOfEmployees()));
 		code = company.getCode();
 		aruReferee.add(new ProjectManageresResponse(company.getAruReferee()));
 		nation.add(new ListOfCoutrieResponse(company.getCountry()));
 		notes = company.getNotes();
 		noTouch = company.getNoTouch();
+		isActive = company.getIsActive();
 		web = company.getWeb();
 
 	}

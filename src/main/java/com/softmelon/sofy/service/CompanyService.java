@@ -65,6 +65,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setCountry(countryService.read(request.getNation()));
 		company.setNotes(request.getNotes());
 		company.setNoTouch(request.getNoTouch());
+		company.setIsActive(request.getIsActive());
 		company.setAddress(request.getAddress());
 		company.setWeb(request.getWeb());
 		company.setCode(String.valueOf(super.findAll().size()));
@@ -83,13 +84,14 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setNpa(request.getNpa());
 		company.setOfficePhone(request.getOfficePhone());
 		company.setClientType(clientTypes);
+		company.setIsActive(request.getIsActive());
+		company.setNoTouch(request.getNoTouch());
 		company.setSector(sectorService.read(request.getSectorId()));
 		company.setSubject(request.getSubject());
 		company.setNumberOfEmployees(numberOfEmployeesService.read(request.getNumberOfEmployeesId()));
 		company.setAruReferee(userService.read(request.getAruRefereeId()));
 		company.setCountry(countryService.read(request.getNation()));
 		company.setNotes(request.getNotes());
-		company.setNoTouch(request.getNoTouch());
 		company.setAddress(request.getAddress());
 		company.setWeb(request.getWeb());
 		super.update(company);

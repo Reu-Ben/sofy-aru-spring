@@ -45,9 +45,9 @@ public class CompanyDTO extends AuditDTO {
 
 	private String notes;
 
-	private Boolean isActive;
-
 	private Boolean noTouch;
+
+	private Boolean isActive;
 
 	private String web;
 
