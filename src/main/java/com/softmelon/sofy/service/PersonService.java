@@ -106,6 +106,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		});
 		education.setLanguages(languages);
 		education.setEducation(request.getEducation().getEducation());
+		education.setTechSkills(request.getEducation().getTechSkills());
+		person.setEducation(education);
 		super.create(person);
 	}
 

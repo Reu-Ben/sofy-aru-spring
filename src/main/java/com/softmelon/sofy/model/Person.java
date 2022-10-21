@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -70,12 +71,16 @@ public class Person extends AuditModel {
 
 	private String privateMail;
 
+	@Nullable
+	@OneToOne
+	private Company refereeCompanyId;
+
 	@OneToOne
 	private Sector professionalSector;
 
 	private String notes;
 
-	@OneToOne
+	@OneToOne(cascade = CascadeType.ALL)
 	@Nullable
 	private Eductaion education;
 
