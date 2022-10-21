@@ -6,7 +6,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.OneToMany;
+import javax.persistence.ManyToMany;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -26,7 +26,7 @@ public class Eductaion extends AuditModel {
 
 	private String education;
 
-	@OneToMany
+	@ManyToMany
 	private List<Language> languages;
 
 	private String techSkills;

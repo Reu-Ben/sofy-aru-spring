@@ -55,7 +55,9 @@ public class CreatePersonRequest {
 	private String notes;
 
 	private Boolean birthDayReminder;
-	
+
+	private Long companyId;
+
 	@Nullable
 	private CreateEducationRequest education;
 }

@@ -2,18 +2,24 @@ package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.EductaionDTO;
 import com.softmelon.sofy.dto.LanguageDTO;
 import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.PersonTypeDTO;
+import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
+import com.softmelon.sofy.mapper.CompanyMapper;
+import com.softmelon.sofy.model.Company;
 import com.softmelon.sofy.model.Person;
+import com.softmelon.sofy.repository.CompanyRepository;
 import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
 import com.softmelon.sofy.response.BelongingListResponse;
@@ -27,6 +33,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	@Autowired
 	private PersonRepository personRepository;
+
+	@Autowired
+	private CompanyRepository companyRepository;
+
+	@Autowired
+	private CompanyMapper companyMapper;
 
 	@Autowired
 	private CountryService countryService;
@@ -94,6 +106,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getBelongingListIds().forEach(id -> {
 			personBelongings.add(personBelonginListService.read(id));
 		});
+		if (request.getCompanyId() != null) {
+			person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
+
+		}
+
 		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
 		person.setBirthDayReminder(request.getBirthDayReminder());
@@ -151,6 +168,15 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 				.getProjects().stream().map(p -> new ProjectCardsResponse(p,
 						person.getName() + " " + person.getSurname(), findNumberOfPeopleOnAProject(p.getId())))
 				.collect(Collectors.toList());
+	}
+
+	private CompanyDTO findCompanyById(Long id) {
+		Optional<Company> company = companyRepository.findById(id);
+		if (company.isPresent()) {
+			return this.companyMapper.toDTO(company.get());
+		} else {
+			throw new ResourceNotFoundException("THE COMPANY WITH ID : " + id + " DOES NOT EXIST");
+		}
 	}
 
 }
