@@ -58,5 +58,4 @@ public class CreatePersonRequest {
 	
 	@Nullable
 	private CreateEducationRequest education;
-
 }
