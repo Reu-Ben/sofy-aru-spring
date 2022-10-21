@@ -142,7 +142,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setMunicipality(request.getMunicipality());
-		// person.setState(request.getState());
+	//	 person.setState(request.getState());
 		person.setTribute(request.getTribute());
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
 		person.setResidenceAddress(request.getResidenceAddress());
@@ -178,5 +178,4 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 			throw new ResourceNotFoundException("THE COMPANY WITH ID : " + id + " DOES NOT EXIST");
 		}
 	}
-
 }
