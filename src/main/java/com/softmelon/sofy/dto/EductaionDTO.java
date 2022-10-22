@@ -22,4 +22,5 @@ public class EductaionDTO extends AuditDTO {
 	private String techSkills;
 
 	private String salary;
+
 }

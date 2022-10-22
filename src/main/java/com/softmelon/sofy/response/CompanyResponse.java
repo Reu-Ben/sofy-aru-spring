@@ -57,12 +57,22 @@ public class CompanyResponse {
 		officePhone = company.getOfficePhone();
 		clientType.addAll(company.getClientType().stream().map(cType -> new ClientTypeResponse(cType))
 				.collect(Collectors.toList()));
-		sector.add(new ListOfSectors(company.getSector()));
+		if (company.getSector() != null) {
+			sector.add(new ListOfSectors(company.getSector()));
+		}
 		subject = company.getSubject();
-		numberOfEmployees.add(new NumberOfEmployeesResponse(company.getNumberOfEmployees()));
+		if (company.getNumberOfEmployees() != null) {
+			numberOfEmployees.add(new NumberOfEmployeesResponse(company.getNumberOfEmployees()));
+
+		}
 		code = company.getCode();
-		aruReferee.add(new ProjectManageresResponse(company.getAruReferee()));
-		nation.add(new ListOfCoutrieResponse(company.getCountry()));
+		if (company.getAruReferee() != null) {
+			aruReferee.add(new ProjectManageresResponse(company.getAruReferee()));
+		}
+		if (company.getCountry() != null) {
+			nation.add(new ListOfCoutrieResponse(company.getCountry()));
+
+		}
 		notes = company.getNotes();
 		noTouch = company.getNoTouch();
 		isActive = company.getIsActive();

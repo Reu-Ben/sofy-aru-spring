@@ -1,8 +1,8 @@
 package com.softmelon.sofy.response;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.PersonDTO;
 
@@ -19,9 +19,9 @@ public class PersonRespone {
 
 	private String sex;
 
-	private Date dateOfBirth;
+	private String dateOfBirth;
 
-	private String state;
+	private List<PersonTypeResponse> personTypeIds;
 
 	private String residenceAddress;
 
@@ -29,13 +29,13 @@ public class PersonRespone {
 
 	private String municipality;
 
-	private List<ListOfCoutrieResponse> country = new ArrayList<>();
+	private List<ListOfCoutrieResponse> countryId = new ArrayList<>();
 
 	private String nationality;
 
 	private String eductionalTitle;
 
-	private String belongingList;
+	private List<BelongingListResponse> belongingListIds;
 
 	private Boolean noTouch;
 
@@ -51,24 +51,31 @@ public class PersonRespone {
 
 	private String privateMail;
 
-	private List<ListOfSectors> sector = new ArrayList<>();
+	private List<ListOfSectors> professionalSectorId = new ArrayList<>();
 
 	private String notes;
 
+	private Boolean birthDayReminder;
+
+	private List<CompanyResponse> companyId = new ArrayList<>();
+
+	private EducationResponse education;
+
 	public PersonRespone(PersonDTO person) {
+
 		id = person.getId();
 		name = person.getName();
 		surname = person.getSurname();
+		personTypeIds = person.getType().stream().map(type -> new PersonTypeResponse(type))
+				.collect(Collectors.toList());
+		dateOfBirth = person.getDateOfBirth().toString().substring(0, 11);
+		countryId.add(new ListOfCoutrieResponse(person.getNation()));
 		sex = person.getSex().toString();
-		dateOfBirth = person.getDateOfBirth();
-		// state = person.getState().toString();
-		country.add(new ListOfCoutrieResponse(person.getNation()));
+		nationality = person.getNationality();
 		residenceAddress = person.getResidenceAddress();
 		npa = person.getNpa();
 		municipality = person.getMunicipality();
-		nationality = person.getNationality();
 		eductionalTitle = person.getEductionalTitle();
-		belongingList = person.getBelongingList().toString();
 		noTouch = person.getNoTouch();
 		tribute = person.getTribute();
 		telephoneNumber = person.getTelephoneNumber();
@@ -77,7 +84,13 @@ public class PersonRespone {
 		mail = person.getMail();
 		privateMail = person.getPrivateMail();
 		notes = person.getNotes();
-		sector.add(new ListOfSectors(person.getProfessionalSector()));
-
+		professionalSectorId.add(new ListOfSectors(person.getProfessionalSector()));
+		birthDayReminder = person.getBirthDayReminder();
+		if (person.getRefereeCompanyId() != null) {
+			companyId.add(new CompanyResponse(person.getRefereeCompanyId()));
+		}
+		belongingListIds = person.getBelongingList().stream().map(l -> new BelongingListResponse(l))
+				.collect(Collectors.toList());
+		education = new EducationResponse(person.getEducation());
 	}
 }

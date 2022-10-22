@@ -38,6 +38,7 @@ public class PersonController {
 
 	@GetMapping("/findById/{id}")
 	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
+		System.out.println("FIND PERSON BY ID " + id);
 		return ResponseEntity.status(HttpStatus.OK).body(new PersonRespone(personService.read(id)));
 	}
 
