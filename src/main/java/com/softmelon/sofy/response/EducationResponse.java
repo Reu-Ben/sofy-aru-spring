@@ -9,18 +9,19 @@ import lombok.Data;
 
 @Data
 public class EducationResponse {
-	
+
 	private String education;
 
-	private List<LanguagesResponse> languageIds;
+	private List<LanguagesResponseV1> languageIds;
 
 	private String techSkills;
 
 	private String salary;
-	
+
 	public EducationResponse(EductaionDTO education) {
 		this.education = education.getEducation();
-		languageIds = education.getLanguages().stream().map(l -> new LanguagesResponse(l)).collect(Collectors.toList());
+		languageIds = education.getLanguages().stream().map(l -> new LanguagesResponseV1(l))
+				.collect(Collectors.toList());
 		techSkills = education.getTechSkills();
 		salary = education.getSalary();
 	}

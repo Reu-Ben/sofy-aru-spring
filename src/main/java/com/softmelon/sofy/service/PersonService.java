@@ -53,6 +53,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	private LanguageService languageService;
 
 	@Autowired
+	private EducationService educationService;
+
+	@Autowired
 	private PersonBelonginListService personBelonginListService;
 
 	public List<PersonNameResponse> getAllPersonName() {
@@ -128,8 +131,17 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		super.create(person);
 	}
 
+	private void cleanBeforeUpdate(PersonDTO person) {
+		person.getEducation().getLanguages().clear();
+		educationService.update(person.getEducation());
+		person.getBelongingList().clear();
+		person.getType().clear();
+		super.update(person);
+	}
+
 	public void updatePerson(UpdatePersonRequest request, Long id) {
 		PersonDTO person = super.read(id);
+		cleanBeforeUpdate(person);
 		List<PersonBelonginListDTO> personBelongings = person.getBelongingList();
 
 		List<PersonTypeDTO> type = person.getType();
@@ -159,10 +171,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getBelongingListIds().forEach(ids -> {
 			personBelongings.add(personBelonginListService.read(ids));
 		});
-		if (request.getCompanyId() != null) {
-			person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
 
-		}
+		person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
 
 		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
@@ -194,6 +204,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	private CompanyDTO findCompanyById(Long id) {
+		if (id == null) {
+			return null;
+		}
 		Optional<Company> company = companyRepository.findById(id);
 		if (company.isPresent()) {
 			return this.companyMapper.toDTO(company.get());
