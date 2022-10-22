@@ -60,6 +60,8 @@ public class PersonRespone {
 	private List<CompanyResponse> companyId = new ArrayList<>();
 
 	private EducationResponse education;
+	
+	private Boolean birthDayReminer;
 
 	public PersonRespone(PersonDTO person) {
 
@@ -89,6 +91,7 @@ public class PersonRespone {
 		if (person.getRefereeCompanyId() != null) {
 			companyId.add(new CompanyResponse(person.getRefereeCompanyId()));
 		}
+		birthDayReminer = person.getBirthDayReminder();
 		belongingListIds = person.getBelongingList().stream().map(l -> new BelongingListResponse(l))
 				.collect(Collectors.toList());
 		education = new EducationResponse(person.getEducation());

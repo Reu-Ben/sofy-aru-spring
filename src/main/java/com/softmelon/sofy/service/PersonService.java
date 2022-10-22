@@ -130,7 +130,10 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	public void updatePerson(UpdatePersonRequest request, Long id) {
 		PersonDTO person = super.read(id);
-		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
+		List<PersonBelonginListDTO> personBelongings = person.getBelongingList();
+
+		List<PersonTypeDTO> type = person.getType();
+
 		person.setName(request.getName());
 		person.setSurname(request.getSurname());
 		person.setSex(request.getSex());
@@ -142,19 +145,39 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setMunicipality(request.getMunicipality());
-	//	 person.setState(request.getState());
+
+		request.getPersonTypeIds().forEach(ids -> {
+			type.add(personTypeService.read(ids));
+		});
+		person.setType(type);
 		person.setTribute(request.getTribute());
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
 		person.setResidenceAddress(request.getResidenceAddress());
 		person.setNpa(request.getNpa());
 		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
 		person.setEductionalTitle(request.getEductionalTitle());
-
 		request.getBelongingListIds().forEach(ids -> {
 			personBelongings.add(personBelonginListService.read(ids));
 		});
+		if (request.getCompanyId() != null) {
+			person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
+
+		}
+
 		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
+		person.setBirthDayReminder(request.getBirthDayReminder());
+		EductaionDTO education = person.getEducation();
+		List<LanguageDTO> languages = education.getLanguages();
+
+		education.setSalary(request.getEducation().getSalary());
+		request.getEducation().getLanguageIds().forEach(ids -> {
+			languages.add(languageService.read(ids));
+		});
+		education.setLanguages(languages);
+		education.setEducation(request.getEducation().getEducation());
+		education.setTechSkills(request.getEducation().getTechSkills());
+		person.setEducation(education);
 		super.update(person);
 	}
 

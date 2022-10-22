@@ -3,13 +3,15 @@ package com.softmelon.sofy.response;
 import java.util.Date;
 import java.util.List;
 
+import org.springframework.lang.Nullable;
+
+import com.softmelon.sofy.request.CreateEducationRequest;
 import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
 
 @Data
 public class UpdatePersonRequest {
-
 	private String name;
 
 	private String surname;
@@ -51,5 +53,12 @@ public class UpdatePersonRequest {
 	private Long professionalSectorId;
 
 	private String notes;
+
+	private Boolean birthDayReminder;
+
+	private Long companyId;
+
+	@Nullable
+	private CreateEducationRequest education;
 
 }
