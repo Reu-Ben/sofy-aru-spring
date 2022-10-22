@@ -145,7 +145,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	public void updateUserPassword(UpdateUserPassword updateUserPasswordRequest, Long id) {
 		UserDTO user = super.read(id);
 		if (passwordEncoder.matches(updateUserPasswordRequest.getOldPassword(), user.getPassword())) {
-			if (updateUserPasswordRequest.getRepeatNewPassword().equals(updateUserPasswordRequest.getNewPassword())) {
+			if (!updateUserPasswordRequest.getRepeatNewPassword().equals(updateUserPasswordRequest.getNewPassword())) {
 				throw new PasswordMisMatchException("THE NEW PASSWORD DOES NOT MATCH THE REPEAT NEW PASSWORD");
 			}
 			user.setPassword(passwordEncoder.encode(updateUserPasswordRequest.getNewPassword()));
