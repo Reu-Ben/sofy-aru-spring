@@ -22,8 +22,14 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	@Autowired
 	private ProjectService projectService;
 
+	@Autowired
+	private UserService userService;
+
 	@Transactional(propagation = Propagation.REQUIRED)
 	public void createTimeLine(CreateProjectTimeLineRequest request) {
+
+		System.out.println("REQUEST OBEJCT " + request.toString());
+
 		ProjectTimeLineDTO timeLine = new ProjectTimeLineDTO();
 		timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
 		timeLine.setCandidate(personService.read(request.getCandidateId()));
@@ -32,6 +38,7 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setProject(projectService.read(request.getProjectId()));
 		timeLine.setHours(request.getHours());
 		timeLine.setMins(request.getMins());
+		timeLine.setCollaborator(userService.read(request.getCollaboratorId()));
 		super.create(timeLine);
 
 	}

@@ -28,7 +28,6 @@ import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectTeamMembersResponse;
-import com.softmelon.sofy.response.ProjectsResponse;
 import com.softmelon.sofy.response.ReadProjectResponse;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
@@ -53,10 +52,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	@Autowired
 	private FileService fileService;
-
-	public List<ProjectsResponse> getAllProjects() {
-		return super.findAll().stream().map(project -> new ProjectsResponse(project)).collect(Collectors.toList());
-	}
 
 	public Long createProject(CreateProjectRequest request) {
 
@@ -384,7 +379,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setProjectFiles(fileService.uploadProjectFiles(files, id));
 		super.update(project);
 	}
-	
+
 	@Override
 	public void delete(Long id) {
 		CompanyDTO companyDTO = companyService.read(id);
@@ -392,9 +387,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		projects.forEach(c -> {
 			deleteProject(c.getId());
 		});
-		companyService.delete(id);	
+		companyService.delete(id);
 	}
-	
+
 	public void deletePtojectToPerson(Long id) {
 		PersonDTO personDTO = personService.read(id);
 		List<ProjectDTO> project = personDTO.getProjects();
@@ -402,7 +397,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			deleteProject(c.getId());
 		});
 		personService.delete(id);
-		
+
 	}
 
 }

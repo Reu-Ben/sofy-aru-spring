@@ -22,4 +22,6 @@ public class BusinessLineTypeController {
 	public ResponseEntity<?> getAllBusinessLines() {
 		return ResponseEntity.status(HttpStatus.OK).body(businessLineTypeService.findBusinessLines());
 	}
+	
+	
 }

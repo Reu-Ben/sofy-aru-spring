@@ -24,6 +24,8 @@ public class ProjectTimeLineDTO extends AuditDTO {
 	private String details;
 
 	private BusinessLineDTO activityType;
+	
+	private UserDTO collaborator;
 
 	private ProjectDTO project;
 

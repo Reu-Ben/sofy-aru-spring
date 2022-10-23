@@ -11,6 +11,8 @@ public class CreateProjectTimeLineRequest {
 
 	private Long candidateId;
 
+	private Long collaboratorId;
+
 	private Long businessLineId;
 
 	private Date date;

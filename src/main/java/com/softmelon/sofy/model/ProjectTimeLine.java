@@ -11,9 +11,11 @@ import javax.persistence.OneToOne;
 import com.softmelon.sofy.domain.AuditModel;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Data
 @Entity
+@EqualsAndHashCode(callSuper = false)
 public class ProjectTimeLine extends AuditModel {
 
 	private static final long serialVersionUID = 1L;
@@ -29,6 +31,9 @@ public class ProjectTimeLine extends AuditModel {
 	private Integer mins;
 
 	private String details;
+
+	@OneToOne
+	private User collaborator;
 
 	@OneToOne
 	private Person candidate;
