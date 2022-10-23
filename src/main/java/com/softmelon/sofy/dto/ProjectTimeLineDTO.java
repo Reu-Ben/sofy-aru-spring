@@ -15,14 +15,18 @@ public class ProjectTimeLineDTO extends AuditDTO {
 
 	private Long id;
 
-	private ProjectActivityTypeDTO activityType;
-
 	private Date date;
 
-	private String hours;
+	private Integer hours;
 
-	private String mins;
+	private Integer mins;
 
-	private String activityDetails;
+	private String details;
+
+	private BusinessLineDTO activityType;
+
+	private ProjectDTO project;
+
+	private PersonDTO candidate;
 
 }

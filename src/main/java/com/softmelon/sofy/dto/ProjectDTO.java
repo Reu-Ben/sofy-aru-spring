@@ -46,8 +46,6 @@ public class ProjectDTO extends AuditDTO {
 
 	private String invoiceReferee;
 
-	private List<ProjectTimeLineDTO> timeLine;
-
 	private ProjectStateEnum state;
 
 	private BusinessLineTypeDTO businessline;

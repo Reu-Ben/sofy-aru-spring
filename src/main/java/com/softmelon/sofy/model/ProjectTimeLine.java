@@ -8,26 +8,35 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToOne;
 
+import com.softmelon.sofy.domain.AuditModel;
+
 import lombok.Data;
 
 @Data
 @Entity
-public class ProjectTimeLine {
+public class ProjectTimeLine extends AuditModel {
+
+	private static final long serialVersionUID = 1L;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@OneToOne
-	private ProjectActivityType activityType;
-
 	private Date date;
 
-	private String hours;
+	private Integer hours;
 
-	private String mins;
+	private Integer mins;
 
-	private String activityDetails;
+	private String details;
 
+	@OneToOne
+	private Person candidate;
+
+	@OneToOne
+	private BusinessLine activityType;
+
+	@OneToOne
+	private Project project;
 
 }

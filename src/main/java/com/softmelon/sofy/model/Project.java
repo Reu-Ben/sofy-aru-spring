@@ -11,7 +11,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
@@ -61,9 +60,6 @@ public class Project extends AuditModel {
 
 	private ProjectChargeTypeEnum chargeType;
 
-	@OneToMany
-	private List<ProjectTimeLine> timeLine;
-
 	private ProjectStateEnum state;
 
 	@OneToOne
@@ -73,7 +69,7 @@ public class Project extends AuditModel {
 
 	@ManyToMany
 	private List<User> team;
-	
+
 	@ElementCollection
 	private List<String> projectFiles = new ArrayList<>();
 

@@ -32,10 +32,10 @@ public class ProjectController {
 	@Autowired
 	private ProjectService projectService;
 
-	@GetMapping("/findAll")
+	/* @GetMapping("/findAll")
 	public ResponseEntity<?> getAllProjects() {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getAllProjects());
-	}
+	} */
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) throws Exception {

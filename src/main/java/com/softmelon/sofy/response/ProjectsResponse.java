@@ -1,7 +1,6 @@
 package com.softmelon.sofy.response;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.ProjectDTO;
 
@@ -28,8 +27,9 @@ public class ProjectsResponse {
 		description = project.getDescription();
 		projectManager = new ProjectManagerResponse(project.getProjectManager());
 
-		timeLine = project.getTimeLine().stream().map(timeLine -> new ProjectTimeLineResponse(timeLine))
-				.collect(Collectors.toList());
+		// timeLine = project.getTimeLine().stream().map(timeLine -> new
+		// ProjectTimeLineResponse(timeLine))
+		// .collect(Collectors.toList());
 		state = true;
 	}
 }
