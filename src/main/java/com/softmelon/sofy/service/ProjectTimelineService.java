@@ -1,5 +1,8 @@
 package com.softmelon.sofy.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -9,6 +12,7 @@ import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.ProjectTimeLine;
 import com.softmelon.sofy.request.CreateProjectTimeLineRequest;
+import com.softmelon.sofy.response.TimeLineCardsResponse;
 
 @Service
 public class ProjectTimelineService extends PublicService<ProjectTimeLine, ProjectTimeLineDTO> {
@@ -27,9 +31,6 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 	@Transactional(propagation = Propagation.REQUIRED)
 	public void createTimeLine(CreateProjectTimeLineRequest request) {
-
-		System.out.println("REQUEST OBEJCT " + request.toString());
-
 		ProjectTimeLineDTO timeLine = new ProjectTimeLineDTO();
 		timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
 		timeLine.setCandidate(personService.read(request.getCandidateId()));
@@ -40,6 +41,9 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setMins(request.getMins());
 		timeLine.setCollaborator(userService.read(request.getCollaboratorId()));
 		super.create(timeLine);
+	}
 
+	public List<TimeLineCardsResponse> getCards() {
+		return super.findAll().stream().map(tLine -> new TimeLineCardsResponse(tLine)).collect(Collectors.toList());
 	}
 }

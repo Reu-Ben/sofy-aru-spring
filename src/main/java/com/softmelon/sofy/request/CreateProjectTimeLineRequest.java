@@ -20,6 +20,6 @@ public class CreateProjectTimeLineRequest {
 	private Integer hours;
 
 	private Integer mins;
-
+	
 	private String activityDetails;
 }
