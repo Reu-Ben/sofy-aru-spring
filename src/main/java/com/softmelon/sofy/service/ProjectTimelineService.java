@@ -12,6 +12,7 @@ import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.ProjectTimeLine;
 import com.softmelon.sofy.request.CreateProjectTimeLineRequest;
+import com.softmelon.sofy.response.ReadProjectTimeLineResponse;
 import com.softmelon.sofy.response.TimeLineCardsResponse;
 
 @Service
@@ -45,5 +46,21 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 	public List<TimeLineCardsResponse> getCards() {
 		return super.findAll().stream().map(tLine -> new TimeLineCardsResponse(tLine)).collect(Collectors.toList());
+	}
+
+	public void updateTimeLine(Long id, CreateProjectTimeLineRequest request) {
+		ProjectTimeLineDTO timeLine = super.read(id);
+		timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+		timeLine.setCandidate(personService.read(request.getCandidateId()));
+		timeLine.setDate(request.getDate());
+		timeLine.setDetails(request.getActivityDetails());
+		timeLine.setProject(projectService.read(request.getProjectId()));
+		timeLine.setHours(request.getHours());
+		timeLine.setMins(request.getMins());
+		super.update(timeLine);
+	}
+
+	public ReadProjectTimeLineResponse getById(Long id) {
+		return new ReadProjectTimeLineResponse(super.read(id));
 	}
 }

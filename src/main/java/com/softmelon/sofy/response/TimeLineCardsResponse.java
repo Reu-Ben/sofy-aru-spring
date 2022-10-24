@@ -9,9 +9,9 @@ public class TimeLineCardsResponse {
 
 	private Long id;
 
-	 
-	
 	private ListOfProjectsResponse project;
+
+	private String activityType;
 
 	private String candidate;
 
@@ -30,7 +30,7 @@ public class TimeLineCardsResponse {
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
 		date = dto.getDate().toString().substring(0, 10);
 		details = dto.getDetails();
-		type = dto.getActivityType().getBusinessLine();
-		time = dto.getHours() + "H " + dto.getMins() + "MINS";
+		time = dto.getHours() + "H" + dto.getMins() + "MINS";
+		activityType = dto.getActivityType().getBusinessLine();
 	}
 }
