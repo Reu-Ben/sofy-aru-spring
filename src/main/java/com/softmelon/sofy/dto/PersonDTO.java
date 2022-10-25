@@ -17,7 +17,6 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = false)
 public class PersonDTO extends AuditDTO {
 
-
 	private static final long serialVersionUID = 1L;
 
 	@Id
@@ -47,8 +46,6 @@ public class PersonDTO extends AuditDTO {
 	private String eductionalTitle;
 
 	private List<PersonBelonginListDTO> belongingList;
-	
-	private CompanyDTO refereeCompanyId;
 
 	private Boolean noTouch;
 
@@ -71,7 +68,7 @@ public class PersonDTO extends AuditDTO {
 	private List<ProjectDTO> projects;
 
 	private List<ProjectDTO> candidatedProjects;
-	
+
 	private Boolean birthDayReminder;
 
 }

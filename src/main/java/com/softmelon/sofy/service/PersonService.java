@@ -109,8 +109,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getBelongingListIds().forEach(id -> {
 			personBelongings.add(personBelonginListService.read(id));
 		});
-		if (request.getCompanyId() != null) {
-			person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
+		if (request.getRefereeDetails() != null) {
+			//TODO 
+			// person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
 
 		}
 
@@ -172,7 +173,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 			personBelongings.add(personBelonginListService.read(ids));
 		});
 
-		person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
+		//person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
 
 		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());

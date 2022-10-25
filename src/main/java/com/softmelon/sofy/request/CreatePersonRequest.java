@@ -56,8 +56,9 @@ public class CreatePersonRequest {
 
 	private Boolean birthDayReminder;
 
-	private Long companyId;
-
+	@Nullable
+	private PersonRefereeInformationRequest refereeDetails;
+	
 	@Nullable
 	private CreateEducationRequest education;
 }

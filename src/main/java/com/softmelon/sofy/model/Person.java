@@ -71,10 +71,6 @@ public class Person extends AuditModel {
 
 	private String privateMail;
 
-	@Nullable
-	@OneToOne
-	private Company refereeCompanyId;
-
 	@OneToOne
 	private Sector professionalSector;
 
