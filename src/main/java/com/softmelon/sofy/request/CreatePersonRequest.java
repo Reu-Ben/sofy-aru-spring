@@ -58,7 +58,7 @@ public class CreatePersonRequest {
 
 	@Nullable
 	private PersonRefereeInformationRequest refereeDetails;
-	
+
 	@Nullable
 	private CreateEducationRequest education;
 }

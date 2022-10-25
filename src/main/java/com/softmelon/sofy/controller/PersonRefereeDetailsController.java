@@ -1,6 +1,5 @@
 package com.softmelon.sofy.controller;
 
-import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,13 +15,13 @@ import com.softmelon.sofy.service.PersonRefereeDetailsService;
 @RequestMapping("/api/v1/person-referee-details")
 @CrossOrigin("*")
 public class PersonRefereeDetailsController {
-	
+
 	@Autowired
 	private PersonRefereeDetailsService personRefereeDetailsService;
-	
+
 	@GetMapping("/findAll/{id}")
-	public ResponseEntity<?> findAllByPersonRefereeDetails(@PathVariable("id") Long id){
-		return ResponseEntity.status(HttpStatus.OK).body(personRefereeDetailsService.);
+	public ResponseEntity<?> findAllByPersonRefereeDetails(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(personRefereeDetailsService.findAllPersonId(id));
 	}
 
 }

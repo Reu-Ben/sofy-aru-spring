@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.PersonDTO;
+import com.softmelon.sofy.request.PersonRefereeInformationRequest;
 
 import lombok.Data;
 
@@ -57,11 +58,11 @@ public class PersonRespone {
 
 	private Boolean birthDayReminder;
 
-	private List<CompanyResponse> companyId = new ArrayList<>();
-
 	private EducationResponse education;
-	
+
 	private Boolean birthDayReminer;
+
+	private PersonRefereeInformationResonse refereeDetails;
 
 	public PersonRespone(PersonDTO person) {
 
@@ -88,9 +89,7 @@ public class PersonRespone {
 		notes = person.getNotes();
 		professionalSectorId.add(new ListOfSectors(person.getProfessionalSector()));
 		birthDayReminder = person.getBirthDayReminder();
-		if (person.getRefereeCompanyId() != null) {
-			companyId.add(new CompanyResponse(person.getRefereeCompanyId()));
-		}
+
 		birthDayReminer = person.getBirthDayReminder();
 		belongingListIds = person.getBelongingList().stream().map(l -> new BelongingListResponse(l))
 				.collect(Collectors.toList());
