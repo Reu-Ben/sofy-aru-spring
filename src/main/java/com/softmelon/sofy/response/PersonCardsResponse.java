@@ -1,5 +1,8 @@
 package com.softmelon.sofy.response;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import com.softmelon.sofy.dto.PersonDTO;
 
 import lombok.Data;
@@ -49,6 +52,8 @@ public class PersonCardsResponse {
 
 	private String sex;
 
+	private List<PersonTypeResponse> personType;
+
 	public PersonCardsResponse(PersonDTO dto) {
 		id = dto.getId();
 		sex = dto.getSex().toString();
@@ -71,5 +76,6 @@ public class PersonCardsResponse {
 		mobile = dto.getTelephoneNumber();
 		professionalSector = dto.getProfessionalSector().getName();
 		notes = dto.getNotes();
+		personType = dto.getType().stream().map(pType -> new PersonTypeResponse(pType)).collect(Collectors.toList());
 	}
 }

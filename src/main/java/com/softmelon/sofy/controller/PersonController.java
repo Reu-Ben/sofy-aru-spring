@@ -75,4 +75,9 @@ public class PersonController {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.getBelongingsLists());
 	}
 
+	@GetMapping("/findAllByPersonTypeId/{id}")
+	public ResponseEntity<?> findAllByPersonTypeId(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllByPersonTypeId(id));
+	}
+
 }

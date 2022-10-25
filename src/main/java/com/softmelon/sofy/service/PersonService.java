@@ -214,4 +214,10 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 			throw new ResourceNotFoundException("THE COMPANY WITH ID : " + id + " DOES NOT EXIST");
 		}
 	}
+
+	public List<PersonCardsResponse> findAllByPersonTypeId(Long id) {
+		return ((PersonRepository) repository).findAllByTypeId(id).stream()
+				.map(person -> new PersonCardsResponse(super.mapper.toDTO(person))).collect(Collectors.toList());
+	}
+
 }
