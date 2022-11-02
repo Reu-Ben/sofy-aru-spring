@@ -1,5 +1,7 @@
 package com.softmelon.sofy.service;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +25,7 @@ import com.softmelon.sofy.model.Person;
 import com.softmelon.sofy.repository.CompanyRepository;
 import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
+import com.softmelon.sofy.request.GetPeopleByDateRangeRequest;
 import com.softmelon.sofy.response.BelongingListResponse;
 import com.softmelon.sofy.response.PersonCardsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
@@ -258,6 +261,19 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	public List<PersonCardsResponse> findAllByPersonTypeId(Long id) {
 		return ((PersonRepository) repository).findAllByTypeId(id).stream()
 				.map(person -> new PersonCardsResponse(super.mapper.toDTO(person))).collect(Collectors.toList());
+	}
+
+	public List<PersonCardsResponse> findByDateRange(GetPeopleByDateRangeRequest req) {
+		List<PersonCardsResponse> people = new ArrayList<>();
+		super.findAll().forEach(person -> {
+			LocalDate dob = person.getDateOfBirth().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+			LocalDate from = req.getFrom().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+			LocalDate to = req.getTo().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+			if (!dob.isBefore(from) && dob.isBefore(to)) {
+				people.add(new PersonCardsResponse(person));
+			}
+		});
+		return people;
 	}
 
 }
