@@ -79,7 +79,6 @@ public class PersonRespone {
 		residenceAddress = person.getResidenceAddress();
 		npa = person.getNpa();
 		municipality = person.getMunicipality();
-		eductionalTitle = person.getEductionalTitle();
 		noTouch = person.getNoTouch();
 		tribute = person.getTribute();
 		telephoneNumber = person.getTelephoneNumber();

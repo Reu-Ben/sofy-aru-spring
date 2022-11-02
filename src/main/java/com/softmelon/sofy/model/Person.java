@@ -56,8 +56,6 @@ public class Person extends AuditModel {
 
 	private String nationality;
 
-	private String eductionalTitle;
-
 	@ManyToMany
 	private List<PersonBelonginList> belongingList;
 

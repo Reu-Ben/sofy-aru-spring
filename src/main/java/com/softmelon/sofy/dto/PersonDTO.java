@@ -38,14 +38,12 @@ public class PersonDTO extends AuditDTO {
 	private String npa;
 
 	private String municipality;
-	
+
 	private String professionalExperiences;
 
 	private CountryDTO nation;
 
 	private String nationality;
-
-	private String eductionalTitle;
 
 	private List<PersonBelonginListDTO> belongingList;
 

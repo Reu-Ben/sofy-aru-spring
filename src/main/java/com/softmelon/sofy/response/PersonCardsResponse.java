@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.PersonDTO;
+import com.softmelon.sofy.dto.PersonTypeDTO;
 
 import lombok.Data;
 
@@ -52,6 +53,8 @@ public class PersonCardsResponse {
 
 	private String sex;
 
+	private String personTypeAbr;
+
 	private List<PersonTypeResponse> personType;
 
 	public PersonCardsResponse(PersonDTO dto) {
@@ -66,7 +69,6 @@ public class PersonCardsResponse {
 		country = dto.getNation().getName();
 		mail = dto.getMail();
 		nationality = dto.getNationality();
-		eductionalTitle = dto.getEductionalTitle();
 		belongingList = dto.getBelongingList().toString();
 		noTouch = dto.getNoTouch();
 		tribute = dto.getTribute();
@@ -76,6 +78,21 @@ public class PersonCardsResponse {
 		mobile = dto.getTelephoneNumber();
 		professionalSector = dto.getProfessionalSector().getName();
 		notes = dto.getNotes();
+		String pTypeComposer = "";
+
+		for (PersonTypeDTO p : dto.getType()) {
+			if (p.getType().equals("POTENTIAL CANDIDATE")) {
+				pTypeComposer += "PC ";
+			}
+			if (p.getType().equals("REFEREE")) {
+				pTypeComposer += "REF ";
+			}
+			if (p.getType().equals("CLIENT")) {
+				pTypeComposer += "CL ";
+			}
+		}
 		personType = dto.getType().stream().map(pType -> new PersonTypeResponse(pType)).collect(Collectors.toList());
+		this.personTypeAbr = pTypeComposer;
+
 	}
 }

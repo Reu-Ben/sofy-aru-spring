@@ -124,7 +124,6 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setResidenceAddress(request.getResidenceAddress());
 		person.setNpa(request.getNpa());
 		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
-		person.setEductionalTitle(request.getEductionalTitle());
 		request.getBelongingListIds().forEach(id -> {
 			personBelongings.add(personBelonginListService.read(id));
 		});
@@ -194,12 +193,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setResidenceAddress(request.getResidenceAddress());
 		person.setNpa(request.getNpa());
 		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
-		person.setEductionalTitle(request.getEductionalTitle());
 		request.getBelongingListIds().forEach(ids -> {
 			personBelongings.add(personBelonginListService.read(ids));
 		});
 
-		if (request.getRefereeInformation() != null) {
+		if (request.getRefereeInformation().getId() != null) {
 			PersonRefereeDetailsDTO personRefereeDetailsDTO = detailsService
 					.read(request.getRefereeInformation().getId());
 			personRefereeDetailsDTO.setDateStart(request.getRefereeInformation().getEmploymentDate());
@@ -208,6 +206,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 				personRefereeDetailsDTO.setDateEnd(request.getRefereeInformation().getEmploymentEndDate());
 			}
 			detailsService.update(personRefereeDetailsDTO);
+		} else {
+			PersonRefereeDetailsDTO personRefereeDetailsDTO = new PersonRefereeDetailsDTO();
+			personRefereeDetailsDTO.setDateStart(request.getRefereeInformation().getEmploymentDate());
+			personRefereeDetailsDTO.setRole(request.getRefereeInformation().getRole());
+			detailsService.create(personRefereeDetailsDTO);
 		}
 
 		person.setBelongingList(personBelongings);
