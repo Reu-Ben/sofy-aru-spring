@@ -18,4 +18,6 @@ public class PersonBelonginList extends AuditModel {
 	private Long id;
 
 	private String type;
+
+	private String notes;
 }

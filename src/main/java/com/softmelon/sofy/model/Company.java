@@ -2,7 +2,6 @@ package com.softmelon.sofy.model;
 
 import java.util.List;
 
-import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -49,8 +48,6 @@ public class Company extends AuditModel {
 	private Sector sector;
 
 	private String code;
-
-	private String subject;
 
 	@OneToOne
 	private User aruReferee;

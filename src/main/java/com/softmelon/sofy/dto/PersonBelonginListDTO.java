@@ -10,4 +10,6 @@ public class PersonBelonginListDTO extends AuditDTO {
 	private Long id;
 
 	private String type;
+
+	private String notes;
 }

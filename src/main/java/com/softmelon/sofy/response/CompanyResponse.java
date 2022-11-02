@@ -60,7 +60,6 @@ public class CompanyResponse {
 		if (company.getSector() != null) {
 			sector.add(new ListOfSectors(company.getSector()));
 		}
-		subject = company.getSubject();
 		if (company.getNumberOfEmployees() != null) {
 			numberOfEmployees.add(new NumberOfEmployeesResponse(company.getNumberOfEmployees()));
 

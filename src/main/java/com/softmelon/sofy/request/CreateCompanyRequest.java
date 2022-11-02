@@ -23,8 +23,6 @@ public class CreateCompanyRequest {
 
 	private Long sectorId;
 
-	private String subject;
-
 	private Long numberOfEmployeesId;
 
 	private Long aruRefereeId;

@@ -41,7 +41,7 @@ public class CompanyListResponse {
 	private String notes;
 
 	private Boolean noTouch;
-	
+
 	private Boolean isActive;
 
 	public CompanyListResponse(CompanyDTO company) {
@@ -59,7 +59,6 @@ public class CompanyListResponse {
 			sector = company.getSector().getName();
 		}
 		code = company.getCode();
-		subject = company.getSubject();
 		if (company.getNumberOfEmployees() != null) {
 			numberOfEmployees = company.getNumberOfEmployees().getNumber();
 		}

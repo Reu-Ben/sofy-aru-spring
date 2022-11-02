@@ -69,7 +69,7 @@ public class PersonCardsResponse {
 		country = dto.getNation().getName();
 		mail = dto.getMail();
 		nationality = dto.getNationality();
-		belongingList = dto.getBelongingList().toString();
+		belongingList = dto.getBelongingList().stream().map( l -> l.getType()).collect(Collectors.toList()).toString();
 		noTouch = dto.getNoTouch();
 		tribute = dto.getTribute();
 		telephoneNumber = dto.getTelephoneNumber();

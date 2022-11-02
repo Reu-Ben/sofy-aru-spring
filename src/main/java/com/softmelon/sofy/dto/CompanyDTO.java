@@ -35,8 +35,6 @@ public class CompanyDTO extends AuditDTO {
 
 	private String code;
 
-	private String subject;
-
 	private NumberOfEmployeesDTO numberOfEmployees;
 
 	private UserDTO aruReferee;
