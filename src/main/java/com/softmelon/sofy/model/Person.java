@@ -48,6 +48,8 @@ public class Person extends AuditModel {
 	private String npa;
 
 	private String municipality;
+	
+	private String professionalExperiences;
 
 	@OneToOne
 	private Country nation;

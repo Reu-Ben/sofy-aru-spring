@@ -6,12 +6,14 @@ import java.util.List;
 import org.springframework.lang.Nullable;
 
 import com.softmelon.sofy.request.CreateEducationRequest;
+import com.softmelon.sofy.request.UpdatePersonRefereeInformationRequest;
 import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
 
 @Data
 public class UpdatePersonRequest {
+
 	private String name;
 
 	private String surname;
@@ -50,6 +52,8 @@ public class UpdatePersonRequest {
 
 	private String privateMail;
 
+	private String professionalExperiences;
+
 	private Long professionalSectorId;
 
 	private String notes;
@@ -57,6 +61,9 @@ public class UpdatePersonRequest {
 	private Boolean birthDayReminder;
 
 	private Long companyId;
+
+	@Nullable
+	private UpdatePersonRefereeInformationRequest refereeInformation;
 
 	@Nullable
 	private CreateEducationRequest education;

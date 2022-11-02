@@ -18,7 +18,10 @@ public class PersonRefereeDetailsService extends PublicService<PersonRefereeDeta
 		return ((PersonRefereeDetailsRepository) repository).findAllByPersonId(id).stream()
 				.map(details -> new PersonRefereeDetailsResponse(super.mapper.toDTO(details)))
 				.collect(Collectors.toList());
+	}
 
+	public List<PersonRefereeDetailsDTO> findDetailsAllPersonId(Long id) {
+		return super.mapper.toDTO(((PersonRefereeDetailsRepository) repository).findAllByPersonId(id));
 	}
 
 }

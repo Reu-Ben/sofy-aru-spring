@@ -13,6 +13,7 @@ import com.softmelon.sofy.dto.EductaionDTO;
 import com.softmelon.sofy.dto.LanguageDTO;
 import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
+import com.softmelon.sofy.dto.PersonRefereeDetailsDTO;
 import com.softmelon.sofy.dto.PersonTypeDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -25,6 +26,8 @@ import com.softmelon.sofy.request.CreatePersonRequest;
 import com.softmelon.sofy.response.BelongingListResponse;
 import com.softmelon.sofy.response.PersonCardsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
+import com.softmelon.sofy.response.PersonRefereeInformationResonse;
+import com.softmelon.sofy.response.PersonRespone;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.UpdatePersonRequest;
 
@@ -56,6 +59,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	private EducationService educationService;
 
 	@Autowired
+	private PersonRefereeDetailsService detailsService;
+
+	@Autowired
 	private PersonBelonginListService personBelonginListService;
 
 	public List<PersonNameResponse> getAllPersonName() {
@@ -79,9 +85,20 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 				.collect(Collectors.toList());
 	}
 
+	public PersonRespone findBYPersonId(Long id) {
+		PersonDTO person = super.read(id);
+		List<PersonRefereeDetailsDTO> details = detailsService.findDetailsAllPersonId(id);
+		if (!details.isEmpty()) {
+			return new PersonRespone(person, new PersonRefereeInformationResonse(details.get(details.size() - 1)));
+		} else {
+			return new PersonRespone(person, null);
+		}
+	}
+
 	public void createPerson(CreatePersonRequest request) {
 		PersonDTO person = new PersonDTO();
 		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
+		PersonRefereeDetailsDTO details = null;
 
 		List<PersonTypeDTO> type = new ArrayList<>();
 		person.setName(request.getName());
@@ -99,6 +116,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getPersonTypeIds().forEach(id -> {
 			type.add(personTypeService.read(id));
 		});
+
+		person.setProfessionalExperiences(request.getProfessionalExperiences());
 		person.setType(type);
 		person.setTribute(request.getTribute());
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
@@ -109,10 +128,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getBelongingListIds().forEach(id -> {
 			personBelongings.add(personBelonginListService.read(id));
 		});
-		if (request.getRefereeDetails() != null) {
-			//TODO 
-			// person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
-
+		if (request.getRefereeInformation() != null) {
+			details = new PersonRefereeDetailsDTO();
+			details.setCompany(this.findCompanyById(request.getRefereeInformation().getCompanyId()));
+			details.setDateEnd(request.getRefereeInformation().getEmploymentEndDate());
+			details.setDateStart(request.getRefereeInformation().getEmploymentDate());
+			details.setRole(request.getRefereeInformation().getRole());
 		}
 
 		person.setBelongingList(personBelongings);
@@ -129,7 +150,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		education.setEducation(request.getEducation().getEducation());
 		education.setTechSkills(request.getEducation().getTechSkills());
 		person.setEducation(education);
-		super.create(person);
+		PersonDTO savedPerson = super.create(person);
+		if (details != null) {
+			details.setPerson(savedPerson);
+			detailsService.create(details);
+		}
 	}
 
 	private void cleanBeforeUpdate(PersonDTO person) {
@@ -158,6 +183,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setMunicipality(request.getMunicipality());
+		person.setProfessionalExperiences(request.getProfessionalExperiences());
 
 		request.getPersonTypeIds().forEach(ids -> {
 			type.add(personTypeService.read(ids));
@@ -173,7 +199,16 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 			personBelongings.add(personBelonginListService.read(ids));
 		});
 
-		//person.setRefereeCompanyId(this.findCompanyById(request.getCompanyId()));
+		if (request.getRefereeInformation() != null) {
+			PersonRefereeDetailsDTO personRefereeDetailsDTO = detailsService
+					.read(request.getRefereeInformation().getId());
+			personRefereeDetailsDTO.setDateStart(request.getRefereeInformation().getEmploymentDate());
+			personRefereeDetailsDTO.setRole(request.getRefereeInformation().getRole());
+			if (request.getRefereeInformation().getEmploymentEndDate() != null) {
+				personRefereeDetailsDTO.setDateEnd(request.getRefereeInformation().getEmploymentEndDate());
+			}
+			detailsService.update(personRefereeDetailsDTO);
+		}
 
 		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
@@ -185,6 +220,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getEducation().getLanguageIds().forEach(ids -> {
 			languages.add(languageService.read(ids));
 		});
+
 		education.setLanguages(languages);
 		education.setEducation(request.getEducation().getEducation());
 		education.setTechSkills(request.getEducation().getTechSkills());

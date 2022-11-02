@@ -55,9 +55,11 @@ public class CreatePersonRequest {
 	private String notes;
 
 	private Boolean birthDayReminder;
+	
+	private String professionalExperiences;
 
 	@Nullable
-	private PersonRefereeInformationRequest refereeDetails;
+	private PersonRefereeInformationRequest refereeInformation;
 
 	@Nullable
 	private CreateEducationRequest education;
