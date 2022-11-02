@@ -1,7 +1,6 @@
 package com.softmelon.sofy.response;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
@@ -19,9 +18,9 @@ public class ReadProjectTimeLineResponse {
 
 	private String date;
 
-	private Integer hours;
+	private Float hours;
 
-	private Integer mins;
+	private Float mins;
 
 	private String activityDetails;
 
@@ -29,7 +28,7 @@ public class ReadProjectTimeLineResponse {
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
 		candidateId.add(new PersonNameResponse(dto.getCandidate()));
 		businessLineId.add(new BusinessLinesChildResponse(dto.getActivityType()));
-		date = dto.getDate().toString().substring(0,10);
+		date = dto.getDate().toString().substring(0, 10);
 		hours = dto.getHours();
 		mins = dto.getMins();
 		activityDetails = dto.getDetails();

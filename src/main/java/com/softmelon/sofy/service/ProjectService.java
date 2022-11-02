@@ -191,13 +191,13 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public List<ListOfProjectsResponse> getCompanyProjects(Long companyId) {
-		return companyService.read(companyId).getProjects().stream().map(project -> new ListOfProjectsResponse(project))
-				.collect(Collectors.toList());
+		return companyService.read(companyId).getProjects().stream().filter(p -> p.getIsActive() == true)
+				.map(project -> new ListOfProjectsResponse(project)).collect(Collectors.toList());
 	}
 
 	public List<ListOfProjectsResponse> getPersonProjectsById(Long personId) {
-		return personService.read(personId).getProjects().stream().map(project -> new ListOfProjectsResponse(project))
-				.collect(Collectors.toList());
+		return personService.read(personId).getProjects().stream().filter(p -> p.getIsActive() == true)
+				.map(project -> new ListOfProjectsResponse(project)).collect(Collectors.toList());
 	}
 
 	public List<ProjectCardsResponse> getProjectCards() {

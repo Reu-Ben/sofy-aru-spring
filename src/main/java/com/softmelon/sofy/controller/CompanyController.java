@@ -72,4 +72,9 @@ public class CompanyController {
 	public ResponseEntity<?> findCompanyProjects(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.findProjectsByCompanyId(id));
 	}
+
+	@GetMapping("/getAllClients")
+	public ResponseEntity<?> findAllClientsInSystem() {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.findAllClientsInSystem());
+	}
 }

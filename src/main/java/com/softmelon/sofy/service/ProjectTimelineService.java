@@ -39,9 +39,13 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setDetails(request.getActivityDetails());
 		timeLine.setProject(projectService.read(request.getProjectId()));
 		timeLine.setHours(request.getHours());
-		timeLine.setMins(request.getMins());
+		timeLine.setMins(convertMinsToCents(request.getMins()));
 		timeLine.setCollaborator(userService.read(request.getCollaboratorId()));
 		super.create(timeLine);
+	}
+
+	private Float convertMinsToCents(Float mins) {
+		return (mins / 100) * 60;
 	}
 
 	public List<TimeLineCardsResponse> getCards() {
@@ -56,7 +60,7 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setDetails(request.getActivityDetails());
 		timeLine.setProject(projectService.read(request.getProjectId()));
 		timeLine.setHours(request.getHours());
-		timeLine.setMins(request.getMins());
+		timeLine.setMins(convertMinsToCents(request.getMins()));
 		super.update(timeLine);
 	}
 

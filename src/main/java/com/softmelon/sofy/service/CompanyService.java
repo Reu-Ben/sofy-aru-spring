@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.ClientTypesDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
+import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Company;
 import com.softmelon.sofy.repository.CompanyRepository;
@@ -17,6 +18,7 @@ import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
 import com.softmelon.sofy.response.NumberOfEmployeesResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
+import com.softmelon.sofy.response.SystemClientsResponseV1;
 
 @Service
 public class CompanyService extends PublicService<Company, CompanyDTO> {
@@ -113,5 +115,19 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		CompanyDTO company = super.read(id);
 		return company.getProjects().stream().map(project -> new ProjectCardsResponse(project, company.getName(),
 				personService.findNumberOfPeopleOnAProject(project.getId()))).collect(Collectors.toList());
+	}
+
+	public List<SystemClientsResponseV1> findAllClientsInSystem() {
+		List<SystemClientsResponseV1> clients = new ArrayList<>();
+		clients.addAll(super.findAll().stream().map(company -> new SystemClientsResponseV1(company))
+				.collect(Collectors.toList()));
+		for (PersonDTO person : personService.findAll()) {
+			person.getType().forEach(type -> {
+				if (type.getType().trim().equals("CLIENT")) {
+					clients.add(new SystemClientsResponseV1(person));
+				}
+			});
+		}
+		return clients;
 	}
 }

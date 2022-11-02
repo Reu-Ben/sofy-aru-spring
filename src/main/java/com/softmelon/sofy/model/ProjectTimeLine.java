@@ -26,9 +26,9 @@ public class ProjectTimeLine extends AuditModel {
 
 	private Date date;
 
-	private Integer hours;
+	private Float hours;
 
-	private Integer mins;
+	private Float mins;
 
 	private String details;
 

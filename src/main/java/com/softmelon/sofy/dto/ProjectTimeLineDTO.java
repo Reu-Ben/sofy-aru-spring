@@ -17,14 +17,14 @@ public class ProjectTimeLineDTO extends AuditDTO {
 
 	private Date date;
 
-	private Integer hours;
+	private Float hours;
 
-	private Integer mins;
+	private Float mins;
 
 	private String details;
 
 	private BusinessLineDTO activityType;
-	
+
 	private UserDTO collaborator;
 
 	private ProjectDTO project;
