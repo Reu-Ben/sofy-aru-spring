@@ -16,4 +16,6 @@ public interface PersonRepository extends GenericRepository<Person> {
 
 	List<Person> findAllByTypeId(Long id);
 
+	List<Person> findAllByBelongingListId(Long id);
+
 }

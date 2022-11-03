@@ -10,6 +10,7 @@ import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.PersonBelonginList;
 import com.softmelon.sofy.request.CreateBelongingListRequest;
 import com.softmelon.sofy.response.BelongingListResponseV1;
+import com.softmelon.sofy.response.BelongingListResponseV2;
 
 @Service
 public class PersonBelonginListService extends PublicService<PersonBelonginList, PersonBelonginListDTO> {
@@ -35,4 +36,9 @@ public class PersonBelonginListService extends PublicService<PersonBelonginList,
 	public BelongingListResponseV1 findById(Long id) {
 		return new BelongingListResponseV1(super.read(id));
 	}
+
+	public List<BelongingListResponseV2> findAllBelongingLists() {
+		return super.findAll().stream().map(l -> new BelongingListResponseV2(l)).collect(Collectors.toList());
+	}
+
 }

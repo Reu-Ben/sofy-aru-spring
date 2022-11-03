@@ -276,4 +276,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return people;
 	}
 
+	public List<PersonCardsResponse> findAllByBelongingListId(Long id) {
+		return personRepository.findAllByBelongingListId(id).stream()
+				.map(person -> new PersonCardsResponse(super.mapper.toDTO(person))).collect(Collectors.toList());
+	}
 }

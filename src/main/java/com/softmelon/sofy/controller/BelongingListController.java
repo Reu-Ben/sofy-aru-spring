@@ -35,6 +35,11 @@ public class BelongingListController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("Status", true));
 	}
 
+	@GetMapping("/findAll")
+	public ResponseEntity<?> findAll() {
+		return ResponseEntity.status(HttpStatus.OK).body(service.findAllBelongingLists());
+	}
+
 	@PutMapping("/update/{id}")
 	public ResponseEntity<?> cupdateBelongingList(@RequestBody CreateBelongingListRequest req,
 			@PathVariable("id") Long id) {
@@ -44,6 +49,11 @@ public class BelongingListController {
 
 	@GetMapping("/findById/{id}")
 	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(service.findById(id));
+	}
+
+	@GetMapping("/findByIdfindPeopleByBelongingListId/{id}")
+	public ResponseEntity<?> findAllPeopleByBelongingListId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(service.findById(id));
 	}
 

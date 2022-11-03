@@ -45,7 +45,7 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	}
 
 	private Float convertMinsToCents(Float mins) {
-		return (mins / 100) * 60;
+		return (mins * 100) / 60;
 	}
 
 	public List<TimeLineCardsResponse> getCards() {
