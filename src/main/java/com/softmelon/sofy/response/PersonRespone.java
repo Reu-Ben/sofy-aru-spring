@@ -65,6 +65,10 @@ public class PersonRespone {
 
 	private List<PersonRefereeInformationResonse> refereeDetails;
 
+	private List<PersonsProjectsResponse> projects;
+
+	private List<PersonsProjectsResponse> candidatedProjects;
+
 	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails) {
 
 		id = person.getId();
@@ -95,5 +99,13 @@ public class PersonRespone {
 				.collect(Collectors.toList());
 		education = new EducationResponse(person.getEducation());
 		this.refereeDetails = refereeDetails;
+		if (!person.getProjects().isEmpty()) {
+			this.projects = person.getProjects().stream().map(p -> new PersonsProjectsResponse(p))
+					.collect(Collectors.toList());
+		}
+		if (!person.getCandidatedProjects().isEmpty()) {
+			this.candidatedProjects = person.getCandidatedProjects().stream().map(p -> new PersonsProjectsResponse(p))
+					.collect(Collectors.toList());
+		}
 	}
 }

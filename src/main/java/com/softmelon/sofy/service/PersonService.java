@@ -17,6 +17,7 @@ import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.PersonRefereeDetailsDTO;
 import com.softmelon.sofy.dto.PersonTypeDTO;
+import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.mapper.CompanyMapper;
@@ -91,6 +92,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	public PersonRespone findBYPersonId(Long id) {
 		PersonDTO person = super.read(id);
 		List<PersonRefereeDetailsDTO> details = detailsService.findDetailsAllPersonId(id);
+		
 		if (!details.isEmpty()) {
 			return new PersonRespone(person,
 					details.stream().map(d -> new PersonRefereeInformationResonse(d)).collect(Collectors.toList()));
