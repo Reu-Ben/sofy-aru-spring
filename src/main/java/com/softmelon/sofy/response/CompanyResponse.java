@@ -47,6 +47,8 @@ public class CompanyResponse {
 
 	private String web;
 
+	private List<BelongingListResponse> belongingListid;
+
 	public CompanyResponse(CompanyDTO company) {
 		id = company.getId();
 		name = company.getName();
@@ -72,6 +74,11 @@ public class CompanyResponse {
 			nation.add(new ListOfCoutrieResponse(company.getCountry()));
 
 		}
+		if (company.getBelongingList() != null) {
+			belongingListid = company.getBelongingList().stream().map(b -> new BelongingListResponse(b))
+					.collect(Collectors.toList());
+		}
+
 		notes = company.getNotes();
 		noTouch = company.getNoTouch();
 		isActive = company.getIsActive();

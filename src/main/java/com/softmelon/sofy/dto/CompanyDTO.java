@@ -33,6 +33,8 @@ public class CompanyDTO extends AuditDTO {
 
 	private SectorDTO sector;
 
+	private List<PersonBelonginListDTO> belongingList;
+
 	private String code;
 
 	private NumberOfEmployeesDTO numberOfEmployees;

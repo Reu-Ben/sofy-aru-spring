@@ -17,6 +17,8 @@ public class CreateCompanyRequest {
 
 	private String email;
 
+	private List<Long> belongingListIds;
+
 	private String officePhone;
 
 	private List<Long> clientTypeIds;

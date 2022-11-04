@@ -24,6 +24,8 @@ public class CompanyListResponse {
 
 	private String officePhone;
 
+	List<ClientTypeResponse> clientTypes;
+
 	private List<String> clientType;
 
 	private String sector;
@@ -43,6 +45,8 @@ public class CompanyListResponse {
 	private Boolean noTouch;
 
 	private Boolean isActive;
+
+	private String web;
 
 	public CompanyListResponse(CompanyDTO company) {
 		id = company.getId();
@@ -69,9 +73,13 @@ public class CompanyListResponse {
 		if (company.getCountry() != null) {
 			country = company.getCountry().getName();
 		}
+
 		notes = company.getNotes();
 		noTouch = company.getNoTouch();
 		isActive = company.getIsActive();
+		this.web = company.getWeb();
+		clientTypes = company.getClientType().stream().map(t -> new ClientTypeResponse(t)).collect(Collectors.toList());
+
 	}
 
 }

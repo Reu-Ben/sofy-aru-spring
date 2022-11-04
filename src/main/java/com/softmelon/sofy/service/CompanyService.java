@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.ClientTypesDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
+import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Company;
@@ -39,6 +40,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	private ClientTypesService clientTypeService;
 
 	@Autowired
+	private PersonBelonginListService belongingListService;
+
+	@Autowired
 	private PersonService personService;
 
 	@Autowired
@@ -60,8 +64,13 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	public void createCompany(CreateCompanyRequest request) {
 		CompanyDTO company = new CompanyDTO();
 		List<ClientTypesDTO> clientTypes = new ArrayList<>();
+		List<PersonBelonginListDTO> belongingLists = new ArrayList<>();
 		request.getClientTypeIds().forEach(id -> {
 			clientTypes.add(clientTypeService.read(id));
+		});
+		int size = super.findAll().size();
+		request.getBelongingListIds().forEach(id -> {
+			belongingLists.add(belongingListService.read(id));
 		});
 		company.setName(request.getName());
 		company.setMunicipality(request.getMunicipality());
@@ -78,7 +87,8 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setIsActive(request.getIsActive());
 		company.setAddress(request.getAddress());
 		company.setWeb(request.getWeb());
-		company.setCode(String.valueOf(super.findAll().size()));
+		company.setCode(String.valueOf(size > 0 ? size : 1));
+		company.setBelongingList(belongingLists);
 		super.create(company);
 	}
 

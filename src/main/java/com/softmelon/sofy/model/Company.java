@@ -52,6 +52,9 @@ public class Company extends AuditModel {
 	@OneToOne
 	private User aruReferee;
 
+	@ManyToMany
+	private List<PersonBelonginList> belongingList;
+
 	@OneToOne
 	private NumberOfEmployees numberOfEmployees;
 
