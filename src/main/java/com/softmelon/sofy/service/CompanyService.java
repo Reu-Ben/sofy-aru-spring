@@ -92,11 +92,24 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		super.create(company);
 	}
 
+	private void cleanBeforeUpdate(CompanyDTO company) {
+		company.getClientType().clear();
+		company.getBelongingList().clear();
+		super.update(company);
+	}
+
 	public void update(CreateCompanyRequest request, Long id) {
 		CompanyDTO company = super.read(id);
+		cleanBeforeUpdate(company);
+		List<PersonBelonginListDTO> belongingLists = new ArrayList<>();
+
 		List<ClientTypesDTO> clientTypes = new ArrayList<>();
 		request.getClientTypeIds().forEach(iD -> {
 			clientTypes.add(clientTypeService.read(iD));
+		});
+
+		request.getBelongingListIds().forEach(ids -> {
+			belongingLists.add(belongingListService.read(ids));
 		});
 		company.setName(request.getName());
 		company.setMunicipality(request.getMunicipality());
@@ -113,6 +126,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setNotes(request.getNotes());
 		company.setAddress(request.getAddress());
 		company.setWeb(request.getWeb());
+		company.setBelongingList(belongingLists);
 		super.update(company);
 	}
 
