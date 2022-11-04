@@ -9,7 +9,7 @@ import lombok.Data;
 
 @Data
 public class PersonRefereeInformationResonse {
-	
+
 	private Long id;
 
 	private List<CompanyListResponse> companyId;
@@ -24,7 +24,9 @@ public class PersonRefereeInformationResonse {
 		id = dto.getId();
 		companyId = Arrays.asList(new CompanyListResponse(dto.getCompany()));
 		employmentDate = dto.getDateStart().toString().substring(0, 10);
-		employmentEndDate = dto.getDateEnd().toString().substring(0, 10);
+		if (dto.getDateEnd() != null) {
+			employmentEndDate = dto.getDateEnd().toString().substring(0, 10);
+		}
 		role = dto.getRole();
 	}
 

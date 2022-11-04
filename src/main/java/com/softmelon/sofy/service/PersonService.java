@@ -92,7 +92,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		PersonDTO person = super.read(id);
 		List<PersonRefereeDetailsDTO> details = detailsService.findDetailsAllPersonId(id);
 		if (!details.isEmpty()) {
-			return new PersonRespone(person, new PersonRefereeInformationResonse(details.get(details.size() - 1)));
+			return new PersonRespone(person,
+					details.stream().map(d -> new PersonRefereeInformationResonse(d)).collect(Collectors.toList()));
 		} else {
 			return new PersonRespone(person, null);
 		}

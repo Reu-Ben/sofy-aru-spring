@@ -9,6 +9,8 @@ import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 
+import org.springframework.lang.Nullable;
+
 import com.softmelon.sofy.domain.AuditModel;
 
 import lombok.Data;
@@ -27,6 +29,7 @@ public class PersonRefereeDetails extends AuditModel {
 
 	private Date dateStart;
 
+	@Nullable
 	private Date dateEnd;
 
 	private String role;

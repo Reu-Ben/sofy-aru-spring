@@ -63,9 +63,9 @@ public class PersonRespone {
 
 	private Boolean birthDayReminer;
 
-	private PersonRefereeInformationResonse refereeDetails;
+	private List<PersonRefereeInformationResonse> refereeDetails;
 
-	public PersonRespone(PersonDTO person, PersonRefereeInformationResonse refereeDetails) {
+	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails) {
 
 		id = person.getId();
 		name = person.getName();
