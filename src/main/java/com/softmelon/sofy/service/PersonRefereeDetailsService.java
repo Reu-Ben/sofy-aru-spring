@@ -24,4 +24,7 @@ public class PersonRefereeDetailsService extends PublicService<PersonRefereeDeta
 		return super.mapper.toDTO(((PersonRefereeDetailsRepository) repository).findAllByPersonId(id));
 	}
 
+	public List<PersonRefereeDetailsDTO> findAllByCompanyId(Long companyId) {
+		return super.mapper.toDTO(((PersonRefereeDetailsRepository) repository).findAllByCompanyId(companyId));
+	}
 }

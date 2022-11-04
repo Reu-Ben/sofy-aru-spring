@@ -49,7 +49,11 @@ public class CompanyResponse {
 
 	private List<BelongingListResponse> belongingListid;
 
-	public CompanyResponse(CompanyDTO company) {
+	private List<PersonsProjectsResponse> projects;
+
+	private List<PersonRefereeInformationResonse> refereeDetails;
+
+	public CompanyResponse(CompanyDTO company, List<PersonRefereeInformationResonse> refereeDetails) {
 		id = company.getId();
 		name = company.getName();
 		npa = company.getNpa();
@@ -78,11 +82,16 @@ public class CompanyResponse {
 			belongingListid = company.getBelongingList().stream().map(b -> new BelongingListResponse(b))
 					.collect(Collectors.toList());
 		}
+		if (!company.getProjects().isEmpty()) {
+			projects = company.getProjects().stream().map(p -> new PersonsProjectsResponse(p))
+					.collect(Collectors.toList());
+		}
 
 		notes = company.getNotes();
 		noTouch = company.getNoTouch();
 		isActive = company.getIsActive();
 		web = company.getWeb();
+		this.refereeDetails = refereeDetails;
 
 	}
 }

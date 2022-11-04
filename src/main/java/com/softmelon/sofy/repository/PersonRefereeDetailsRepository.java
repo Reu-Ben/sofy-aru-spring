@@ -12,4 +12,6 @@ public interface PersonRefereeDetailsRepository extends GenericRepository<Person
 
 	List<PersonRefereeDetails> findAllByPersonId(Long id);
 
+	List<PersonRefereeDetails> findAllByCompanyId(Long id);
+
 }

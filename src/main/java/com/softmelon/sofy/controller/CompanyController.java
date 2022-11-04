@@ -53,7 +53,7 @@ public class CompanyController {
 
 	@GetMapping("/findById/{id}")
 	public ResponseEntity<?> findCompanyById(@PathVariable("id") Long id) {
-		return ResponseEntity.status(HttpStatus.OK).body(new CompanyResponse(companyService.read(id)));
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.findCompanyById(id));
 	}
 
 	@PutMapping("/update/{id}")

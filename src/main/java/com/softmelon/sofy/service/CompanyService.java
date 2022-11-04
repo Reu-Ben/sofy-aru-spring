@@ -17,7 +17,9 @@ import com.softmelon.sofy.repository.CompanyRepository;
 import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
+import com.softmelon.sofy.response.CompanyResponse;
 import com.softmelon.sofy.response.NumberOfEmployeesResponse;
+import com.softmelon.sofy.response.PersonRefereeInformationResonse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.SystemClientsResponseV1;
 
@@ -41,6 +43,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	@Autowired
 	private PersonBelonginListService belongingListService;
+
+	@Autowired
+	private PersonRefereeDetailsService detailsService;
 
 	@Autowired
 	private PersonService personService;
@@ -158,5 +163,12 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 			});
 		}
 		return clients;
+	}
+
+	public CompanyResponse findCompanyById(Long id) {
+		CompanyDTO company = super.read(id);
+		List<PersonRefereeInformationResonse> referee = detailsService.findAllByCompanyId(id).stream()
+				.map(d -> new PersonRefereeInformationResonse(d)).collect(Collectors.toList());
+		return new CompanyResponse(company, referee);
 	}
 }
