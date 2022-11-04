@@ -169,6 +169,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	private void cleanBeforeUpdate(PersonDTO person) {
 		person.getEducation().getLanguages().clear();
 		educationService.update(person.getEducation());
+		detailsService.findDetailsAllPersonId(person.getId()).forEach(d -> {
+			detailsService.delete(d);
+		});
 		person.getBelongingList().clear();
 		person.getType().clear();
 		super.update(person);
@@ -178,7 +181,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		PersonDTO person = super.read(id);
 		cleanBeforeUpdate(person);
 		List<PersonBelonginListDTO> personBelongings = person.getBelongingList();
-
+		List<PersonRefereeDetailsDTO> personRefereeDetailsToSave = new ArrayList<>();
 		List<PersonTypeDTO> type = person.getType();
 
 		person.setName(request.getName());
@@ -207,20 +210,15 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 			personBelongings.add(personBelonginListService.read(ids));
 		});
 
-		if (request.getRefereeInformation().getId() != null) {
-			PersonRefereeDetailsDTO personRefereeDetailsDTO = detailsService
-					.read(request.getRefereeInformation().getId());
-			personRefereeDetailsDTO.setDateStart(request.getRefereeInformation().getEmploymentDate());
-			personRefereeDetailsDTO.setRole(request.getRefereeInformation().getRole());
-			if (request.getRefereeInformation().getEmploymentEndDate() != null) {
-				personRefereeDetailsDTO.setDateEnd(request.getRefereeInformation().getEmploymentEndDate());
-			}
-			detailsService.update(personRefereeDetailsDTO);
-		} else {
-			PersonRefereeDetailsDTO personRefereeDetailsDTO = new PersonRefereeDetailsDTO();
-			personRefereeDetailsDTO.setDateStart(request.getRefereeInformation().getEmploymentDate());
-			personRefereeDetailsDTO.setRole(request.getRefereeInformation().getRole());
-			detailsService.create(personRefereeDetailsDTO);
+		if (request.getRefereeInformation() != null) {
+			request.getRefereeInformation().forEach(detail -> {
+				PersonRefereeDetailsDTO details = new PersonRefereeDetailsDTO();
+				details.setCompany(this.findCompanyById(detail.getCompanyId()));
+				details.setDateEnd(detail.getEmploymentEndDate());
+				details.setDateStart(detail.getEmploymentDate());
+				details.setRole(detail.getRole());
+				personRefereeDetailsToSave.add(details);
+			});
 		}
 
 		person.setBelongingList(personBelongings);
@@ -239,6 +237,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		education.setTechSkills(request.getEducation().getTechSkills());
 		person.setEducation(education);
 		super.update(person);
+		if (!personRefereeDetailsToSave.isEmpty()) {
+			personRefereeDetailsToSave.forEach(p -> {
+				p.setPerson(person);
+				detailsService.create(p);
+			});
+		}
 	}
 
 	public List<PersonCardsResponse> findAllPeople() {

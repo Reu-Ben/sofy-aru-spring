@@ -63,7 +63,7 @@ public class UpdatePersonRequest {
 	private Long companyId;
 
 	@Nullable
-	private UpdatePersonRefereeInformationRequest refereeInformation;
+	private List<UpdatePersonRefereeInformationRequest> refereeInformation;
 
 	@Nullable
 	private CreateEducationRequest education;
