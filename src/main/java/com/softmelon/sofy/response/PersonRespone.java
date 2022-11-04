@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.softmelon.sofy.dto.PersonDTO;
 
 import lombok.Data;
@@ -68,6 +69,9 @@ public class PersonRespone {
 	private List<PersonsProjectsResponse> projects;
 
 	private List<PersonsProjectsResponse> candidatedProjects;
+	
+	@JsonProperty("Valore")
+	private String HELLO = "HELLO WORLD";
 
 	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails) {
 
