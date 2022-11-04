@@ -20,7 +20,7 @@ public class ReadProjectTimeLineResponse {
 
 	private Float hours;
 
-	private Float mins;
+	private Float mins ;
 
 	private String activityDetails;
 
@@ -30,7 +30,7 @@ public class ReadProjectTimeLineResponse {
 		businessLineId.add(new BusinessLinesChildResponse(dto.getActivityType()));
 		date = dto.getDate().toString().substring(0, 10);
 		hours = dto.getHours();
-		mins = dto.getMins();
+		mins = dto.getMins() * 60 / 100;
 		activityDetails = dto.getDetails();
 	}
 

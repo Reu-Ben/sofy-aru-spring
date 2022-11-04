@@ -56,9 +56,18 @@ public class PersonCardsResponse {
 	private String personTypeAbr;
 
 	private List<PersonTypeResponse> personType;
+	
+	private String skills;
+	
+	private String education;
+	
+	private String workExperience;
 
 	public PersonCardsResponse(PersonDTO dto) {
 		id = dto.getId();
+		skills = dto.getEducation().getTechSkills();
+		education = dto.getEducation().getEducation();
+		workExperience = dto.getProfessionalExperiences();
 		sex = dto.getSex().toString();
 		fullName = dto.getName() + " " + dto.getSurname();
 		dateOfBirth = dto.getDateOfBirth().toGMTString().substring(0, 11);

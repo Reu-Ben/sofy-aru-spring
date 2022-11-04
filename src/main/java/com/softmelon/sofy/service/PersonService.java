@@ -101,7 +101,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	public void createPerson(CreatePersonRequest request) {
 		PersonDTO person = new PersonDTO();
 		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
-		PersonRefereeDetailsDTO details = null;
+		List<PersonRefereeDetailsDTO> personRefereeDetailsToSave = new ArrayList<>();
 
 		List<PersonTypeDTO> type = new ArrayList<>();
 		person.setName(request.getName());
@@ -131,11 +131,14 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 			personBelongings.add(personBelonginListService.read(id));
 		});
 		if (request.getRefereeInformation() != null) {
-			details = new PersonRefereeDetailsDTO();
-			details.setCompany(this.findCompanyById(request.getRefereeInformation().getCompanyId()));
-			details.setDateEnd(request.getRefereeInformation().getEmploymentEndDate());
-			details.setDateStart(request.getRefereeInformation().getEmploymentDate());
-			details.setRole(request.getRefereeInformation().getRole());
+			request.getRefereeInformation().forEach(detail -> {
+				PersonRefereeDetailsDTO details = new PersonRefereeDetailsDTO();
+				details.setCompany(this.findCompanyById(detail.getCompanyId()));
+				details.setDateEnd(detail.getEmploymentEndDate());
+				details.setDateStart(detail.getEmploymentDate());
+				details.setRole(detail.getRole());
+				personRefereeDetailsToSave.add(details);
+			});
 		}
 
 		person.setBelongingList(personBelongings);
@@ -153,9 +156,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		education.setTechSkills(request.getEducation().getTechSkills());
 		person.setEducation(education);
 		PersonDTO savedPerson = super.create(person);
-		if (details != null) {
-			details.setPerson(savedPerson);
-			detailsService.create(details);
+		if (!personRefereeDetailsToSave.isEmpty()) {
+			personRefereeDetailsToSave.forEach(d -> {
+				d.setPerson(savedPerson);
+				detailsService.create(d);
+
+			});
 		}
 	}
 
