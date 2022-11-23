@@ -20,6 +20,11 @@ public class PersonRefereeInformationResonse {
 
 	private String role;
 
+	private String refereeFullName;
+
+	private Long refId;
+	
+	
 	public PersonRefereeInformationResonse(PersonRefereeDetailsDTO dto) {
 		id = dto.getId();
 		companyId = Arrays.asList(new CompanyListResponse(dto.getCompany()));
@@ -28,6 +33,8 @@ public class PersonRefereeInformationResonse {
 			employmentEndDate = dto.getDateEnd().toString().substring(0, 10);
 		}
 		role = dto.getRole();
+		refereeFullName = dto.getPerson().getName() + " " + dto.getPerson().getSurname();
+		refId = dto.getPerson().getId();
 	}
 
 }
