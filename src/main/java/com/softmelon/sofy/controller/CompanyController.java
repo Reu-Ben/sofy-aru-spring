@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreateCompanyRequest;
-import com.softmelon.sofy.response.CompanyResponse;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.CompanyService;
 import com.softmelon.sofy.service.ProjectService;
@@ -76,5 +75,10 @@ public class CompanyController {
 	@GetMapping("/getAllClients")
 	public ResponseEntity<?> findAllClientsInSystem() {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.findAllClientsInSystem());
+	}
+
+	@GetMapping("/belonging-list/{id}")
+	public ResponseEntity<?> findAllCompaniesByBelongingListId(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.findAllByBelongingListId(id));
 	}
 }

@@ -57,9 +57,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		return super.findAll().stream().map(company -> new CompanyListResponse(company)).collect(Collectors.toList());
 	}
 
-	// TO REVIEW
 	public List<CompanyListResponse> findAllByBelongingListId(Long id) {
-		return null;
+		return companyRepository.findAllByBelongingListId(id).stream()
+				.map(company -> new CompanyListResponse(super.mapper.toDTO(company))).collect(Collectors.toList());
 	}
 
 	public CompanyDTO findByProjectId(Long id) {
