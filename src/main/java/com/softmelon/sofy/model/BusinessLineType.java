@@ -2,6 +2,7 @@ package com.softmelon.sofy.model;
 
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -27,7 +28,7 @@ public class BusinessLineType extends AuditModel {
 
 	private String type;
 
-	@OneToMany
+	@OneToMany(cascade = CascadeType.ALL)
 	@JoinColumn(name = "businessLineType_id")
 	private List<BusinessLine> businessLine;
 }
