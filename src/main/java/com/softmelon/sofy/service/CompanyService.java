@@ -14,6 +14,7 @@ import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Company;
 import com.softmelon.sofy.repository.CompanyRepository;
+import com.softmelon.sofy.request.CreateClientTypeRequest;
 import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
@@ -163,6 +164,12 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 			});
 		}
 		return clients;
+	}
+
+	public void createClientType(CreateClientTypeRequest req) {
+		ClientTypesDTO type = new ClientTypesDTO();
+		type.setType(req.getReq());
+		clientTypeService.create(type);
 	}
 
 	public CompanyResponse findCompanyById(Long id) {
