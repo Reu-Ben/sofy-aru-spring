@@ -35,6 +35,8 @@ public class ReadProjectTimeLineResponse {
 		mins = dto.getMins() * 60 / 100;
 		activityDetails = dto.getDetails();
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
+
+		System.out.println("MIBS :" + mins + " dto :" + dto.getMins());
 	}
 
 }

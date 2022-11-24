@@ -25,6 +25,7 @@ import com.softmelon.sofy.model.Person;
 import com.softmelon.sofy.repository.CompanyRepository;
 import com.softmelon.sofy.repository.PersonRepository;
 import com.softmelon.sofy.request.CreatePersonRequest;
+import com.softmelon.sofy.request.CreatePersonTypeRequest;
 import com.softmelon.sofy.request.GetPeopleByDateRangeRequest;
 import com.softmelon.sofy.response.BelongingListResponse;
 import com.softmelon.sofy.response.PersonCardsResponse;
@@ -293,5 +294,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	public List<PersonCardsResponse> findAllByBelongingListId(Long id) {
 		return personRepository.findAllByBelongingListId(id).stream()
 				.map(person -> new PersonCardsResponse(super.mapper.toDTO(person))).collect(Collectors.toList());
+	}
+
+	public void createPersonType(CreatePersonTypeRequest req) {
+		PersonTypeDTO personType = new PersonTypeDTO();
+		personType.setType(req.getType());
+		personTypeService.create(personType);
 	}
 }

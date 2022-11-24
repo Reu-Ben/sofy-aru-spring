@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreatePersonRequest;
+import com.softmelon.sofy.request.CreatePersonTypeRequest;
 import com.softmelon.sofy.request.GetPeopleByDateRangeRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.UpdatePersonRequest;
@@ -87,6 +88,12 @@ public class PersonController {
 	@GetMapping("/findAllByBelongingListId/{id}")
 	public ResponseEntity<?> findAllByBelongingListId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllByBelongingListId(id));
+	}
+
+	@PostMapping("/create-person-type")
+	public ResponseEntity<?> createPersonType(@RequestBody CreatePersonTypeRequest req) {
+		personService.createPersonType(req);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
 }
