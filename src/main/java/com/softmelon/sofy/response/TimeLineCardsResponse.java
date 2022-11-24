@@ -14,6 +14,8 @@ public class TimeLineCardsResponse {
 	private String activityType;
 
 	private String candidate;
+	
+	private Long candidateId;
 
 	private String collaborator;
 
@@ -26,6 +28,7 @@ public class TimeLineCardsResponse {
 	public TimeLineCardsResponse(ProjectTimeLineDTO dto) {
 		id = dto.getId();
 		project = new ListOfProjectsResponse(dto.getProject());
+		candidateId = dto.getCandidate().getId();
 		candidate = dto.getCandidate().getName() + " " + dto.getCandidate().getSurname();
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
 		date = dto.getDate().toString().substring(0, 10);

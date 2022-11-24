@@ -20,9 +20,11 @@ public class ReadProjectTimeLineResponse {
 
 	private Float hours;
 
-	private Float mins ;
+	private Float mins;
 
 	private String activityDetails;
+
+	private String collaborator;
 
 	public ReadProjectTimeLineResponse(ProjectTimeLineDTO dto) {
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
@@ -32,6 +34,7 @@ public class ReadProjectTimeLineResponse {
 		hours = dto.getHours();
 		mins = dto.getMins() * 60 / 100;
 		activityDetails = dto.getDetails();
+		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
 	}
 
 }

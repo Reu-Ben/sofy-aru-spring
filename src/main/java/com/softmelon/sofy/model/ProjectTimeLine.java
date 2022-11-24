@@ -6,6 +6,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 
 import com.softmelon.sofy.domain.AuditModel;
@@ -41,7 +42,7 @@ public class ProjectTimeLine extends AuditModel {
 	@OneToOne
 	private BusinessLine activityType;
 
-	@OneToOne
+	@ManyToOne
 	private Project project;
 
 }

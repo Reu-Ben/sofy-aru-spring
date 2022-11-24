@@ -16,12 +16,15 @@ import org.springframework.web.multipart.MultipartFile;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
+import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.generics.service.PublicService;
+import com.softmelon.sofy.mapper.ProjectTimeLineMapper;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.repository.ProjectRepository;
+import com.softmelon.sofy.repository.ProjectTimeLineRepository;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
@@ -49,6 +52,12 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	@Autowired
 	private BusinessLineTypeService businessLineTypeService;
+
+	@Autowired
+	private ProjectTimeLineRepository projectTimeLineRepository;
+
+	@Autowired
+	private ProjectTimeLineMapper lineMapper;
 
 	@Autowired
 	private FileService fileService;
@@ -237,7 +246,11 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public ReadProjectResponse findByProjectId(Long id) {
+
 		ProjectDTO project = super.read(id);
+		List<PersonDTO> candidates = personService.findAllPeopleOnAProject(id);
+		List<ProjectTimeLineDTO> timeLines = findAllProjectTimelinesByProjectId(id);
+
 		List<ThirdPartyDTO> thirdParties = thirdPartyService.findAllByProjectId(id);
 		List<ListOfProjectsResponse> relatedProjects = new ArrayList<>();
 		project.getRefreeProjectIds().forEach(projectId -> {
@@ -247,10 +260,10 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		CompanyDTO company = null;
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
 			person = personService.findByProjectId(id);
-			return new ReadProjectResponse(project, person, thirdParties, relatedProjects);
+			return new ReadProjectResponse(project, person, thirdParties, relatedProjects, candidates, timeLines);
 		} else if (project.getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
 			company = companyService.findByProjectId(id);
-			return new ReadProjectResponse(project, company, thirdParties, relatedProjects);
+			return new ReadProjectResponse(project, company, thirdParties, relatedProjects, candidates, timeLines);
 		}
 		return null;
 	}
@@ -397,7 +410,11 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			deleteProject(c.getId());
 		});
 		personService.delete(id);
+	}
 
+	public List<ProjectTimeLineDTO> findAllProjectTimelinesByProjectId(Long id) {
+		return projectTimeLineRepository.findAllByProjectId(id).stream().map(entity -> lineMapper.toDTO(entity))
+				.collect(Collectors.toList());
 	}
 
 }

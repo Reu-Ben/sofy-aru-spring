@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.ProjectTimeLine;
+import com.softmelon.sofy.repository.ProjectTimeLineRepository;
 import com.softmelon.sofy.request.CreateProjectTimeLineRequest;
 import com.softmelon.sofy.response.ReadProjectTimeLineResponse;
 import com.softmelon.sofy.response.TimeLineCardsResponse;
@@ -67,4 +68,6 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	public ReadProjectTimeLineResponse getById(Long id) {
 		return new ReadProjectTimeLineResponse(super.read(id));
 	}
+
+
 }
