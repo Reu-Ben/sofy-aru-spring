@@ -8,13 +8,20 @@ import org.springframework.stereotype.Service;
 import com.softmelon.sofy.dto.BusinessLineTypeDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.BusinessLineType;
+import com.softmelon.sofy.request.CreateBusinessLineParentRequest;
 import com.softmelon.sofy.response.BusinessLinesResponse;
 
 @Service
 public class BusinessLineTypeService extends PublicService<BusinessLineType, BusinessLineTypeDTO> {
-	
+
 	public List<BusinessLinesResponse> findBusinessLines() {
 		return super.findAll().stream().map(business -> new BusinessLinesResponse(business))
 				.collect(Collectors.toList());
+	}
+
+	public void createParent(CreateBusinessLineParentRequest req) {
+		BusinessLineTypeDTO dto = new BusinessLineTypeDTO();
+		dto.setType(req.getType());
+		super.create(dto);
 	}
 }

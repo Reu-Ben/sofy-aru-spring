@@ -5,9 +5,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.softmelon.sofy.request.CreateBusinessLineParentRequest;
+import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.BusinessLineTypeService;
 
 @RestController
@@ -22,6 +26,11 @@ public class BusinessLineTypeController {
 	public ResponseEntity<?> getAllBusinessLines() {
 		return ResponseEntity.status(HttpStatus.OK).body(businessLineTypeService.findBusinessLines());
 	}
-	
-	
+
+	@PostMapping("/create-parent")
+	public ResponseEntity<?> create(@RequestBody CreateBusinessLineParentRequest req) {
+		businessLineTypeService.createParent(req);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
 }
