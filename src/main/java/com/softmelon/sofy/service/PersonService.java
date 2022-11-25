@@ -257,9 +257,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return super.findAll().stream().map(person -> new PersonCardsResponse(person)).collect(Collectors.toList());
 	}
 
-	public Integer findAllBirthDayActivePeople() {
+	public List<PersonNameResponse> findAllBirthDayActivePeople() {
 		return super.findAll().stream().filter(person -> person.getBirthDayReminder() && person.getTribute())
-				.collect(Collectors.toList()).size();
+				.map(p -> new PersonNameResponse(p)).collect(Collectors.toList());
 	}
 
 	public List<ProjectCardsResponse> findProjectsByPersonId(Long id) {

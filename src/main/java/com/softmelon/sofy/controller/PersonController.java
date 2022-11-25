@@ -98,8 +98,7 @@ public class PersonController {
 
 	@GetMapping("/birthday-reminders")
 	public ResponseEntity<?> birthDayReminders() {
-		return ResponseEntity.status(HttpStatus.OK)
-				.body(CustomResponseBuilder.build("num", personService.findAllBirthDayActivePeople()));
+		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllBirthDayActivePeople());
 	}
 
 }
