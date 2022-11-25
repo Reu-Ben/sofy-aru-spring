@@ -1,8 +1,14 @@
 package com.softmelon.sofy.service;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -300,5 +306,60 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		PersonTypeDTO personType = new PersonTypeDTO();
 		personType.setType(req.getType());
 		personTypeService.create(personType);
+	}
+
+	private int getCurrentYear() {
+		Date date = new Date();
+
+		return date.getYear() + 1900;
+	}
+
+	private Date changePersonsYear(Date date, int year) throws ParseException {
+		// THIS IS THE DAY OF THE BIRTHDAY 		
+		String dob = date.toInstant().toString().replace(String.valueOf( year), String.valueOf( getCurrentYear()) ) .split("T")[0];
+		
+		// TODAYS DATE
+		String today = Instant.now().toString().split("T")[0];
+		
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		
+		Date parsedDOB = sdf.parse(dob);
+		Date todayParsed = sdf.parse(today);
+		
+		Calendar calendar = Calendar.getInstance();
+		calendar.setTime(date);
+		calendar.add(Calendar.DATE, -3);
+		
+		Date isDay3 = calendar.getTime();
+	    
+			System.out.println("COMPARING  " +  isDay3 + " to  " + todayParsed);
+		long daysBetween = Duration.between(todayParsed.toInstant(),
+				isDay3.toInstant()) .toDays();
+		System.out.println("DAYS BETWEEN DATES ARE  " + daysBetween);
+	    
+	    
+		return null;
+	}
+
+	public List<PersonDTO> getAllAproachingBirthdays()  {
+
+		super.findAll().forEach(person -> {
+			if (person.getTribute() && person.getBirthDayReminder()) {
+				try {
+					changePersonsYear(person.getDateOfBirth(), person.getDateOfBirth().getYear() + 1900);
+				} catch (ParseException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				/*
+				 * long daysBetween = Duration.between(person.getDateOfBirth().toInstant(),
+				 * getTodaysDate().toInstant()) .toDays();
+				 * System.out.println(person.getDateOfBirth().toInstant() + " - " +
+				 * getTodaysDate().toInstant() + " = " + daysBetween);
+				 */
+			}
+		});
+
+		return null;
 	}
 }

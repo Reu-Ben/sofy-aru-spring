@@ -161,6 +161,11 @@ public class UserService extends PublicService<User, UserDTO> {
 				.filter(project -> project.getIsActive().equals(true)).collect(Collectors.toList()).size();
 	}
 
+	private Integer getUsersClosedProjects(Long userId) {
+		return projectRepository.findAllByProjectManagerId(userId).stream()
+				.filter(project -> project.getIsActive().equals(false)).collect(Collectors.toList()).size();
+	}
+
 	public Map<Object, Object> processForgotPassword(PasswordResetRequest passwordResetRequest) {
 		String token = UUID.randomUUID().toString();
 
@@ -182,8 +187,8 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {
 		validatePageNumber(pageNo, pageSize);
 		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
-		return repository.findAll(paging).map(user -> mapper.toDTO(user))
-				.map(user -> new ListOfUsersResponse(user, getUsersProjects(user.getId()))).toList();
+		return repository.findAll(paging).map(user -> mapper.toDTO(user)).map(user -> new ListOfUsersResponse(user,
+				getUsersProjects(user.getId()), getUsersClosedProjects(user.getId()))).toList();
 	}
 
 	private void validatePageNumber(int pageNumber, int pageSize) throws PagableException {
@@ -229,4 +234,5 @@ public class UserService extends PublicService<User, UserDTO> {
 	public UserResponse userRead(Long id) {
 		return new UserResponse(super.read(id), hourlyRateService.findByUserId(id));
 	}
+
 }

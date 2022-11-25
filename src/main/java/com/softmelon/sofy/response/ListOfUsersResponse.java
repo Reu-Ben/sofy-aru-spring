@@ -24,8 +24,10 @@ public class ListOfUsersResponse {
 	private Boolean status;
 
 	private Integer numberOfProjects;
+	
+	private Integer closedProjects;
 
-	public ListOfUsersResponse(UserDTO user, Integer numberOfProjects) {
+	public ListOfUsersResponse(UserDTO user, Integer numberOfProjects, Integer closedProjects) {
 		id = user.getId();
 		email = user.getEmail();
 		role = user.getAuthority().stream().map(RoleDTO::getRole).collect(Collectors.toList());
@@ -33,6 +35,7 @@ public class ListOfUsersResponse {
 		this.numberOfProjects = numberOfProjects;
 		surname = user.getSurname();
 		status = user.getIsActive();
+		this.closedProjects= closedProjects;
 	}
 
 	public ListOfUsersResponse(UserDTO user) {
