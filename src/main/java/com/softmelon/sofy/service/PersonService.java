@@ -74,6 +74,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	@Autowired
 	private PersonBelonginListService personBelonginListService;
 
+	@Autowired
+	private BirthdaySettingsService birthdayService;
+
 	public List<PersonNameResponse> getAllPersonName() {
 		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
 	}
@@ -324,7 +327,6 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 		// TODAYS DATE
 		String today = Instant.now().toString().split("T")[0];
-
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
 		Date parsedDOB = sdf.parse(dob);
@@ -332,7 +334,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 		Calendar calendar = Calendar.getInstance();
 		calendar.setTime(parsedDOB);
-		calendar.add(Calendar.DATE, -3);
+		calendar.add(Calendar.DATE, -birthdayService.read(1L).getDays());
 
 		Date isDay3 = calendar.getTime();
 		return Duration.between(todayParsed.toInstant(), isDay3.toInstant()).toDays() == 0 ? true : false;
