@@ -257,6 +257,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return super.findAll().stream().map(person -> new PersonCardsResponse(person)).collect(Collectors.toList());
 	}
 
+	public Integer findAllBirthDayActivePeople() {
+		return super.findAll().stream().filter(person -> person.getBirthDayReminder() && person.getTribute())
+				.collect(Collectors.toList()).size();
+	}
+
 	public List<ProjectCardsResponse> findProjectsByPersonId(Long id) {
 		PersonDTO person = super.read(id);
 		return person
@@ -309,57 +314,45 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	private int getCurrentYear() {
-		Date date = new Date();
-
-		return date.getYear() + 1900;
+		return new Date().getYear() + 1900;
 	}
 
-	private Date changePersonsYear(Date date, int year) throws ParseException {
-		// THIS IS THE DAY OF THE BIRTHDAY 		
-		String dob = date.toInstant().toString().replace(String.valueOf( year), String.valueOf( getCurrentYear()) ) .split("T")[0];
-		
+	private Boolean changePersonsYear(Date date, int year) throws ParseException {
+		// THIS IS THE DAY OF THE BIRTHDAY
+		String dob = date.toInstant().toString().replace(String.valueOf(year), String.valueOf(getCurrentYear()))
+				.split("T")[0];
+
 		// TODAYS DATE
 		String today = Instant.now().toString().split("T")[0];
-		
+
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-		
+
 		Date parsedDOB = sdf.parse(dob);
 		Date todayParsed = sdf.parse(today);
-		
+
 		Calendar calendar = Calendar.getInstance();
-		calendar.setTime(date);
+		calendar.setTime(parsedDOB);
 		calendar.add(Calendar.DATE, -3);
-		
+
 		Date isDay3 = calendar.getTime();
-	    
-			System.out.println("COMPARING  " +  isDay3 + " to  " + todayParsed);
-		long daysBetween = Duration.between(todayParsed.toInstant(),
-				isDay3.toInstant()) .toDays();
-		System.out.println("DAYS BETWEEN DATES ARE  " + daysBetween);
-	    
-	    
-		return null;
+		return Duration.between(todayParsed.toInstant(), isDay3.toInstant()).toDays() == 0 ? true : false;
 	}
 
-	public List<PersonDTO> getAllAproachingBirthdays()  {
+	public List<PersonDTO> getAllAproachingBirthdays() {
+
+		List<PersonDTO> birthDayCelebrants = new ArrayList<>();
 
 		super.findAll().forEach(person -> {
 			if (person.getTribute() && person.getBirthDayReminder()) {
 				try {
-					changePersonsYear(person.getDateOfBirth(), person.getDateOfBirth().getYear() + 1900);
+					if (changePersonsYear(person.getDateOfBirth(), person.getDateOfBirth().getYear() + 1900)) {
+						birthDayCelebrants.add(person);
+					}
 				} catch (ParseException e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				/*
-				 * long daysBetween = Duration.between(person.getDateOfBirth().toInstant(),
-				 * getTodaysDate().toInstant()) .toDays();
-				 * System.out.println(person.getDateOfBirth().toInstant() + " - " +
-				 * getTodaysDate().toInstant() + " = " + daysBetween);
-				 */
 			}
 		});
-
-		return null;
+		return birthDayCelebrants;
 	}
 }
