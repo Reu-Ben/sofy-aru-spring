@@ -320,7 +320,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return new Date().getYear() + 1900;
 	}
 
-	private Boolean changePersonsYear(Date date, int year) throws ParseException {
+	private Boolean isBirthdayNear(Date date, int year) throws ParseException {
 		// THIS IS THE DAY OF THE BIRTHDAY
 		String dob = date.toInstant().toString().replace(String.valueOf(year), String.valueOf(getCurrentYear()))
 				.split("T")[0];
@@ -341,13 +341,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public List<PersonDTO> getAllAproachingBirthdays() {
-
 		List<PersonDTO> birthDayCelebrants = new ArrayList<>();
-
 		super.findAll().forEach(person -> {
 			if (person.getTribute() && person.getBirthDayReminder()) {
 				try {
-					if (changePersonsYear(person.getDateOfBirth(), person.getDateOfBirth().getYear() + 1900)) {
+					if (isBirthdayNear(person.getDateOfBirth(), person.getDateOfBirth().getYear() + 1900)) {
 						birthDayCelebrants.add(person);
 					}
 				} catch (ParseException e) {
