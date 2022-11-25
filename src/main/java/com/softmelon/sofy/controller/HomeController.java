@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.HomeService;
 
 @RestController
@@ -21,7 +20,22 @@ public class HomeController {
 
 	@GetMapping("/projects")
 	public ResponseEntity<?> numerOfProjects() {
-		return ResponseEntity.status(HttpStatus.OK)
-				.body(CustomResponseBuilder.build("projects", homeService.numebrOfProjects()));
+		return ResponseEntity.status(HttpStatus.OK).body(homeService.numebrOfProjects());
 	}
+	
+	@GetMapping("/companies")
+	public ResponseEntity<?> companies() {
+		return ResponseEntity.status(HttpStatus.OK).body(homeService.numberOfCompanies());
+	}
+	
+	@GetMapping("/people")
+	public ResponseEntity<?> people() {
+		return ResponseEntity.status(HttpStatus.OK).body(homeService.numberOfPeople());
+	}
+	
+	@GetMapping("/users")
+	public ResponseEntity<?> users() {
+		return ResponseEntity.status(HttpStatus.OK).body(homeService.numberOfPeople());
+	}
+
 }
