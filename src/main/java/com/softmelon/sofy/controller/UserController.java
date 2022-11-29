@@ -101,9 +101,4 @@ public class UserController {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.getProjectManagers());
 	}
 
-	@GetMapping("/{userId}/avatar")
-	public ResponseEntity<?> getAvatar(@PathVariable("userId") Long userId) {
-		// new UserAvatarResponse(userService.read(userId)
-		return ResponseEntity.status(HttpStatus.OK).body(null);
-	}
 }
