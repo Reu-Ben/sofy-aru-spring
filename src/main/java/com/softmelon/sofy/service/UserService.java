@@ -223,8 +223,8 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	private String buildDefaultPasswordMail(String name, String temporalPassword, String message) {
-		return "Hello, " + name + " Here is your temporal password: " + temporalPassword
-				+ " Please update your password after login. " + message;
+		return "<p>Hello, " + name + "</p>Here is your temporal password:<b>" + temporalPassword
+				+ "</b><p>Please update your password after login.</p>" + message;
 	}
 
 	public List<ProjectManageresResponse> getProjectManagers() {
