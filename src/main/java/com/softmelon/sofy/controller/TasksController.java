@@ -41,8 +41,13 @@ public class TasksController {
 
 	@PostMapping("/create/{userId}")
 	public ResponseEntity<?> createTask(@PathVariable("userId") Long userId, @RequestBody CreateTasksRequest request) {
-		;
 		return ResponseEntity.status(HttpStatus.OK).body(tasksService.createTask(request, userService.read(userId)));
+	}
+
+	@PostMapping("/endAllTasks/{userId}")
+	public ResponseEntity<?> endAllTasks(@PathVariable("userId") Long userId) {
+		tasksService.endAllTasks(userId);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
 	@PutMapping("/toggle-state/{taskId}")

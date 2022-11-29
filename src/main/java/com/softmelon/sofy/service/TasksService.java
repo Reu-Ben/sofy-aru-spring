@@ -49,4 +49,11 @@ public class TasksService extends PublicService<Tasks, TasksDTO> {
 		super.delete(id);
 	}
 
+	public void endAllTasks(Long userId) {
+		((TasksRepository) repository).findAllByUserId(userId).forEach(task -> {
+			task.setDone(true);
+			super.update(super.mapper.toDTO(task));
+		});
+	}
+
 }
