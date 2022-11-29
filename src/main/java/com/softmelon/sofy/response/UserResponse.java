@@ -37,4 +37,14 @@ public class UserResponse {
 		}
 	}
 
+	// Overloading the constructor for task lists
+	public UserResponse(UserDTO user){
+		surname = user.getSurname();
+		name = user.getSurname();
+		role = user.getAuthority().stream().map(role -> new RolesResponse(role)).collect(Collectors.toList());
+		email = user.getEmail();
+		initials = user.getInitials();
+		contact = user.getContact();
+	}
+
 }
