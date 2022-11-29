@@ -23,6 +23,8 @@ public class UserResponse {
 
 	private String contact;
 
+	private Long userId;
+
 	private HourlyRateResponse hourlyRateResponse;
 
 	public UserResponse(UserDTO user, HourlyRateDTO hourlyRateDTO) {
@@ -39,6 +41,7 @@ public class UserResponse {
 
 	// Overloading the constructor for task lists
 	public UserResponse(UserDTO user){
+		userId = user.getId();
 		surname = user.getSurname();
 		name = user.getSurname();
 		role = user.getAuthority().stream().map(role -> new RolesResponse(role)).collect(Collectors.toList());

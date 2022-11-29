@@ -9,15 +9,24 @@ import com.softmelon.sofy.dto.TasksDTO;
 import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Tasks;
+import com.softmelon.sofy.repository.TasksRepository;
 import com.softmelon.sofy.request.CreateTasksRequest;
 import com.softmelon.sofy.response.TasksListResponse;
 
 @Service
 public class TasksService extends PublicService<Tasks, TasksDTO> {
 
+
     // Get all tasks
     public List<TasksListResponse> findAllTasks(){
         return super.findAll().stream().map(tasks -> new TasksListResponse(tasks)).collect(Collectors.toList());
+    }
+
+    // Get all tasks under a specific user id
+    public List<TasksListResponse> findAllTasksByUserId(Long userId){
+        return ((TasksRepository ) repository)
+        .findAllByUserId(userId).stream()
+        .map(tasks -> new TasksListResponse(super.mapper.toDTO(tasks))).collect(Collectors.toList());
     }
 
     // Create a task
@@ -25,8 +34,21 @@ public class TasksService extends PublicService<Tasks, TasksDTO> {
         TasksDTO task = new TasksDTO();
         task.setUser(user);
         task.setActivities(request.getActivities());
-        task.setDone(request.isDone());
+        task.setDone(false);
         super.create(task);
+    }
+
+    // Update a task
+    public void changeState(Long id){
+        TasksDTO task = super.read(id);
+        boolean checkState = task.isDone() ? false : true;
+        task.setDone(checkState);
+        super.update(task);
+    }
+
+    // Delete a task
+    public void deleteTask(Long id){
+        super.delete(id);
     }
     
 }

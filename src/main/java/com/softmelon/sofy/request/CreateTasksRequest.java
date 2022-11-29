@@ -6,6 +6,4 @@ import lombok.Data;
 public class CreateTasksRequest {
     
     private String activities;
-
-    private boolean isDone;
 }

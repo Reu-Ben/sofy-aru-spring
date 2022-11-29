@@ -14,13 +14,13 @@ public class TasksListResponse {
 
     private final UserResponse user;
 
-    public TasksListResponse(TasksDTO tasksDTO) {
-        user = new UserResponse(tasksDTO.getUser());
-        id = tasksDTO.getId();
+    public TasksListResponse(TasksDTO tasks) {
+        user = new UserResponse(tasks.getUser());
+        id = tasks.getId();
         //user.setName(tasksDTO.getUser().getName());
         //user.setSurname(tasksDTO.getUser().getSurname());
-        activities = tasksDTO.getActivities();
-        isDone = tasksDTO.isDone();
+        activities = tasks.getActivities();
+        isDone = tasks.isDone();
     }
     
 }
