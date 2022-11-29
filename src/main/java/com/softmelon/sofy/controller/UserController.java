@@ -102,10 +102,14 @@ public class UserController {
 	}
 
 	@PutMapping("/change-state/{userId}")
-	public ResponseEntity<?> changeUserState(@PathVariable("userId") Long userId){
+	public ResponseEntity<?> changeUserState(@PathVariable("userId") Long userId) {
 		userService.activateUser(userId);
-		return ResponseEntity.status(HttpStatus.OK)
-		.body(CustomResponseBuilder.build("status", true));
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	@GetMapping("/profile-details/{id}")
+	public ResponseEntity<?> getUserDetails(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(userService.getUsersDetails(id));
 	}
 
 }

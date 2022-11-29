@@ -16,6 +16,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
+
 import com.softmelon.sofy.dto.HourlyRateDTO;
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
@@ -25,6 +26,7 @@ import com.softmelon.sofy.exceptions.PasswordMisMatchException;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
+import com.softmelon.sofy.mapper.ProjectMapper;
 import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.repository.UserRepository;
@@ -33,8 +35,10 @@ import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.UpdateUserPassword;
 import com.softmelon.sofy.request.UpdateUserRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.response.ProjectManageresResponse;
+import com.softmelon.sofy.response.UserDetailsResponseV2;
 import com.softmelon.sofy.response.UserResponse;
 import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
 
@@ -55,6 +59,9 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	@Autowired
 	private ProjectRepository projectRepository;
+
+	@Autowired
+	private ProjectMapper projectMapper;
 
 	@Autowired
 	private HourlyCostService hourlyRateService;
@@ -235,15 +242,22 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	/*
-		Activate/Deactivate User by ID
-		** Reads user by id
-		** Activates/deactivates user 
-	*/
-	public void activateUser(Long id){
+	 * Activate/Deactivate User by ID Reads user by id Activates/deactivates user
+	 */
+	public void activateUser(Long id) {
 		UserDTO user = super.read(id);
 		boolean checkState = user.getIsActive() ? false : true;
 		user.setIsActive(checkState);
-        super.update(user);
+		super.update(user);
 	}
 
+	public UserDetailsResponseV2 getUsersDetails(Long userId) {
+		UserDTO user = super.read(userId);
+		return new UserDetailsResponseV2(user, getUserProjects(userId));
+	}
+
+	private List<ListOfProjectsResponse> getUserProjects(Long userID) {
+		return projectRepository.findAllByProjectManagerId(userID).stream()
+				.map(p -> new ListOfProjectsResponse(projectMapper.toDTO(p))).collect(Collectors.toList());
+	}
 }
