@@ -253,7 +253,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public UserDetailsResponseV2 getUsersDetails(Long userId) {
 		UserDTO user = super.read(userId);
-		return new UserDetailsResponseV2(user, getUserProjects(userId));
+		return new UserDetailsResponseV2(user, getUserProjects(userId), this.getUsersProjects(userId));
 	}
 
 	private List<ListOfProjectsResponse> getUserProjects(Long userID) {
