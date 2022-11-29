@@ -11,8 +11,11 @@ public class ListOfProjectsResponse {
 
 	private String name;
 
+	private Boolean isActive;
+
 	public ListOfProjectsResponse(ProjectDTO project) {
 		id = project.getId();
 		name = project.getName();
+		isActive = project.getIsActive();
 	}
 }
