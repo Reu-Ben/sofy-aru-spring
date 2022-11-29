@@ -16,7 +16,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
-
 import com.softmelon.sofy.dto.HourlyRateDTO;
 import com.softmelon.sofy.dto.RoleDTO;
 import com.softmelon.sofy.dto.UserDTO;
@@ -233,6 +232,18 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public UserResponse userRead(Long id) {
 		return new UserResponse(super.read(id), hourlyRateService.findByUserId(id));
+	}
+
+	/*
+		Activate/Deactivate User by ID
+		** Reads user by id
+		** Activates/deactivates user 
+	*/
+	public void activateUser(Long id){
+		UserDTO user = super.read(id);
+		boolean checkState = user.getIsActive() ? false : true;
+		user.setIsActive(checkState);
+        super.update(user);
 	}
 
 }

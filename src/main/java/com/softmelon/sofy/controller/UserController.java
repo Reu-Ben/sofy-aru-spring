@@ -101,4 +101,11 @@ public class UserController {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.getProjectManagers());
 	}
 
+	@PutMapping("/change-state/{userId}")
+	public ResponseEntity<?> changeUserState(@PathVariable("userId") Long userId){
+		userService.activateUser(userId);
+		return ResponseEntity.status(HttpStatus.OK)
+		.body(CustomResponseBuilder.build("status", true));
+	}
+
 }
