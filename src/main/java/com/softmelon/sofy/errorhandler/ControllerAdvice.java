@@ -9,6 +9,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.CountryNotFoundException;
 import com.softmelon.sofy.exceptions.EmailInvalid;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
@@ -70,30 +71,33 @@ public class ControllerAdvice {
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
-	
+
 	@ExceptionHandler(FileUploadFailedException.class)
 	public ResponseEntity<?> handleFileUploadFailedException(FileUploadFailedException ex) {
 		Map<String, String> response = new HashMap<>();
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
-	
+
 	@ExceptionHandler(EmailInvalid.class)
 	public ResponseEntity<?> handleEmailInvalidException(EmailInvalid ex) {
 		Map<String, String> response = new HashMap<>();
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
-	
+
 	@ExceptionHandler(PasswordMisMatchException.class)
 	public ResponseEntity<?> handlePasswordMisMatchException(PasswordMisMatchException ex) {
 		Map<String, String> response = new HashMap<>();
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
-	
-	
 
-	
-	
+	@ExceptionHandler(CandidateExistsException.class)
+	public ResponseEntity<?> handleCandidateExistsException(CandidateExistsException ex) {
+		Map<String, String> response = new HashMap<>();
+		response.put("message", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+	}
+
 }

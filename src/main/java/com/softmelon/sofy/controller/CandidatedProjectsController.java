@@ -19,14 +19,15 @@ import com.softmelon.sofy.service.CandidatedProjectsService;
 @RequestMapping("api/v1/candidatedProjects")
 public class CandidatedProjectsController {
 
-    @Autowired
-    CandidatedProjectsService cProjectsService;
+	@Autowired
+	private CandidatedProjectsService cProjectsService;
 
-    // Update CandidationState
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateCandidationState(@PathVariable("id") Long id, @RequestBody UpdateCandidationStateRequest request){
-        cProjectsService.updateCandidationState(request, id);
-        return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
-    }
-    
+	// Update CandidationState
+	@PutMapping("/{id}")
+	public ResponseEntity<?> updateCandidationState(@PathVariable("id") Long id,
+			@RequestBody UpdateCandidationStateRequest request) {
+		cProjectsService.updateCandidationState(request, id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
 }

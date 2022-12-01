@@ -20,6 +20,7 @@ import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.dto.UserDTO;
+import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.mapper.ProjectTimeLineMapper;
@@ -325,12 +326,17 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	public void createProjectCandidates(Long projectId, CreateProjectTeamMembersRequest request) {
 		request.getUserIds().forEach(id -> {
-			CandidatedProjectsDTO cProject = new CandidatedProjectsDTO();
-			cProject.setProject(super.read(projectId));
-			cProject.setCandidate(personService.read(id));
-			cProject.setDate(request.getDate());
-			cProject.setState(candidationStateService.read(request.getStateId()));
-			candidatedProjectService.create(cProject);
+			if (candidatedProjectService.findByProjectIdAndCandidateId(projectId, id) != null) {
+				throw new CandidateExistsException(personService.read(id).getName() + "is alrady a candidate!");
+			} else {
+				CandidatedProjectsDTO cProject = new CandidatedProjectsDTO();
+				cProject.setProject(super.read(projectId));
+				cProject.setCandidate(personService.read(id));
+				cProject.setDate(request.getDate());
+				cProject.setState(candidationStateService.read(request.getStateId()));
+				candidatedProjectService.create(cProject);
+			}
+
 		});
 	}
 
