@@ -23,6 +23,8 @@ public class CandidatedProjects extends AuditModel {
 
 	private Date date;
 
+	private String notes;
+
 	@OneToOne
 	private Project project;
 

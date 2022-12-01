@@ -13,6 +13,8 @@ public class CandidatedProjectsDTO extends AuditDTO {
 
 	private Date date;
 
+	private String notes;
+
 	private ProjectDTO project;
 
 	private CandidationStateDTO state;
