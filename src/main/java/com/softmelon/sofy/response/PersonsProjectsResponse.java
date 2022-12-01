@@ -24,6 +24,8 @@ public class PersonsProjectsResponse {
 	private String referee;
 	
 	private String state;
+	
+	private Long candidatedProjectsId;
 
 	public PersonsProjectsResponse(ProjectDTO dto) {
 		id = dto.getId();
@@ -36,7 +38,7 @@ public class PersonsProjectsResponse {
 		referee =dto.getInvoiceReferee();
 	}
 	
-	public PersonsProjectsResponse(ProjectDTO dto, String state) {
+	public PersonsProjectsResponse(ProjectDTO dto, String state, Long candidatedProjectsId) {
 		id = dto.getId();
 		name = dto.getName();
 		description = dto.getDescription();
@@ -45,6 +47,7 @@ public class PersonsProjectsResponse {
 		isActive = dto.getIsActive();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
 		referee =dto.getInvoiceReferee();
+		this.candidatedProjectsId = candidatedProjectsId;
 		this.state = state;
 	}
 }

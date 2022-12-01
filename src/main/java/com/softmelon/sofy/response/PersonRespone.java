@@ -109,7 +109,7 @@ public class PersonRespone {
 		}
 		if (!candidatedProjects.isEmpty()) {
 			this.candidatedProjects = candidatedProjects.stream()
-					.map(p -> new PersonsProjectsResponse(p.getProject(), p.getState().getState()))
+					.map(p -> new PersonsProjectsResponse(p.getProject(), p.getState().getState(), p.getId()))
 					.collect(Collectors.toList());
 		}
 	}
