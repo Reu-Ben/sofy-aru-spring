@@ -52,6 +52,8 @@ public class PersonRespone {
 
 	private String privateMail;
 
+	private String giftAddress;
+
 	private List<ListOfSectors> professionalSectorId = new ArrayList<>();
 
 	private String professionalExperiences;

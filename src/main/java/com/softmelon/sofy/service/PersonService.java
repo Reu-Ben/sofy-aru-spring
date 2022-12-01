@@ -136,6 +136,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setMunicipality(request.getMunicipality());
+		person.setGiftAddress(request.getGiftAddress());
 
 		request.getPersonTypeIds().forEach(id -> {
 			type.add(personTypeService.read(id));
@@ -216,6 +217,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setTelephoneNumber(request.getTelephoneNumber());
 		person.setMunicipality(request.getMunicipality());
 		person.setProfessionalExperiences(request.getProfessionalExperiences());
+		person.setGiftAddress(request.getGiftAddress());
 
 		request.getPersonTypeIds().forEach(ids -> {
 			type.add(personTypeService.read(ids));

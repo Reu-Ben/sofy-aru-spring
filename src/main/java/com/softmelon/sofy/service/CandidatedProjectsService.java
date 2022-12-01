@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.CandidatedProjectsDTO;
-import com.softmelon.sofy.dto.CandidationStateDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.CandidatedProjects;
 import com.softmelon.sofy.repository.CandidatedProjectsRepository;
@@ -16,7 +15,7 @@ import com.softmelon.sofy.request.UpdateCandidationStateRequest;
 public class CandidatedProjectsService extends PublicService<CandidatedProjects, CandidatedProjectsDTO> {
 
 	@Autowired
-	CandidationStateService candidationStateService;
+	private CandidationStateService candidationStateService;
 
 	public List<CandidatedProjectsDTO> findAllByCandidateId(Long candidateId) {
 		return super.mapper.toDTO(((CandidatedProjectsRepository) repository).findAllByCandidateId(candidateId));

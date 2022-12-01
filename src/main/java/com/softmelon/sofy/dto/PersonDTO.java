@@ -59,6 +59,8 @@ public class PersonDTO extends AuditDTO {
 
 	private String privateMail;
 
+	private String giftAddress;
+
 	private SectorDTO professionalSector;
 
 	private String notes;

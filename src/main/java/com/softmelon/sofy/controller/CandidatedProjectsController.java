@@ -20,7 +20,7 @@ import com.softmelon.sofy.service.CandidatedProjectsService;
 public class CandidatedProjectsController {
 
     @Autowired
-    CandidatedProjectsService cProjectsService;
+    private CandidatedProjectsService cProjectsService;
 
     // Update CandidationState
     @PutMapping("/{id}")
