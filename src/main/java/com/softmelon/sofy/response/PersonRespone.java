@@ -106,7 +106,8 @@ public class PersonRespone {
 					.collect(Collectors.toList());
 		}
 		if (!candidatedProjects.isEmpty()) {
-			this.candidatedProjects = candidatedProjects.stream().map(p -> new PersonsProjectsResponse(p.getProject()))
+			this.candidatedProjects = candidatedProjects.stream()
+					.map(p -> new PersonsProjectsResponse(p.getProject(), p.getState().getState()))
 					.collect(Collectors.toList());
 		}
 	}

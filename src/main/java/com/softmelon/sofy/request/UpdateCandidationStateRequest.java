@@ -4,8 +4,6 @@ import lombok.Data;
 
 @Data
 public class UpdateCandidationStateRequest {
-    
-    private Long id;
-
-    private String state;
+	
+	private Long stateId;
 }

@@ -16,7 +16,7 @@ import com.softmelon.sofy.request.UpdateCandidationStateRequest;
 public class CandidatedProjectsService extends PublicService<CandidatedProjects, CandidatedProjectsDTO> {
 
 	@Autowired
-	CandidationStateService cService;
+	CandidationStateService candidationStateService;
 
 	public List<CandidatedProjectsDTO> findAllByCandidateId(Long candidateId) {
 		return super.mapper.toDTO(((CandidatedProjectsRepository) repository).findAllByCandidateId(candidateId));
@@ -32,11 +32,10 @@ public class CandidatedProjectsService extends PublicService<CandidatedProjects,
 	}
 
 	// Update CandidationState id
-	public void updateCandidationState(UpdateCandidationStateRequest request, Long projectId) {
-		CandidatedProjectsDTO cProjectsDTO = super.read(projectId);
-		CandidationStateDTO cStateDTO = cService.read(request.getId());
-		cStateDTO.setState(request.getState());
+	public void updateCandidationState(UpdateCandidationStateRequest request, Long id) {
+		CandidatedProjectsDTO cProjectsDTO = super.read(id);
+		cProjectsDTO.setState(candidationStateService.read(request.getStateId()));
 		super.update(cProjectsDTO);
 	}
-	
+
 }

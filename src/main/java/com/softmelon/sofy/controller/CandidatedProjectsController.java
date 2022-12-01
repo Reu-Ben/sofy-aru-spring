@@ -23,9 +23,9 @@ public class CandidatedProjectsController {
     CandidatedProjectsService cProjectsService;
 
     // Update CandidationState
-    @PutMapping("/{projectId}")
-    public ResponseEntity<?> updateCandidationState(@PathVariable("projectId") Long projectId, @RequestBody UpdateCandidationStateRequest request){
-        cProjectsService.updateCandidationState(request, projectId);
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateCandidationState(@PathVariable("id") Long id, @RequestBody UpdateCandidationStateRequest request){
+        cProjectsService.updateCandidationState(request, id);
         return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
     }
     
