@@ -11,6 +11,7 @@ import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.CandidatedProjects;
 import com.softmelon.sofy.repository.CandidatedProjectsRepository;
 import com.softmelon.sofy.request.UpdateCandidationStateRequest;
+import com.softmelon.sofy.response.CandidatedProjectResponse;
 
 @Service
 public class CandidatedProjectsService extends PublicService<CandidatedProjects, CandidatedProjectsDTO> {
@@ -42,6 +43,11 @@ public class CandidatedProjectsService extends PublicService<CandidatedProjects,
 		CandidatedProjectsDTO cProjectsDTO = super.read(id);
 		cProjectsDTO.setState(candidationStateService.read(request.getStateId()));
 		super.update(cProjectsDTO);
+	}
+
+	// Get id, date, state, and notes from CandidatedProject
+	public CandidatedProjectResponse getCandidatedProjectResponses(Long candidatedProjectId){
+		return new CandidatedProjectResponse(super.read(candidatedProjectId));
 	}
 
 }
