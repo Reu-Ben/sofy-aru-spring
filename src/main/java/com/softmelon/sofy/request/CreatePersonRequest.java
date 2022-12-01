@@ -50,6 +50,8 @@ public class CreatePersonRequest {
 
 	private String privateMail;
 
+	private String giftAddress;
+
 	private Long professionalSectorId;
 
 	private String notes;
