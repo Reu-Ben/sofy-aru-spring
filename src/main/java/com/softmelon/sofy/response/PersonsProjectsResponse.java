@@ -20,6 +20,8 @@ public class PersonsProjectsResponse {
 	private Boolean isActive;
 
 	private String projectManager;
+	
+	private String referee;
 
 	public PersonsProjectsResponse(ProjectDTO dto) {
 		id = dto.getId();
@@ -29,5 +31,6 @@ public class PersonsProjectsResponse {
 		endDate = dto.getEndDate().toString().substring(0, 10);
 		isActive = dto.getIsActive();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
+		referee =dto.getInvoiceReferee();
 	}
 }
