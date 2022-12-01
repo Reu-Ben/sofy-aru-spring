@@ -48,7 +48,7 @@ public class Person extends AuditModel {
 	private String npa;
 
 	private String municipality;
-	
+
 	private String professionalExperiences;
 
 	@OneToOne
@@ -82,9 +82,6 @@ public class Person extends AuditModel {
 
 	@OneToMany
 	private List<Project> projects = new ArrayList<>();
-
-	@ManyToMany
-	private List<Project> candidatedProjects;
 
 	private Boolean birthDayReminder;
 

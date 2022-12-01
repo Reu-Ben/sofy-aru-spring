@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.softmelon.sofy.dto.CandidatedProjectsDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
@@ -55,6 +56,12 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	@Autowired
 	private ProjectTimeLineRepository projectTimeLineRepository;
+
+	@Autowired
+	private CandidatedProjectsService candidatedProjectService;
+
+	@Autowired
+	private CandidationStateService candidationStateService;
 
 	@Autowired
 	private ProjectTimeLineMapper lineMapper;
@@ -228,12 +235,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		});
 
 		return projects;
-		/*
-		 * return super.findAll().stream().map(project -> new
-		 * ProjectCardsResponse(project, getProjectOwnerName(project),
-		 * personService.findNumberOfPeopleOnAProject(project.getId()))).collect(
-		 * Collectors.toList());
-		 */
+
 	}
 
 	private String getProjectOwnerName(ProjectDTO project) {
@@ -322,19 +324,13 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void createProjectCandidates(Long projectId, CreateProjectTeamMembersRequest request) {
-
 		request.getUserIds().forEach(id -> {
-			List<ProjectDTO> projects = null;
-			PersonDTO person = personService.read(id);
-			projects = person.getCandidatedProjects();
-
-			Optional<ProjectDTO> present = projects.stream().filter(p -> p.getId().equals(id)).findFirst();
-
-			if (!present.isPresent()) {
-				projects.add(super.read(projectId));
-				person.setCandidatedProjects(projects);
-				personService.update(person);
-			}
+			CandidatedProjectsDTO cProject = new CandidatedProjectsDTO();
+			cProject.setProject(super.read(projectId));
+			cProject.setCandidate(personService.read(id));
+			cProject.setDate(request.getDate());
+			cProject.setState(candidationStateService.read(request.getStateId()));
+			candidatedProjectService.create(cProject);
 		});
 	}
 
@@ -344,9 +340,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void removeCandidateFromAProject(Long projectId, Long candidateId) {
-		PersonDTO person = personService.read(candidateId);
-		person.getCandidatedProjects().removeIf(project -> project.getId().equals(projectId));
-		personService.update(person);
+		CandidatedProjectsDTO candidation = candidatedProjectService.findByProjectIdAndCandidateId(projectId,
+				candidateId);
+		candidatedProjectService.delete(candidation);
 	}
 
 	public void deleteProject(Long projectId) {

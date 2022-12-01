@@ -67,8 +67,6 @@ public class PersonDTO extends AuditDTO {
 
 	private List<ProjectDTO> projects;
 
-	private List<ProjectDTO> candidatedProjects;
-
 	private Boolean birthDayReminder;
 
 }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.softmelon.sofy.dto.CandidatedProjectsDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 
 import lombok.Data;
@@ -68,9 +69,9 @@ public class PersonRespone {
 	private List<PersonsProjectsResponse> projects;
 
 	private List<PersonsProjectsResponse> candidatedProjects;
-	
 
-	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails) {
+	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails,
+			List<CandidatedProjectsDTO> candidatedProjects) {
 
 		id = person.getId();
 		name = person.getName();
@@ -104,8 +105,8 @@ public class PersonRespone {
 			this.projects = person.getProjects().stream().map(p -> new PersonsProjectsResponse(p))
 					.collect(Collectors.toList());
 		}
-		if (!person.getCandidatedProjects().isEmpty()) {
-			this.candidatedProjects = person.getCandidatedProjects().stream().map(p -> new PersonsProjectsResponse(p))
+		if (!candidatedProjects.isEmpty()) {
+			this.candidatedProjects = candidatedProjects.stream().map(p -> new PersonsProjectsResponse(p.getProject()))
 					.collect(Collectors.toList());
 		}
 	}

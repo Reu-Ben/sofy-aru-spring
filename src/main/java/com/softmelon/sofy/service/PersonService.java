@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.dto.CandidatedProjectsDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.EductaionDTO;
 import com.softmelon.sofy.dto.LanguageDTO;
@@ -75,6 +76,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	private PersonBelonginListService personBelonginListService;
 
 	@Autowired
+	private CandidatedProjectsService candidatedProjectsService;
+
+	@Autowired
 	private BirthdaySettingsService birthdayService;
 
 	public List<PersonNameResponse> getAllPersonName() {
@@ -86,11 +90,15 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public Integer findNumberOfPeopleOnAProject(Long id) {
-		return personRepository.findAllBycandidatedProjectsId(id).size();
+		return candidatedProjectsService.findAllByProjectId(id).size();
 	}
 
 	public List<PersonDTO> findAllPeopleOnAProject(Long projectId) {
-		return super.mapper.toDTO(personRepository.findAllBycandidatedProjectsId(projectId));
+		List<PersonDTO> people = new ArrayList<>();
+		candidatedProjectsService.findAllByProjectId(projectId).forEach(cProject -> {
+			people.add(cProject.getCandidate());
+		});
+		return people;
 	}
 
 	public List<BelongingListResponse> getBelongingsLists() {
@@ -101,12 +109,13 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	public PersonRespone findBYPersonId(Long id) {
 		PersonDTO person = super.read(id);
 		List<PersonRefereeDetailsDTO> details = detailsService.findDetailsAllPersonId(id);
-
+		List<CandidatedProjectsDTO> candidatedProjects = candidatedProjectsService.findAllByCandidateId(id);
 		if (!details.isEmpty()) {
 			return new PersonRespone(person,
-					details.stream().map(d -> new PersonRefereeInformationResonse(d)).collect(Collectors.toList()));
+					details.stream().map(d -> new PersonRefereeInformationResonse(d)).collect(Collectors.toList()),
+					candidatedProjects);
 		} else {
-			return new PersonRespone(person, null);
+			return new PersonRespone(person, null, candidatedProjects);
 		}
 	}
 
