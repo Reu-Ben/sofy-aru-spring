@@ -42,6 +42,8 @@ public class CandidatedProjectsService extends PublicService<CandidatedProjects,
 	public void updateCandidationState(UpdateCandidationStateRequest request, Long id) {
 		CandidatedProjectsDTO cProjectsDTO = super.read(id);
 		cProjectsDTO.setState(candidationStateService.read(request.getStateId()));
+		cProjectsDTO.setDate(request.getDate());
+		cProjectsDTO.setNotes(request.getNotes());
 		super.update(cProjectsDTO);
 	}
 
