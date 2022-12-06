@@ -3,6 +3,9 @@ package com.softmelon.sofy.model;
 import java.util.Date;
 
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 
@@ -14,6 +17,8 @@ import lombok.Data;
 @Entity
 public class Invoice extends AuditModel {
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
 	@ManyToOne
@@ -38,5 +43,11 @@ public class Invoice extends AuditModel {
 	private String clientReferee;
 
 	private String intermediateClient;
+
+	private Boolean isPaid;
+
+	private String footerNotes;
+
+	private String internalNotes;
 
 }
