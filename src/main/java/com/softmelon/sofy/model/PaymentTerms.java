@@ -8,16 +8,17 @@ import javax.persistence.Id;
 import com.softmelon.sofy.domain.AuditModel;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-@Entity
 @Data
-public class PaymentTerms extends AuditModel {
+@Entity
+@EqualsAndHashCode(callSuper = false)
+public class PaymentTerms extends AuditModel{
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
 
-	private String type;
+    private String type;
+        
 }
-//SEEDERS:
-// 10, 30, Ricezzione Fattura
