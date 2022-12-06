@@ -13,6 +13,7 @@ public class BirthdaySettingsService extends PublicService<BirthdaySettings, Bir
 
 	public void updateSettings(BirthdaySettingsRequest req) {
 		BirthdaySettingsDTO dto = super.read(req.getId());
+		dto.setMailTo(req.getMailTo());
 		dto.setDays(req.getDays());
 		super.create(dto);
 	}

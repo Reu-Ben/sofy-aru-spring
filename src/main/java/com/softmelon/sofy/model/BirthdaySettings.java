@@ -19,4 +19,6 @@ public class BirthdaySettings extends AuditModel {
 
 	private Integer days;
 
+	private String mailTo;
+
 }

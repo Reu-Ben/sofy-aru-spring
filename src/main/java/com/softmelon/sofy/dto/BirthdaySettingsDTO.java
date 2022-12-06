@@ -10,5 +10,7 @@ public class BirthdaySettingsDTO extends AuditDTO {
 	private Long id;
 
 	private Integer days;
+	
+	private String mailTo;
 
 }
