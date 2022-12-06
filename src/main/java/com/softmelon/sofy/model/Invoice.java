@@ -2,6 +2,7 @@ package com.softmelon.sofy.model;
 
 import java.util.Date;
 
+import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 
@@ -10,6 +11,7 @@ import com.softmelon.sofy.domain.AuditModel;
 import lombok.Data;
 
 @Data
+@Entity
 public class Invoice extends AuditModel {
 
 	private Long id;
@@ -20,13 +22,16 @@ public class Invoice extends AuditModel {
 	@OneToOne
 	private DocumentType docType;
 
+	@OneToOne
+	private PaymentTerms paymentTerms;
+
 	private Date documentDate;
 
 	private Date expiryDate;
 
 	private Date paymentDate;
 
-	private String notes;
+	private String object;
 
 	private Boolean iva7_percent;
 

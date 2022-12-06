@@ -20,5 +20,4 @@ public class DocumentType extends AuditModel {
 
 
 // Seeder ,
-
 //Fattura, Acconto, Saldo, Nota di credito
