@@ -85,6 +85,22 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
 	}
 
+	public List<PersonNameResponse> getAllClients() {
+		List<PersonNameResponse> clients = new ArrayList<>();
+		for (PersonDTO p : super.findAll()) {
+			p.getType().forEach(t -> {
+				if (t.getType().equals("CLIENT")) {
+					clients.add(new PersonNameResponse(p));
+				}
+			});
+		}
+		return clients;
+	}
+
+	public List<PersonNameResponse> getAll() {
+		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
+	}
+
 	public PersonDTO findByProjectId(Long id) {
 		return super.mapper.toDTO(personRepository.findByProjectsId(id));
 	}
