@@ -7,6 +7,8 @@ import lombok.Data;
 @Data
 public class InvoiceCardsResponse {
 
+	private Long id;
+	
 	private String projectName;
 
 	private String docType;
@@ -34,6 +36,7 @@ public class InvoiceCardsResponse {
 	private String internalNotes;
 
 	public InvoiceCardsResponse(InvoiceDTO dto) {
+		id = dto.getId();
 		projectName = dto.getProject().getName();
 		docType = dto.getDocType().getType();
 		paymentTerms = dto.getPaymentTerms().getType();
