@@ -3,6 +3,7 @@ package com.softmelon.sofy.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,11 +19,15 @@ public class InvoiceController {
 
 	@Autowired
 	private InvoiceService invoiceService;
-	
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createInvoice(@RequestBody CreateInvoiceRequest req) {
 		invoiceService.save(req);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	@GetMapping("/findAll")
+	public ResponseEntity<?> findAll() {
+		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.findAllCards());
 	}
 }

@@ -1,0 +1,51 @@
+package com.softmelon.sofy.response;
+
+import com.softmelon.sofy.dto.InvoiceDTO;
+
+import lombok.Data;
+
+@Data
+public class InvoiceCardsResponse {
+
+	private String projectName;
+
+	private String docType;
+
+	private String paymentTerms;
+
+	private String documentDate;
+
+	private String expiryDate;
+
+	private String paymentDate;
+
+	private String object;
+
+	private Boolean iva7_percent;
+
+	private String clientReferee;
+
+	private String intermediateClient;
+
+	private Boolean isPaid;
+
+	private String footerNotes;
+
+	private String internalNotes;
+
+	public InvoiceCardsResponse(InvoiceDTO dto) {
+		projectName = dto.getProject().getName();
+		docType = dto.getDocType().getType();
+		paymentTerms = dto.getPaymentTerms().getType();
+		documentDate = dto.getDocumentDate().toGMTString().substring(0, 10);
+		expiryDate = dto.getExpiryDate().toGMTString().substring(0, 10);
+		paymentDate = dto.getPaymentDate().toGMTString().substring(0, 10);
+		object = dto.getObject();
+		iva7_percent = dto.getIva7_percent();
+		clientReferee = dto.getClientReferee();
+		intermediateClient = dto.getIntermediateClient();
+		isPaid = dto.getIsPaid();
+		footerNotes = dto.getFooterNotes();
+		internalNotes = dto.getInternalNotes();
+	}
+}

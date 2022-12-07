@@ -1,5 +1,8 @@
 package com.softmelon.sofy.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -7,6 +10,7 @@ import com.softmelon.sofy.dto.InvoiceDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Invoice;
 import com.softmelon.sofy.request.CreateInvoiceRequest;
+import com.softmelon.sofy.response.InvoiceCardsResponse;
 
 @Service
 public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
@@ -36,5 +40,9 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setIntermediateClient(req.getIntermediateClient());
 		invoice.setObject(req.getObject());
 		super.create(invoice);
+	}
+
+	public List<InvoiceCardsResponse> findAllCards() {
+		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t)).collect(Collectors.toList());
 	}
 }
