@@ -19,6 +19,7 @@ import com.softmelon.sofy.request.CreateCompanyRequest;
 import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
 import com.softmelon.sofy.response.CompanyResponse;
+import com.softmelon.sofy.response.ListOfCompaniesResponse;
 import com.softmelon.sofy.response.NumberOfEmployeesResponse;
 import com.softmelon.sofy.response.PersonRefereeInformationResonse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
@@ -177,5 +178,10 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		List<PersonRefereeInformationResonse> referee = detailsService.findAllByCompanyId(id).stream()
 				.map(d -> new PersonRefereeInformationResonse(d)).collect(Collectors.toList());
 		return new CompanyResponse(company, referee);
+	}
+
+	public List<ListOfCompaniesResponse> getAllActiveCompaniesDropDown() {
+		return super.findAll().stream().filter(c -> c.getIsActive()).map(c -> new ListOfCompaniesResponse(c))
+				.collect(Collectors.toList());
 	}
 }

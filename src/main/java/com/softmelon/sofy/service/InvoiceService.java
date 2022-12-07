@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.InvoiceDTO;
@@ -10,17 +11,30 @@ import com.softmelon.sofy.request.CreateInvoiceRequest;
 @Service
 public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 
+	@Autowired
+	private PaymentTermsService paymentTermsService;
+
+	@Autowired
+	private ProjectService projectService;
+
+	@Autowired
+	private DocumentTypeService documentTypeService;
+
 	public void save(CreateInvoiceRequest req) {
 		final InvoiceDTO invoice = new InvoiceDTO();
 		invoice.setClientReferee(req.getClientReferee());
 		invoice.setDocumentDate(req.getDocumentDate());
 		invoice.setFooterNotes(req.getFooterNotes());
 		invoice.setExpiryDate(req.getExpiryDate());
+		invoice.setPaymentTerms(paymentTermsService.read(req.getPaymentTermsId()));
+		invoice.setDocType(documentTypeService.read(req.getDocTypeId()));
+		invoice.setProject(projectService.read(req.getProjectId()));
 		invoice.setPaymentDate(req.getPaymentDate());
 		invoice.setIsPaid(req.getIsPaid());
 		invoice.setInternalNotes(req.getIntermediateClient());
 		invoice.setIva7_percent(req.getIva7_percent());
 		invoice.setIntermediateClient(req.getIntermediateClient());
 		invoice.setObject(req.getObject());
+		super.create(invoice);
 	}
 }

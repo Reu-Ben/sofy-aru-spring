@@ -88,4 +88,9 @@ public class CompanyController {
 	public ResponseEntity<?> findAllCompaniesByBelongingListId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.findAllByBelongingListId(id));
 	}
+
+	@GetMapping("/active_dropdown")
+	public ResponseEntity<?> active_dropdown() {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.getAllActiveCompaniesDropDown());
+	}
 }
