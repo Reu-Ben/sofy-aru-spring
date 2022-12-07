@@ -43,6 +43,25 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		super.create(invoice);
 	}
 
+	public void update(CreateInvoiceRequest req, Long id) {
+		final InvoiceDTO invoice = super.read(id);
+		invoice.setClientReferee(req.getClientReferee());
+		invoice.setDocumentDate(req.getDocumentDate());
+		invoice.setFooterNotes(req.getFooterNotes());
+		invoice.setExpiryDate(req.getExpiryDate());
+		invoice.setPaymentTerms(paymentTermsService.read(req.getPaymentTermsId()));
+		invoice.setDocType(documentTypeService.read(req.getDocTypeId()));
+		invoice.setProject(projectService.read(req.getProjectId()));
+		invoice.setPaymentDate(req.getPaymentDate());
+		invoice.setIsPaid(req.getIsPaid());
+		invoice.setInternalNotes(req.getIntermediateClient());
+		invoice.setIva7_percent(req.getIva7_percent());
+		invoice.setIntermediateClient(req.getIntermediateClient());
+		invoice.setObject(req.getObject());
+		super.update(invoice);
+		
+	}
+
 	public List<InvoiceCardsResponse> findAllCards() {
 		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t)).collect(Collectors.toList());
 	}

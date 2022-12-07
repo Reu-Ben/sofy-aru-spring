@@ -27,6 +27,12 @@ public class InvoiceController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
+	@PostMapping("/edit/{id}")
+	public ResponseEntity<?> editInvoice(@PathVariable("id") Long id, @RequestBody CreateInvoiceRequest req) {
+		invoiceService.update(req, id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
 	@GetMapping("/findAll")
 	public ResponseEntity<?> findAll() {
 		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.findAllCards());
