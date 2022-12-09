@@ -33,11 +33,14 @@ public class InvoiceCardsResponse {
 
 	private String footerNotes;
 
+	private Long projectId;
+	
 	private String internalNotes;
 
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
 		projectName = dto.getProject().getName();
+		projectId = dto.getProject().getId();
 		docType = dto.getDocType().getType();
 		paymentTerms = dto.getPaymentTerms().getType();
 		documentDate = dto.getDocumentDate().toGMTString().substring(0, 10);

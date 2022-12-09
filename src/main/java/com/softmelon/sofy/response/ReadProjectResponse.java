@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.softmelon.sofy.dto.CandidatedProjectsDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
@@ -52,14 +53,14 @@ public class ReadProjectResponse {
 
 	private ProjectChargeTypeEnum chargeType;
 
-	private List<PersonNameResponse> candidates;
+	private List<CandidateResponseV1> candidates;
 
 	private List<PersonNameResponse> privates = new ArrayList<>();
 
 	private List<ReadProjectTimeLineResponse> timeLines = new ArrayList<>();
 
 	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO, List<ThirdPartyDTO> thirdParties,
-			List<ListOfProjectsResponse> relatedProjects, List<PersonDTO> candidates,
+			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
 			List<ProjectTimeLineDTO> timeLines) {
 		startDate = project.getStartDate().toGMTString().substring(0, 10);
 		this.companyId.add(new CompanyListResponse(companyDTO));
@@ -76,7 +77,7 @@ public class ReadProjectResponse {
 		chargeType = project.getChargeType();
 		personId = null;
 		businessLineId.add(new BusinessLinesResponse(project.getBusinessline()));
-		this.candidates = candidates.stream().map(c -> new PersonNameResponse(c)).collect(Collectors.toList());
+		this.candidates = candidates.stream().map(c -> new CandidateResponseV1(c)).collect(Collectors.toList());
 		predictedInvoiceDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 10);
 		ownerType = "COMPANY";
 		this.relatedProjects = relatedProjects;
@@ -85,7 +86,7 @@ public class ReadProjectResponse {
 	}
 
 	public ReadProjectResponse(ProjectDTO project, PersonDTO person, List<ThirdPartyDTO> thirdParties,
-			List<ListOfProjectsResponse> relatedProjects, List<PersonDTO> candidates,
+			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
 			List<ProjectTimeLineDTO> timeLines) {
 
 		this.privates.add(new PersonNameResponse(person));
@@ -104,7 +105,7 @@ public class ReadProjectResponse {
 		personId = new PersonNameResponse(person);
 		businessLineId.add(new BusinessLinesResponse(project.getBusinessline()));
 		ownerType = "PRIVATE";
-		this.candidates = candidates.stream().map(c -> new PersonNameResponse(c)).collect(Collectors.toList());
+		this.candidates = candidates.stream().map(c -> new CandidateResponseV1(c)).collect(Collectors.toList());
 		predictedInvoiceDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 10);
 		this.relatedProjects = relatedProjects;
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());

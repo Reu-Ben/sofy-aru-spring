@@ -109,13 +109,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return candidatedProjectsService.findAllByProjectId(id).size();
 	}
 
-	public List<PersonDTO> findAllPeopleOnAProject(Long projectId) {
-		List<PersonDTO> people = new ArrayList<>();
-		candidatedProjectsService.findAllByProjectId(projectId).forEach(cProject -> {
+	public List<CandidatedProjectsDTO> findAllPeopleOnAProject(Long projectId) {
+ 		return candidatedProjectsService.findAllByProjectId(projectId); /*.forEach(cProject -> {
 			people.add(cProject.getCandidate());
-		});
-		return people;
-	}
+		});*/
+ 	}
 
 	public List<BelongingListResponse> getBelongingsLists() {
 		return personBelonginListService.findAll().stream().map(p -> new BelongingListResponse(p))

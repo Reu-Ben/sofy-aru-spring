@@ -251,7 +251,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public ReadProjectResponse findByProjectId(Long id) {
 
 		ProjectDTO project = super.read(id);
-		List<PersonDTO> candidates = personService.findAllPeopleOnAProject(id);
+		List<CandidatedProjectsDTO> candidatedProjects = personService.findAllPeopleOnAProject(id);
 		List<ProjectTimeLineDTO> timeLines = findAllProjectTimelinesByProjectId(id);
 
 		List<ThirdPartyDTO> thirdParties = thirdPartyService.findAllByProjectId(id);
@@ -263,10 +263,12 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		CompanyDTO company = null;
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
 			person = personService.findByProjectId(id);
-			return new ReadProjectResponse(project, person, thirdParties, relatedProjects, candidates, timeLines);
+			return new ReadProjectResponse(project, person, thirdParties, relatedProjects, candidatedProjects,
+					timeLines);
 		} else if (project.getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
 			company = companyService.findByProjectId(id);
-			return new ReadProjectResponse(project, company, thirdParties, relatedProjects, candidates, timeLines);
+			return new ReadProjectResponse(project, company, thirdParties, relatedProjects, candidatedProjects,
+					timeLines);
 		}
 		return null;
 	}
@@ -341,7 +343,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public List<PersonNameResponse> getProjectCandidates(Long projectId) {
-		return personService.findAllPeopleOnAProject(projectId).stream().map(person -> new PersonNameResponse(person))
+		return personService.findAllPeopleOnAProject(projectId).stream().map(person -> new PersonNameResponse(person.getCandidate()))
 				.collect(Collectors.toList());
 	}
 
