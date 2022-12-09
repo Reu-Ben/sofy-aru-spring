@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.softmelon.sofy.dto.CandidatedProjectsDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.CandidatedProjects;
+import com.softmelon.sofy.model.CandidationStateHistoryDTO;
 import com.softmelon.sofy.repository.CandidatedProjectsRepository;
 import com.softmelon.sofy.request.UpdateCandidationStateRequest;
 import com.softmelon.sofy.response.CandidatedProjectResponse;
@@ -18,6 +19,9 @@ public class CandidatedProjectsService extends PublicService<CandidatedProjects,
 
 	@Autowired
 	private CandidationStateService candidationStateService;
+
+	@Autowired
+	private CandidationStateHistoryService candidationStateHistoryService;
 
 	public List<CandidatedProjectsDTO> findAllByCandidateId(Long candidateId) {
 		return super.mapper.toDTO(((CandidatedProjectsRepository) repository).findAllByCandidateId(candidateId));
@@ -44,12 +48,18 @@ public class CandidatedProjectsService extends PublicService<CandidatedProjects,
 		cProjectsDTO.setState(candidationStateService.read(request.getStateId()));
 		cProjectsDTO.setDate(request.getDate());
 		cProjectsDTO.setNotes(request.getNotes());
-		super.update(cProjectsDTO);
+		cProjectsDTO = super.update(cProjectsDTO);
+		CandidationStateHistoryDTO snapshot = new CandidationStateHistoryDTO();
+		snapshot.setCandidation(cProjectsDTO);
+		snapshot.setDate(cProjectsDTO.getDate().toString().substring(0, 10));
+		snapshot.setState(cProjectsDTO.getState().getState());
+		candidationStateHistoryService.create(snapshot);
 	}
 
 	// Get id, date, state, and notes from CandidatedProject
-	public CandidatedProjectResponse getCandidatedProjectResponses(Long candidatedProjectId){
-		return new CandidatedProjectResponse(super.read(candidatedProjectId));
+	public CandidatedProjectResponse getCandidatedProjectResponses(Long candidatedProjectId) {
+		return new CandidatedProjectResponse(super.read(candidatedProjectId),
+				candidationStateHistoryService.findALlByCandidationId(candidatedProjectId));
 	}
 
 }

@@ -2,25 +2,32 @@ package com.softmelon.sofy.response;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import com.softmelon.sofy.dto.CandidatedProjectsDTO;
+import com.softmelon.sofy.model.CandidationStateHistoryDTO;
 
 import lombok.Data;
 
 @Data
 public class CandidatedProjectResponse {
-    
-    private Long id;
 
-    private String date;
+	private Long id;
 
-    private String notes;
+	private String date;
 
-    private List<CandidationStateResponse> state;
+	private String notes;
 
-    public CandidatedProjectResponse(CandidatedProjectsDTO projectsDTO){
-        this.id = projectsDTO.getId();
-        this.date = projectsDTO.getDate().toString();
-        this.notes = projectsDTO.getNotes();
-        this.state = Arrays.asList(new CandidationStateResponse(projectsDTO.getState()));
-    }
+	private List<CandidationStateResponse> state;
+
+	private List<CandidationHistoryResponse> history;
+
+	public CandidatedProjectResponse(CandidatedProjectsDTO projectsDTO, List<CandidationStateHistoryDTO> history) {
+		this.id = projectsDTO.getId();
+		this.date = projectsDTO.getDate().toString();
+		this.notes = projectsDTO.getNotes();
+		this.state = Arrays.asList(new CandidationStateResponse(projectsDTO.getState()));
+		if (!history.isEmpty())
+			this.history = history.stream().map(h -> new CandidationHistoryResponse(h)).collect(Collectors.toList());
+	}
 }
