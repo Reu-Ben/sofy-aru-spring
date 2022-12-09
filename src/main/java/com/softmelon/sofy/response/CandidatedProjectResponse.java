@@ -16,6 +16,8 @@ public class CandidatedProjectResponse {
 
 	private String date;
 
+	private String candidateName;
+		
 	private String notes;
 
 	private List<CandidationStateResponse> state;
@@ -24,7 +26,8 @@ public class CandidatedProjectResponse {
 
 	public CandidatedProjectResponse(CandidatedProjectsDTO projectsDTO, List<CandidationStateHistoryDTO> history) {
 		this.id = projectsDTO.getId();
-		this.date = projectsDTO.getDate().toString();
+		candidateName = projectsDTO.getCandidate().getName() + " " +projectsDTO.getCandidate().getSurname();
+ 		this.date = projectsDTO.getDate().toString();
 		this.notes = projectsDTO.getNotes();
 		this.state = Arrays.asList(new CandidationStateResponse(projectsDTO.getState()));
 		if (!history.isEmpty())
