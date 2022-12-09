@@ -52,7 +52,7 @@ public class UpdatePersonRequest {
 
 	private String privateMail;
 
-	private String giftAddress;
+	private String giftAddress; 
 
 	private String professionalExperiences;
 
