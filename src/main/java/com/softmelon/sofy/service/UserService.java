@@ -8,6 +8,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import javax.mail.MessagingException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
@@ -68,6 +70,9 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	@Autowired
 	private EmailService emailService;
+	
+	@Autowired
+	private EmailService2 emailService2;
 
 	@Autowired // CORRECT MAIL SEVICE
 	private MailServiceV2 mailService;
@@ -114,12 +119,19 @@ public class UserService extends PublicService<User, UserDTO> {
 			rate.setHourCost(createUserRequest.getHourlyRateRequest().getHourCost());
 			rate.setHourTarriff(createUserRequest.getHourlyRateRequest().getHourTarriff());
 			rate.setValidFrom(createUserRequest.getHourlyRateRequest().getValidFrom());
-			rate.setUser(created);
+			rate.setUser(created); 
 			hourlyRateService.create(rate);
 
-			mailService.sendEMailWithAuthentication(created.getEmail(),
-					this.buildDefaultPasswordMail(created.getSurname(), randomPassword, createUserRequest.getMessage()),
-					"Password Communication");
+			// mailService.sendEMailWithAuthentication(created.getEmail(),
+			// 		this.buildDefaultPasswordMail(created.getSurname(), randomPassword, createUserRequest.getMessage()),
+			// 		"Password Communication");
+
+			try {
+				emailService2.prepareAndSendEmail(created.getEmail(), created.getSurname() , randomPassword, createUserRequest.getMessage());
+			} catch (MessagingException e) {
+				e.printStackTrace();
+			}
+			
 
 		} else {
 			throw new UserExistsException();
