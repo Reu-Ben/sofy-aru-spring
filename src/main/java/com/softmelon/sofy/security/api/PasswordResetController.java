@@ -14,13 +14,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.PasswordResetRequest;
+import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.UserService;
-
-import lombok.extern.slf4j.Slf4j;
 
 @RestController
 @CrossOrigin("*")
-@Slf4j
 public class PasswordResetController {
 
 	@Autowired
@@ -31,7 +29,8 @@ public class PasswordResetController {
 
 	@PostMapping("/forgot_password")
 	public ResponseEntity<?> processForgotPassword(@RequestBody PasswordResetRequest passwordResetRequest) {
-		return ResponseEntity.status(HttpStatus.OK).body(userService.processForgotPassword(passwordResetRequest));
+		userService.processForgotPassword(passwordResetRequest);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
 	@GetMapping("/reset_password")

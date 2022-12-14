@@ -1,14 +1,29 @@
 package com.softmelon.sofy.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.InvoiceDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Invoice;
 import com.softmelon.sofy.request.CreateInvoiceRequest;
+import com.softmelon.sofy.response.InvoiceCardsResponse;
+import com.softmelon.sofy.response.InvoiceResponse;
 
 @Service
 public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
+
+	@Autowired
+	private PaymentTermsService paymentTermsService;
+
+	@Autowired
+	private ProjectService projectService;
+
+	@Autowired
+	private DocumentTypeService documentTypeService;
 
 	public void save(CreateInvoiceRequest req) {
 		final InvoiceDTO invoice = new InvoiceDTO();
@@ -16,11 +31,42 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setDocumentDate(req.getDocumentDate());
 		invoice.setFooterNotes(req.getFooterNotes());
 		invoice.setExpiryDate(req.getExpiryDate());
+		invoice.setPaymentTerms(paymentTermsService.read(req.getPaymentTermsId()));
+		invoice.setDocType(documentTypeService.read(req.getDocTypeId()));
+		invoice.setProject(projectService.read(req.getProjectId()));
 		invoice.setPaymentDate(req.getPaymentDate());
 		invoice.setIsPaid(req.getIsPaid());
 		invoice.setInternalNotes(req.getIntermediateClient());
 		invoice.setIva7_percent(req.getIva7_percent());
 		invoice.setIntermediateClient(req.getIntermediateClient());
 		invoice.setObject(req.getObject());
+		super.create(invoice);
+	}
+
+	public void update(CreateInvoiceRequest req, Long id) {
+		final InvoiceDTO invoice = super.read(id);
+		invoice.setClientReferee(req.getClientReferee());
+		invoice.setDocumentDate(req.getDocumentDate());
+		invoice.setFooterNotes(req.getFooterNotes());
+		invoice.setExpiryDate(req.getExpiryDate());
+		invoice.setPaymentTerms(paymentTermsService.read(req.getPaymentTermsId()));
+		invoice.setDocType(documentTypeService.read(req.getDocTypeId()));
+		invoice.setProject(projectService.read(req.getProjectId()));
+		invoice.setPaymentDate(req.getPaymentDate());
+		invoice.setIsPaid(req.getIsPaid());
+		invoice.setInternalNotes(req.getIntermediateClient());
+		invoice.setIva7_percent(req.getIva7_percent());
+		invoice.setIntermediateClient(req.getIntermediateClient());
+		invoice.setObject(req.getObject());
+		super.update(invoice);
+		
+	}
+
+	public List<InvoiceCardsResponse> findAllCards() {
+		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t)).collect(Collectors.toList());
+	}
+
+	public InvoiceResponse getInvoiceById(Long id) {
+		return new InvoiceResponse(super.read(id));
 	}
 }

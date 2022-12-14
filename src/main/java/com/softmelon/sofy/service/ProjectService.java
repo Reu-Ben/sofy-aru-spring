@@ -24,6 +24,7 @@ import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.mapper.ProjectTimeLineMapper;
+import com.softmelon.sofy.model.CandidationStateHistoryDTO;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.repository.ProjectTimeLineRepository;
@@ -42,6 +43,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	@Autowired
 	private CompanyService companyService;
+
+	@Autowired
+	private CandidationStateHistoryService candidationStateHistoryService;
 
 	@Autowired
 	private UserService userService;
@@ -251,7 +255,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public ReadProjectResponse findByProjectId(Long id) {
 
 		ProjectDTO project = super.read(id);
-		List<PersonDTO> candidates = personService.findAllPeopleOnAProject(id);
+		List<CandidatedProjectsDTO> candidatedProjects = personService.findAllPeopleOnAProject(id);
 		List<ProjectTimeLineDTO> timeLines = findAllProjectTimelinesByProjectId(id);
 
 		List<ThirdPartyDTO> thirdParties = thirdPartyService.findAllByProjectId(id);
@@ -263,10 +267,12 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		CompanyDTO company = null;
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
 			person = personService.findByProjectId(id);
-			return new ReadProjectResponse(project, person, thirdParties, relatedProjects, candidates, timeLines);
+			return new ReadProjectResponse(project, person, thirdParties, relatedProjects, candidatedProjects,
+					timeLines);
 		} else if (project.getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
 			company = companyService.findByProjectId(id);
-			return new ReadProjectResponse(project, company, thirdParties, relatedProjects, candidates, timeLines);
+			return new ReadProjectResponse(project, company, thirdParties, relatedProjects, candidatedProjects,
+					timeLines);
 		}
 		return null;
 	}
@@ -325,6 +331,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public void createProjectCandidates(Long projectId, CreateProjectTeamMembersRequest request) {
+
 		request.getUserIds().forEach(id -> {
 			if (candidatedProjectService.findByProjectIdAndCandidateId(projectId, id) != null) {
 				throw new CandidateExistsException(personService.read(id).getName() + "is alrady a candidate!");
@@ -334,15 +341,20 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				cProject.setCandidate(personService.read(id));
 				cProject.setDate(request.getDate());
 				cProject.setState(candidationStateService.read(request.getStateId()));
-				candidatedProjectService.create(cProject);
+				cProject = candidatedProjectService.create(cProject);
+				CandidationStateHistoryDTO snapshot = new CandidationStateHistoryDTO();
+				snapshot.setCandidation(cProject);
+				snapshot.setDate(cProject.getDate().toString().substring(0, 10));
+				snapshot.setState(cProject.getState().getState());
+				candidationStateHistoryService.create(snapshot);
 			}
 
 		});
 	}
 
 	public List<PersonNameResponse> getProjectCandidates(Long projectId) {
-		return personService.findAllPeopleOnAProject(projectId).stream().map(person -> new PersonNameResponse(person))
-				.collect(Collectors.toList());
+		return personService.findAllPeopleOnAProject(projectId).stream()
+				.map(person -> new PersonNameResponse(person.getCandidate())).collect(Collectors.toList());
 	}
 
 	public void removeCandidateFromAProject(Long projectId, Long candidateId) {

@@ -71,6 +71,8 @@ public class PersonRespone {
 	private List<PersonsProjectsResponse> projects;
 
 	private List<PersonsProjectsResponse> candidatedProjects;
+	
+	private Boolean showBirthdayAddress;
 
 	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails,
 			List<CandidatedProjectsDTO> candidatedProjects) {
@@ -99,6 +101,7 @@ public class PersonRespone {
 		birthDayReminder = person.getBirthDayReminder();
 		professionalExperiences = person.getProfessionalExperiences();
 		birthDayReminer = person.getBirthDayReminder();
+		giftAddress = person.getGiftAddress();
 		belongingListIds = person.getBelongingList().stream().map(l -> new BelongingListResponse(l))
 				.collect(Collectors.toList());
 		education = new EducationResponse(person.getEducation());
@@ -111,6 +114,11 @@ public class PersonRespone {
 			this.candidatedProjects = candidatedProjects.stream()
 					.map(p -> new PersonsProjectsResponse(p.getProject(), p.getState().getState(), p.getId()))
 					.collect(Collectors.toList());
+		}
+		if(person.getTribute() && person.getBirthDayReminder()) {
+			this.showBirthdayAddress = true;
+		}else {
+			this.showBirthdayAddress = false;
 		}
 	}
 }

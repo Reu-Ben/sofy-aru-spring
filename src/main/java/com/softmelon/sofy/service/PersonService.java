@@ -85,6 +85,22 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
 	}
 
+	public List<PersonNameResponse> getAllClients() {
+		List<PersonNameResponse> clients = new ArrayList<>();
+		for (PersonDTO p : super.findAll()) {
+			p.getType().forEach(t -> {
+				if (t.getType().equals("CLIENT")) {
+					clients.add(new PersonNameResponse(p));
+				}
+			});
+		}
+		return clients;
+	}
+
+	public List<PersonNameResponse> getAll() {
+		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
+	}
+
 	public PersonDTO findByProjectId(Long id) {
 		return super.mapper.toDTO(personRepository.findByProjectsId(id));
 	}
@@ -93,13 +109,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		return candidatedProjectsService.findAllByProjectId(id).size();
 	}
 
-	public List<PersonDTO> findAllPeopleOnAProject(Long projectId) {
-		List<PersonDTO> people = new ArrayList<>();
-		candidatedProjectsService.findAllByProjectId(projectId).forEach(cProject -> {
+	public List<CandidatedProjectsDTO> findAllPeopleOnAProject(Long projectId) {
+ 		return candidatedProjectsService.findAllByProjectId(projectId); /*.forEach(cProject -> {
 			people.add(cProject.getCandidate());
-		});
-		return people;
-	}
+		});*/
+ 	}
 
 	public List<BelongingListResponse> getBelongingsLists() {
 		return personBelonginListService.findAll().stream().map(p -> new BelongingListResponse(p))
@@ -246,6 +260,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
 		person.setBirthDayReminder(request.getBirthDayReminder());
+		
 		EductaionDTO education = person.getEducation();
 		List<LanguageDTO> languages = education.getLanguages();
 
@@ -253,7 +268,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getEducation().getLanguageIds().forEach(ids -> {
 			languages.add(languageService.read(ids));
 		});
-
+		 
 		education.setLanguages(languages);
 		education.setEducation(request.getEducation().getEducation());
 		education.setTechSkills(request.getEducation().getTechSkills());

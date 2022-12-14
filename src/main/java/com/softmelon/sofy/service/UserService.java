@@ -2,10 +2,8 @@ package com.softmelon.sofy.service;
 
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 import javax.mail.MessagingException;
@@ -36,7 +34,6 @@ import com.softmelon.sofy.request.CreateUserRequest;
 import com.softmelon.sofy.request.PasswordResetRequest;
 import com.softmelon.sofy.request.UpdateUserPassword;
 import com.softmelon.sofy.request.UpdateUserRequest;
-import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.response.ProjectManageresResponse;
@@ -184,22 +181,17 @@ public class UserService extends PublicService<User, UserDTO> {
 				.filter(project -> project.getIsActive().equals(false)).collect(Collectors.toList()).size();
 	}
 
-	public Map<Object, Object> processForgotPassword(PasswordResetRequest passwordResetRequest) {
-		String token = UUID.randomUUID().toString();
+	public void processForgotPassword(PasswordResetRequest passwordResetRequest) {
 
-		var foundUser = ((UserRepository) repository).findByEmail(passwordResetRequest.getEmail())
+		User foundUser = ((UserRepository) repository).findByEmail(passwordResetRequest.getEmail())
 				.orElseThrow(() -> new UserNotFoundException(
 						String.format(USER_NOT_FOUND_MESSAGE, "email", passwordResetRequest.getEmail())));
 
-		foundUser.setResetPasswordToken(token);
+		String password = passwordGenerator.getPassword(7);
+		foundUser.setPassword(passwordEncoder.encode(password));
+		mailService.sendEMailWithAuthentication(foundUser.getEmail(), "code : " + password, "RESET PASSWORD");
 		repository.save(foundUser);
 
-		var link = baseUrl + "/reset_password?token=" + token;
-
-		emailService.send(foundUser.getEmail(), buildMail(foundUser.getName(), link),
-				"Here's the link to reset your password");
-		log.info("New password token: {}", token);
-		return CustomResponseBuilder.build("reset_password_token", token);
 	}
 
 	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {

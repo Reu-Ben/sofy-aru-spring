@@ -36,6 +36,12 @@ public class PersonController {
 	public ResponseEntity<?> readPersonByIdAndName() {
 		return ResponseEntity.ok(personService.getAllPersonName());
 	}
+	
+	@GetMapping("/findAll-clients")
+	public ResponseEntity<?> getAllClients() {
+		return ResponseEntity.ok(personService.getAllClients());
+	}
+
 
 	@GetMapping("/findById/{id}")
 	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
