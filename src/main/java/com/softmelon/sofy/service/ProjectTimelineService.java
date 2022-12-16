@@ -42,6 +42,7 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setHours(request.getHours());
 		timeLine.setMins(convertMinsToCents(request.getMins()));
 		timeLine.setCollaborator(userService.read(request.getCollaboratorId()));
+		timeLine.setInvoiced(false);
 		super.create(timeLine);
 	}
 
@@ -61,6 +62,7 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setDetails(request.getActivityDetails());
 		timeLine.setProject(projectService.read(request.getProjectId()));
 		timeLine.setHours(request.getHours());
+		timeLine.setInvoiced(false);
 		timeLine.setMins(convertMinsToCents(request.getMins()));
 		super.update(timeLine);
 	}
@@ -68,6 +70,5 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	public ReadProjectTimeLineResponse getById(Long id) {
 		return new ReadProjectTimeLineResponse(super.read(id));
 	}
-
 
 }

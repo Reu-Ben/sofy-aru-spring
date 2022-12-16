@@ -45,4 +45,6 @@ public class ProjectTimeLine extends AuditModel {
 	@ManyToOne
 	private Project project;
 
+	private Boolean invoiced;
+
 }

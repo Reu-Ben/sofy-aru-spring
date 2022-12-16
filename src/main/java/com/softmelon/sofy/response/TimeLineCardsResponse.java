@@ -21,6 +21,8 @@ public class TimeLineCardsResponse {
 
 	private String date;
 
+	private Boolean invoiced;
+
 	private String time;
 
 	private String details;
@@ -35,5 +37,6 @@ public class TimeLineCardsResponse {
 		details = dto.getDetails();
 		time = dto.getHours() + "H" + dto.getMins() + "MINS";
 		activityType = dto.getActivityType().getBusinessLine();
+		invoiced = dto.getInvoiced();
 	}
 }

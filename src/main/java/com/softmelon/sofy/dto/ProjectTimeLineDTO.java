@@ -31,4 +31,6 @@ public class ProjectTimeLineDTO extends AuditDTO {
 
 	private PersonDTO candidate;
 
+	private Boolean invoiced;
+
 }

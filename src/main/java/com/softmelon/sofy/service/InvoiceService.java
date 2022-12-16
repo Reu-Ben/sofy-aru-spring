@@ -39,6 +39,7 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setInternalNotes(req.getIntermediateClient());
 		invoice.setIva7_percent(req.getIva7_percent());
 		invoice.setIntermediateClient(req.getIntermediateClient());
+
 		invoice.setObject(req.getObject());
 		super.create(invoice);
 	}
