@@ -1,7 +1,6 @@
 package com.softmelon.sofy.response;
 
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
 import com.softmelon.sofy.dto.InvoiceDTO;
@@ -42,9 +41,9 @@ public class InvoiceResponse {
 		projectId = Arrays.asList(new ListOfProjectsResponse(dto.getProject()));
 		docTypeId = Arrays.asList(new DocumentTypeResponse(dto.getDocType()));
 		paymentTermsId = Arrays.asList(new PaymentTermsResponse(dto.getPaymentTerms()));
-		documentDate = dto.getDocumentDate().toString();
-		expiryDate = dto.getExpiryDate().toString();
-		paymentDate = dto.getPaymentDate().toString();
+		documentDate = dto.getDocumentDate().toString().substring(0,10);
+		expiryDate = dto.getExpiryDate().toString().substring(0,10);
+		paymentDate = dto.getPaymentDate().toString().substring(0,10) ;
 		object = dto.getObject();
 		iva7_percent = dto.getIva7_percent();
 		clientReferee = dto.getClientReferee();
