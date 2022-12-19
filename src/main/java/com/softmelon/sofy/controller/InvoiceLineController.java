@@ -23,8 +23,6 @@ public class InvoiceLineController {
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createInvoiceLine(@RequestBody CreateInvoiceLineRequest request) {
-		
-		System.out.println("THIS IS THE REQUEST OBJECT " + request.toString());
 		invoiceLinesService.createInvoiceLine(request);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}

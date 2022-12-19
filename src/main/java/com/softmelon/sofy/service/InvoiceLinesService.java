@@ -2,6 +2,7 @@ package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,6 +11,7 @@ import com.softmelon.sofy.dto.InvoiceLinesDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.InvoiceLines;
+import com.softmelon.sofy.repository.InvoiceLinesRepository;
 import com.softmelon.sofy.request.CreateInvoiceLineRequest;
 
 @Service
@@ -41,5 +43,15 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 			timeLines.add(dto);
 		});
 		return timeLines;
+	}
+
+	public List<InvoiceLinesDTO> findAllByInvoiceId(Long id) {
+		Optional<List<InvoiceLines>> lines = ((InvoiceLinesRepository) repository).findAllByInvoiceId(id);
+		if (lines.isPresent()) {
+			return super.mapper.toDTO(lines.get());
+		} else {
+			return null;
+		}
+
 	}
 }

@@ -36,14 +36,17 @@ public class InvoiceResponse {
 
 	private String internalNotes;
 
-	public InvoiceResponse(InvoiceDTO dto) {
+	private List<InvoiceLineResponse> lines;
+
+	public InvoiceResponse(InvoiceDTO dto, List<InvoiceLineResponse> lines) {
 
 		projectId = Arrays.asList(new ListOfProjectsResponse(dto.getProject()));
 		docTypeId = Arrays.asList(new DocumentTypeResponse(dto.getDocType()));
 		paymentTermsId = Arrays.asList(new PaymentTermsResponse(dto.getPaymentTerms()));
-		documentDate = dto.getDocumentDate().toString().substring(0,10);
-		expiryDate = dto.getExpiryDate().toString().substring(0,10);
-		paymentDate = dto.getPaymentDate().toString().substring(0,10) ;
+		documentDate = dto.getDocumentDate().toString().substring(0, 10);
+		expiryDate = dto.getExpiryDate().toString().substring(0, 10);
+		paymentDate = dto.getPaymentDate().toString().substring(0, 10);
+		this.lines = lines;
 		object = dto.getObject();
 		iva7_percent = dto.getIva7_percent();
 		clientReferee = dto.getClientReferee();

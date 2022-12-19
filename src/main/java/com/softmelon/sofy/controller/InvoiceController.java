@@ -1,5 +1,8 @@
 package com.softmelon.sofy.controller;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreateInvoiceRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.response.InvoiceLineResponse;
+import com.softmelon.sofy.service.InvoiceLinesService;
 import com.softmelon.sofy.service.InvoiceService;
 
 @RestController
@@ -21,6 +26,9 @@ public class InvoiceController {
 
 	@Autowired
 	private InvoiceService invoiceService;
+
+	@Autowired
+	private InvoiceLinesService invoiceLinesService;
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createInvoice(@RequestBody CreateInvoiceRequest req) {
@@ -41,7 +49,9 @@ public class InvoiceController {
 
 	@GetMapping("/{id}")
 	public ResponseEntity<?> read(@PathVariable("id") Long id) {
-		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.getInvoiceById(id));
+		List<InvoiceLineResponse> lines = invoiceLinesService.findAllByInvoiceId(id).stream()
+				.map(i -> new InvoiceLineResponse(i)).collect(Collectors.toList());
+		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.getInvoiceById(id, lines));
 	}
 
 	@DeleteMapping("/{id}")

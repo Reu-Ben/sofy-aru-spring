@@ -11,6 +11,7 @@ import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Invoice;
 import com.softmelon.sofy.request.CreateInvoiceRequest;
 import com.softmelon.sofy.response.InvoiceCardsResponse;
+import com.softmelon.sofy.response.InvoiceLineResponse;
 import com.softmelon.sofy.response.InvoiceResponse;
 
 @Service
@@ -60,14 +61,14 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setIntermediateClient(req.getIntermediateClient());
 		invoice.setObject(req.getObject());
 		super.update(invoice);
-		
+
 	}
 
 	public List<InvoiceCardsResponse> findAllCards() {
 		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t)).collect(Collectors.toList());
 	}
 
-	public InvoiceResponse getInvoiceById(Long id) {
-		return new InvoiceResponse(super.read(id));
+	public InvoiceResponse getInvoiceById(Long id, List<InvoiceLineResponse> lines) {
+		return new InvoiceResponse(super.read(id), lines);
 	}
 }
