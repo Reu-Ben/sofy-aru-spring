@@ -35,7 +35,10 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 	private List<ProjectTimeLineDTO> getAllByIds(List<Long> ids) {
 		List<ProjectTimeLineDTO> timeLines = new ArrayList<>();
 		ids.forEach(id -> {
-			timeLines.add(projectTimelineService.read(id));
+			ProjectTimeLineDTO dto = projectTimelineService.read(id);
+			dto.setInvoiced(true);
+			projectTimelineService.update(dto);
+			timeLines.add(dto);
 		});
 		return timeLines;
 	}
