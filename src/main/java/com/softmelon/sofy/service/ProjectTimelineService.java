@@ -71,4 +71,10 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		return new ReadProjectTimeLineResponse(super.read(id));
 	}
 
+	public List<TimeLineCardsResponse> findAllNonInvoicedByProjectId(Long projectId) {
+		return ((ProjectTimeLineRepository) repository).findAllByProjectId(projectId).stream()
+				.filter(tline -> !tline.getInvoiced())
+				.map(tLine -> new TimeLineCardsResponse(super.mapper.toDTO(tLine))).collect(Collectors.toList());
+	}
+
 }

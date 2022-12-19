@@ -47,6 +47,11 @@ public class ProjectTimeLineController {
 		return ResponseEntity.status(HttpStatus.OK).body(projectTimelineService.getById(id));
 	}
 
+	@GetMapping("/findAllNonInvoicedByProjectId/{id}")
+	public ResponseEntity<?> findAllNonInvoicedByProjectId(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectTimelineService.findAllNonInvoicedByProjectId(id));
+	}
+
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<?> deleteById(@PathVariable("id") Long id) {
 		projectTimelineService.delete(id);
