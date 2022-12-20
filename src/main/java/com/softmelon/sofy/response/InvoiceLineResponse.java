@@ -17,9 +17,15 @@ public class InvoiceLineResponse {
 
 	private String discountType;
 
+	private Long projectId;
+	
+	private Long invoiceId;
+
 	public InvoiceLineResponse(InvoiceLinesDTO dto) {
 		id = dto.getId();
+		invoiceId= dto.getInvoice().getId();
 		info = dto.getInfo();
+		projectId = dto.getInvoice().getProject().getId();
 		discount = dto.getDiscount();
 		cost = dto.getCost();
 		discountType = dto.getDiscountType();

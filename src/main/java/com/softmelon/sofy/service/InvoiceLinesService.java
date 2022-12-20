@@ -13,6 +13,7 @@ import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.InvoiceLines;
 import com.softmelon.sofy.repository.InvoiceLinesRepository;
 import com.softmelon.sofy.request.CreateInvoiceLineRequest;
+import com.softmelon.sofy.response.ReadInvoiceLineResponse;
 
 @Service
 public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLinesDTO> {
@@ -32,6 +33,10 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 		dto.setDiscountType(request.getDiscountType());
 		dto.setInvoice(invoiceService.read(request.getInvoiceId()));
 		super.create(dto);
+	}
+
+	public ReadInvoiceLineResponse readLine(Long id) {
+		return new ReadInvoiceLineResponse(super.read(id));
 	}
 
 	private List<ProjectTimeLineDTO> getAllByIds(List<Long> ids) {
