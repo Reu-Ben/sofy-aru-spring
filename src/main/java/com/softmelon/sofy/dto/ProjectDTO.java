@@ -24,8 +24,6 @@ public class ProjectDTO extends AuditDTO {
 
 	private String projectId;
 
-	private String description;
-
 	private Date startDate;
 
 	private Date endDate;

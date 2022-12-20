@@ -71,7 +71,6 @@ public class ReadProjectResponse {
 		notes = project.getNotes();
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
 				.collect(Collectors.toList());
-		description = project.getDescription();
 		rate = project.getRate();
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType();
@@ -98,7 +97,6 @@ public class ReadProjectResponse {
 		hourBudget = project.getHoursBudget();
 		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
 		notes = project.getNotes();
-		this.description = project.getDescription();
 		rate = project.getRate();
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType();

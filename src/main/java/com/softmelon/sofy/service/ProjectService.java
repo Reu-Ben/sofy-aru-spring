@@ -126,7 +126,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		List<Long> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
-		project.setDescription(request.getDescription());
 		project.setEndDate(request.getEndDate());
 		project.setStartDate(request.getStartDate());
 		project.setRate(request.getTariff());
@@ -171,7 +170,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		ProjectDTO project = new ProjectDTO();
 		List<Long> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
-		project.setDescription(request.getDescription());
 		project.setEndDate(request.getEndDate());
 		project.setStartDate(request.getStartDate());
 		project.setRate(request.getTariff());

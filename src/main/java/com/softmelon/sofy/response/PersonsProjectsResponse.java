@@ -30,8 +30,7 @@ public class PersonsProjectsResponse {
 	public PersonsProjectsResponse(ProjectDTO dto) {
 		id = dto.getId();
 		name = dto.getName();
-		description = dto.getDescription();
-		startDate = dto.getStartDate().toString().substring(0, 10);
+ 		startDate = dto.getStartDate().toString().substring(0, 10);
 		endDate = dto.getEndDate().toString().substring(0, 10);
 		isActive = dto.getIsActive();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
@@ -41,8 +40,7 @@ public class PersonsProjectsResponse {
 	public PersonsProjectsResponse(ProjectDTO dto, String state, Long candidatedProjectsId) {
 		id = dto.getId();
 		name = dto.getName();
-		description = dto.getDescription();
-		startDate = dto.getStartDate().toString().substring(0, 10);
+ 		startDate = dto.getStartDate().toString().substring(0, 10);
 		endDate = dto.getEndDate().toString().substring(0, 10);
 		isActive = dto.getIsActive();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
