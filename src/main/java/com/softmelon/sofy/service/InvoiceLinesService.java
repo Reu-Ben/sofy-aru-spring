@@ -35,6 +35,28 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 		super.create(dto);
 	}
 
+	public void updateInvoiceLine(CreateInvoiceLineRequest request, Long id) {
+		InvoiceLinesDTO dto = super.read(id);
+		setAllInvoicedDatatOfALSE(dto.getTimeLine());
+		dto.setTimeLine(null);
+		super.update(dto);
+
+		dto.setCost(request.getCost());
+		dto.setDiscount(request.getDiscount());
+		dto.setInfo(request.getInfo());
+		dto.setTimeLine(getAllByIds(request.getTimeLineIds()));
+		dto.setDiscountType(request.getDiscountType());
+		dto.setInvoice(invoiceService.read(request.getInvoiceId()));
+		super.update(dto);
+	}
+
+	private void setAllInvoicedDatatOfALSE(List<ProjectTimeLineDTO> timeLine) {
+		timeLine.forEach(t -> {
+			t.setInvoiced(false);
+			projectTimelineService.update(t);
+		});
+	}
+
 	public ReadInvoiceLineResponse readLine(Long id) {
 		return new ReadInvoiceLineResponse(super.read(id));
 	}
