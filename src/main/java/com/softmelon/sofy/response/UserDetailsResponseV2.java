@@ -46,6 +46,7 @@ public class UserDetailsResponseV2 {
 		user.getAuthority().forEach(r -> {
 			this.roleString += r.getRole() + " ,";
 		});
+		avatar = user.getAvatar();
 		this.activeProjects = activeProjects;
 	}
 

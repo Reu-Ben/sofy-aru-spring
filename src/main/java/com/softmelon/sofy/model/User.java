@@ -10,9 +10,6 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToMany;
-import javax.persistence.OneToOne;
-
-import org.hibernate.annotations.OnDelete;
 
 import com.softmelon.sofy.domain.AuditModel;
 
@@ -61,7 +58,9 @@ public class User extends AuditModel {
 	private Boolean firstLogin;
 
 	private String initials;
-	
+
+	private String avatar;
+
 	private String contact;
 
 }

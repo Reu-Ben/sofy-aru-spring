@@ -72,6 +72,12 @@ public class UserController {
 		return ResponseEntity.status(HttpStatus.OK).body(new UserAccountDetailsResponse(userService.read(id)));
 	}
 
+	@GetMapping("/avatar/{id}")
+	public ResponseEntity<?> getAvatar(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK)
+				.body(CustomResponseBuilder.build("image", userService.read(id).getAvatar()));
+	}
+
 	@GetMapping("/user-information/{userId}")
 	public ResponseEntity<?> getUserInformationUpdate(@PathVariable("userId") Long userId) {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.userRead(userId));
