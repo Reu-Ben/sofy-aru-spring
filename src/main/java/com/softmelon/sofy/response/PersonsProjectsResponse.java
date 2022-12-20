@@ -23,6 +23,8 @@ public class PersonsProjectsResponse {
 	
 	private String referee;
 	
+	private String date;
+	
 	private String state;
 	
 	private Long candidatedProjectsId;
@@ -37,7 +39,7 @@ public class PersonsProjectsResponse {
 		referee =dto.getInvoiceReferee();
 	}
 	
-	public PersonsProjectsResponse(ProjectDTO dto, String state, Long candidatedProjectsId) {
+	public PersonsProjectsResponse(ProjectDTO dto, String state, Long candidatedProjectsId, String date) {
 		id = dto.getId();
 		name = dto.getName();
  		startDate = dto.getStartDate().toString().substring(0, 10);
@@ -47,5 +49,6 @@ public class PersonsProjectsResponse {
 		referee =dto.getInvoiceReferee();
 		this.candidatedProjectsId = candidatedProjectsId;
 		this.state = state;
+		this.date = date.substring(0,10);
 	}
 }

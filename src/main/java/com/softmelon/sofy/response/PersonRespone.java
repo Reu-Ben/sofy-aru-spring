@@ -71,7 +71,7 @@ public class PersonRespone {
 	private List<PersonsProjectsResponse> projects;
 
 	private List<PersonsProjectsResponse> candidatedProjects;
-	
+
 	private Boolean showBirthdayAddress;
 
 	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails,
@@ -111,13 +111,12 @@ public class PersonRespone {
 					.collect(Collectors.toList());
 		}
 		if (!candidatedProjects.isEmpty()) {
-			this.candidatedProjects = candidatedProjects.stream()
-					.map(p -> new PersonsProjectsResponse(p.getProject(), p.getState().getState(), p.getId()))
-					.collect(Collectors.toList());
+			this.candidatedProjects = candidatedProjects.stream().map(p -> new PersonsProjectsResponse(p.getProject(),
+					p.getState().getState(), p.getId(), p.getDate().toString())).collect(Collectors.toList());
 		}
-		if(person.getTribute() && person.getBirthDayReminder()) {
+		if (person.getTribute() && person.getBirthDayReminder()) {
 			this.showBirthdayAddress = true;
-		}else {
+		} else {
 			this.showBirthdayAddress = false;
 		}
 	}
