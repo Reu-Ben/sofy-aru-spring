@@ -38,6 +38,7 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 	public void updateInvoiceLine(CreateInvoiceLineRequest request, Long id) {
 		InvoiceLinesDTO dto = super.read(id);
 		setAllInvoicedDatatOfALSE(dto.getTimeLine());
+
 		dto.setTimeLine(null);
 		super.update(dto);
 
@@ -59,6 +60,14 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 
 	public ReadInvoiceLineResponse readLine(Long id) {
 		return new ReadInvoiceLineResponse(super.read(id));
+	}
+
+	public void delete(Long id) {
+		InvoiceLinesDTO dto = super.read(id);
+		setAllInvoicedDatatOfALSE(dto.getTimeLine());
+		dto.setTimeLine(null);
+		super.update(dto);
+		super.delete(dto);
 	}
 
 	private List<ProjectTimeLineDTO> getAllByIds(List<Long> ids) {
