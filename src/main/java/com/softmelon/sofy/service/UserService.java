@@ -119,16 +119,16 @@ public class UserService extends PublicService<User, UserDTO> {
 			rate.setUser(created); 
 			hourlyRateService.create(rate);
 
-			// mailService.sendEMailWithAuthentication(created.getEmail(),
-			// 		this.buildDefaultPasswordMail(created.getSurname(), randomPassword, createUserRequest.getMessage()),
-			// 		"Password Communication");
-
+			 mailService.sendEMailWithAuthentication(created.getEmail(),
+			 		this.buildDefaultPasswordMail(created.getSurname(), randomPassword, createUserRequest.getMessage()),
+			 		"Password Communication");
+/*
 			try {
 				emailService2.prepareAndSendEmail(created.getEmail(), created.getSurname() , randomPassword, createUserRequest.getMessage());
 			} catch (MessagingException e) {
 				e.printStackTrace();
 			}
-			
+			*/
 
 		} else {
 			throw new UserExistsException();
