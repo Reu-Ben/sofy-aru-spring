@@ -36,12 +36,11 @@ public class PersonController {
 	public ResponseEntity<?> readPersonByIdAndName() {
 		return ResponseEntity.ok(personService.getAllPersonName());
 	}
-	
+
 	@GetMapping("/findAll-clients")
 	public ResponseEntity<?> getAllClients() {
 		return ResponseEntity.ok(personService.getAllClients());
 	}
-
 
 	@GetMapping("/findById/{id}")
 	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
@@ -73,7 +72,7 @@ public class PersonController {
 
 	@GetMapping("/{id}/findProjects")
 	public ResponseEntity<?> findProjectsByPersonId(@PathVariable("id") Long id) {
-		return ResponseEntity.status(HttpStatus.OK).body(personService.findProjectsByPersonId(id));
+ 		return ResponseEntity.status(HttpStatus.OK).body(personService.findProjectsByPersonId(id));
 	}
 
 	@GetMapping("/belonging-lists")

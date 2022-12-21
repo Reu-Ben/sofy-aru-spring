@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +18,6 @@ import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
-import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -33,7 +31,7 @@ import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
-import com.softmelon.sofy.response.ProjectTeamMembersResponse;
+import com.softmelon.sofy.response.ProjectCostDetailsResponse;
 import com.softmelon.sofy.response.ReadProjectResponse;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
@@ -73,6 +71,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	@Autowired
 	private FileService fileService;
+
+	@Autowired
+	private TeamMemberService teamMemberService;
 
 	public Long createProject(CreateProjectRequest request) {
 
@@ -200,6 +201,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				thirdPartyService.create(thirdParty);
 			});
 		}
+		teamMemberService.createProjectTeam(request.getCreateProjectTeamMembersRequestV1s(), saved);
+
 		return saved;
 
 	}
@@ -302,32 +305,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				.collect(Collectors.toList());
 	}
 
-	public void createTeams(CreateProjectTeamMembersRequest request, Long projectId) {
-		ProjectDTO project = super.read(projectId);
-		List<UserDTO> users = project.getTeam();
-		if (!request.getUserIds().isEmpty()) {
-			request.getUserIds().forEach(id -> {
-				Optional<UserDTO> present = users.stream().filter(p -> p.getId().equals(id)).findFirst();
-				if (!present.isPresent()) {
-					users.add(userService.read(id));
-				}
-			});
-			project.setTeam(users);
-			super.update(project);
-		}
-	}
-
-	public List<ProjectTeamMembersResponse> getProjectsTeamMemebers(Long projectid) {
-		return super.read(projectid).getTeam().stream().map(member -> new ProjectTeamMembersResponse(member))
-				.collect(Collectors.toList());
-	}
-
-	public void removeTeamMember(Long projectId, Long teamMemberId) {
-		ProjectDTO project = super.read(projectId);
-		project.getTeam().removeIf(user -> user.getId().equals(teamMemberId));
-		super.update(project);
-	}
-
 	public void createProjectCandidates(Long projectId, CreateProjectTeamMembersRequest request) {
 
 		request.getUserIds().forEach(id -> {
@@ -386,10 +363,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		if (project.getRefreeProjectIds() != null) {
 			project.getRefreeProjectIds().clear();
 		}
-
-		if (project.getTeam() != null) {
-			project.getTeam().clear();
-		}
 		super.update(project);
 		super.delete(project);
 	}
@@ -427,6 +400,13 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public List<ProjectTimeLineDTO> findAllProjectTimelinesByProjectId(Long id) {
 		return projectTimeLineRepository.findAllByProjectId(id).stream().map(entity -> lineMapper.toDTO(entity))
 				.collect(Collectors.toList());
+	}
+
+	public ProjectCostDetailsResponse getProjectCost(Long id) {
+
+		ProjectDTO dto = super.read(id);
+
+		return null;
 	}
 
 }

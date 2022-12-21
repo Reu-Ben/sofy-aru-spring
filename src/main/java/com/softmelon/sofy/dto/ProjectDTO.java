@@ -54,5 +54,4 @@ public class ProjectDTO extends AuditDTO {
 
 	private List<String> projectFiles = new ArrayList<>();
 
-	private List<UserDTO> team;
 }

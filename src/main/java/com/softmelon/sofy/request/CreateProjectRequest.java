@@ -4,7 +4,6 @@ import java.util.Date;
 import java.util.List;
 
 import org.springframework.lang.Nullable;
-import org.springframework.web.multipart.MultipartFile;
 
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
@@ -50,5 +49,8 @@ public class CreateProjectRequest {
 	private List<CreateThirdPartyRequest> thirdParties;
 
 	private String name;
+
+	@Nullable
+	private List<CreateProjectTeamMembersRequestV1> createProjectTeamMembersRequestV1s;
 
 }

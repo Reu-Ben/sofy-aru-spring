@@ -9,7 +9,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 
@@ -64,9 +63,6 @@ public class Project extends AuditModel {
 	private BusinessLineType businessline;
 
 	private ProjectOwnerTypeEnum ownerType;
-
-	@ManyToMany
-	private List<User> team;
 
 	@ElementCollection
 	private List<String> projectFiles = new ArrayList<>();

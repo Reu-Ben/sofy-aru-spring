@@ -32,11 +32,6 @@ public class ProjectController {
 	@Autowired
 	private ProjectService projectService;
 
-	/* @GetMapping("/findAll")
-	public ResponseEntity<?> getAllProjects() {
-		return ResponseEntity.status(HttpStatus.OK).body(projectService.getAllProjects());
-	} */
-
 	@PostMapping("/create")
 	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) throws Exception {
 		return ResponseEntity.status(HttpStatus.CREATED)
@@ -91,25 +86,6 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectByIsActive(false));
 	}
 
-	@PostMapping("/teams/{id}")
-	public ResponseEntity<?> createTeam(@RequestBody CreateProjectTeamMembersRequest request,
-			@PathVariable("id") Long id) {
-		projectService.createTeams(request, id);
-		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
-	}
-
-	@DeleteMapping("/remove-team-member/{projectId}/{teamMemberId}")
-	public ResponseEntity<?> deleteTeamMember(@PathVariable("projectId") Long projectId,
-			@PathVariable("teamMemberId") Long teamMemberId) {
-		projectService.removeTeamMember(projectId, teamMemberId);
-		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
-	}
-
-	@GetMapping("/teams/{id}")
-	public ResponseEntity<?> getProjectTeamMembers(@PathVariable("id") Long id) {
-		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectsTeamMemebers(id));
-	}
-
 	@PostMapping("/project-candidates/{projectId}")
 	public ResponseEntity<?> createCandidates(@PathVariable("projectId") Long projectId,
 			@RequestBody CreateProjectTeamMembersRequest request) {
@@ -141,4 +117,10 @@ public class ProjectController {
 		projectService.uploadProjectFiles(file, id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+
+	@GetMapping("/project-costs/{projectId}")
+	public ResponseEntity<?> getComplesiveProjectDetails(@PathVariable("projectId") Long projectId) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCost(projectId));
+	}
+
 }
