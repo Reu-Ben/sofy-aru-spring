@@ -17,9 +17,7 @@ public class InvoiceCalculationResponse {
 	private Float sum;
 
 	public InvoiceCalculationResponse(InvoiceDTO dto, List<InvoiceLinesDTO> lines) {
-		System.out.println("INVOICE ID : " + dto.getId());
 
-		System.out.println("LINES  : " + lines.toString());
 		type = dto.getDocType().getType();
 		date = dto.getPaymentDate().toString().substring(0, 10);
 		sum = sumCalculator(lines);

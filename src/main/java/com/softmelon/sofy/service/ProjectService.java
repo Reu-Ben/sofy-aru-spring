@@ -434,7 +434,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		invoiceMapper.toDTO(invoiceRepository.findAllByProjectId(id)).forEach(iV -> {
 
-			System.out.println("INVOICE WITH ID  : " + iV.getId());
 			Optional<List<InvoiceLines>> lines = invoiceLinesService.findAllByInvoiceId(iV.getId());
 
 			invoiceDetails.add(new InvoiceCalculationResponse(iV,
