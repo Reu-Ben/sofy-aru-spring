@@ -18,7 +18,7 @@ public class ProjectCostDetailsResponse {
 
 	private String paymentType;
 
-	private String hoursBudget;
+	private Integer hoursBudget;
 
 	private List<ProjectTeamMembersResponse> member;
 
@@ -28,7 +28,9 @@ public class ProjectCostDetailsResponse {
 
 	private Float total;
 
-	private String rate;
+	private Float rate;
+
+	private Float due;
 
 	public ProjectCostDetailsResponse(ProjectDTO pDTO, List<TeamMemberDTO> team,
 			List<InvoiceCalculationResponse> invoiced) {
@@ -43,6 +45,29 @@ public class ProjectCostDetailsResponse {
 			this.member = team.stream().map(t -> new ProjectTeamMembersResponse(t)).collect(Collectors.toList());
 		}
 		alreadyInvoiced = invoiced;
+		due = this.getDue(pDTO);
+	}
+
+	private Float getDue(ProjectDTO p) {
+
+		if (p.getChargeType() == ProjectChargeTypeEnum.FORFAIT_PROGETTO) {
+			return p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
+		}
+		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_COLLABORARORE) {
+			return p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
+		}
+		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_DI_PROGETTO) {
+			return p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
+		}
+		return null;
+	}
+
+	private Float getTotalOfInvoice(List<InvoiceCalculationResponse> invoiced) {
+		Float sum = 0F;
+		for (InvoiceCalculationResponse invoice : invoiced) {
+			sum += invoice.getSum();
+		}
+		return sum;
 	}
 
 }

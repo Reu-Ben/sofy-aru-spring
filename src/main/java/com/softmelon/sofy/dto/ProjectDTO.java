@@ -30,7 +30,7 @@ public class ProjectDTO extends AuditDTO {
 
 	private Date predictedInvoiceDate;
 
-	private String hoursBudget;
+	private Integer hoursBudget;
 
 	private UserDTO projectManager;
 
@@ -38,7 +38,7 @@ public class ProjectDTO extends AuditDTO {
 
 	private String notes;
 
-	private String rate;
+	private Float rate;
 
 	private List<Long> refreeProjectIds;
 

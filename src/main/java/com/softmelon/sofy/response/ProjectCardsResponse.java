@@ -45,7 +45,7 @@ public class ProjectCardsResponse {
 		this.ownerName = ownerName;
 		projectName = project.getName();
 		isActive = project.getIsActive();
-		ammount = project.getRate();
+		ammount = project.getRate().toString();
 		invoiceDueDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 11);
 		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();

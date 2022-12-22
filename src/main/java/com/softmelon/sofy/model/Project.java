@@ -41,14 +41,14 @@ public class Project extends AuditModel {
 
 	private Date predictedInvoiceDate;
 
-	private String hoursBudget;
+	private Integer hoursBudget;
 
 	@ManyToOne
 	private User projectManager;
 
 	private String notes;
 
-	private String rate;
+	private Float rate;
 
 	@ElementCollection
 	private List<Long> refreeProjectIds = new ArrayList<>();
