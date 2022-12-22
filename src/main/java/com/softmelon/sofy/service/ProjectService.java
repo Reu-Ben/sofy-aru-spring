@@ -17,6 +17,7 @@ import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
+import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
@@ -164,6 +165,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			});
 		}
 
+		teamMemberService.updateProjectTeam(request.getCreateProjectTeamMembersRequestV1s(), saved);
+
 		return saved;
 	}
 
@@ -266,14 +269,16 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		});
 		PersonDTO person = null;
 		CompanyDTO company = null;
+		List<TeamMemberDTO> team = teamMemberService.findAllByProjectId(id);
+
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
 			person = personService.findByProjectId(id);
 			return new ReadProjectResponse(project, person, thirdParties, relatedProjects, candidatedProjects,
-					timeLines);
+					timeLines, team);
 		} else if (project.getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
 			company = companyService.findByProjectId(id);
 			return new ReadProjectResponse(project, company, thirdParties, relatedProjects, candidatedProjects,
-					timeLines);
+					timeLines, team);
 		}
 		return null;
 	}

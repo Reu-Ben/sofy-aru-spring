@@ -122,5 +122,4 @@ public class ProjectController {
 	public ResponseEntity<?> getComplesiveProjectDetails(@PathVariable("projectId") Long projectId) {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCost(projectId));
 	}
-
 }

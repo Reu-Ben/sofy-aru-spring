@@ -9,6 +9,7 @@ import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
+import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 
@@ -59,9 +60,11 @@ public class ReadProjectResponse {
 
 	private List<ReadProjectTimeLineResponse> timeLines = new ArrayList<>();
 
+	private List<ReadProjectTeamMembersResponseV1> teams;
+
 	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
-			List<ProjectTimeLineDTO> timeLines) {
+			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams) {
 		startDate = project.getStartDate().toString().substring(0, 10);
 		this.companyId.add(new CompanyListResponse(companyDTO));
 		endDate = project.getEndDate().toString().substring(0, 10);
@@ -81,12 +84,13 @@ public class ReadProjectResponse {
 		ownerType = "COMPANY";
 		this.relatedProjects = relatedProjects;
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());
+		this.teams = teams.stream().map(t -> new ReadProjectTeamMembersResponseV1(t)).collect(Collectors.toList());
 
 	}
 
 	public ReadProjectResponse(ProjectDTO project, PersonDTO person, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
-			List<ProjectTimeLineDTO> timeLines) {
+			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams) {
 
 		this.privates.add(new PersonNameResponse(person));
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
@@ -107,6 +111,7 @@ public class ReadProjectResponse {
 		predictedInvoiceDate = project.getPredictedInvoiceDate().toString().substring(0, 10);
 		this.relatedProjects = relatedProjects;
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());
+		this.teams = teams.stream().map(t -> new ReadProjectTeamMembersResponseV1(t)).collect(Collectors.toList());
 
 	}
 }
