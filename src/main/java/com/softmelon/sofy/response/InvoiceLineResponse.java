@@ -13,17 +13,17 @@ public class InvoiceLineResponse {
 
 	private String discount;
 
-	private String cost;
+	private Float cost;
 
 	private String discountType;
 
 	private Long projectId;
-	
+
 	private Long invoiceId;
 
 	public InvoiceLineResponse(InvoiceLinesDTO dto) {
 		id = dto.getId();
-		invoiceId= dto.getInvoice().getId();
+		invoiceId = dto.getInvoice().getId();
 		info = dto.getInfo();
 		projectId = dto.getInvoice().getProject().getId();
 		discount = dto.getDiscount();

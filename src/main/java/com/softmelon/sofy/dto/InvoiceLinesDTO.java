@@ -21,7 +21,7 @@ public class InvoiceLinesDTO extends AuditDTO {
 
 	private String discount;
 
-	private String cost;
+	private Float cost;
 
 	private String discountType;
 

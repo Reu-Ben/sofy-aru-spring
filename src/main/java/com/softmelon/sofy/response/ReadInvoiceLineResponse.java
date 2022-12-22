@@ -18,7 +18,7 @@ public class ReadInvoiceLineResponse {
 
 	private String discountType;
 
-	private String cost;
+	private Float cost;
 
 	private List<Long> timeLineIds;
 

@@ -34,7 +34,7 @@ public class InvoiceLines extends AuditModel {
 
 	private String discount;
 
-	private String cost;
+	private Float cost;
 
 	@OneToMany
 	private List<ProjectTimeLine> timeLine;

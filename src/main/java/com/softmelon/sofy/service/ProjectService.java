@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,13 +23,19 @@ import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.generics.service.PublicService;
+import com.softmelon.sofy.mapper.InvoiceLinesMapper;
+import com.softmelon.sofy.mapper.InvoiceMapper;
 import com.softmelon.sofy.mapper.ProjectTimeLineMapper;
 import com.softmelon.sofy.model.CandidationStateHistoryDTO;
+import com.softmelon.sofy.model.InvoiceLines;
 import com.softmelon.sofy.model.Project;
+import com.softmelon.sofy.repository.InvoiceLinesRepository;
+import com.softmelon.sofy.repository.InvoiceRepository;
 import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.repository.ProjectTimeLineRepository;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
+import com.softmelon.sofy.response.InvoiceCalculationResponse;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
@@ -71,7 +78,19 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	private ProjectTimeLineMapper lineMapper;
 
 	@Autowired
+	private InvoiceLinesRepository invoiceLinesService;
+
+	@Autowired
+	private InvoiceLinesMapper invoiceLinesMapper;
+
+	@Autowired
 	private FileService fileService;
+
+	@Autowired
+	private InvoiceRepository invoiceRepository;
+
+	@Autowired
+	private InvoiceMapper invoiceMapper;
 
 	@Autowired
 	private TeamMemberService teamMemberService;
@@ -408,9 +427,21 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	public ProjectCostDetailsResponse getProjectCost(Long id) {
+		List<InvoiceCalculationResponse> invoiceDetails = new ArrayList<>();
 
 		ProjectDTO dto = super.read(id);
-		return new ProjectCostDetailsResponse(dto);
+		List<TeamMemberDTO> teams = teamMemberService.findAllByProjectId(id);
+
+		invoiceMapper.toDTO(invoiceRepository.findAllByProjectId(id)).forEach(iV -> {
+
+			System.out.println("INVOICE WITH ID  : " + iV.getId());
+			Optional<List<InvoiceLines>> lines = invoiceLinesService.findAllByInvoiceId(iV.getId());
+
+			invoiceDetails.add(new InvoiceCalculationResponse(iV,
+					lines.isPresent() ? invoiceLinesMapper.toDTO(lines.get()) : null));
+		});
+
+		return new ProjectCostDetailsResponse(dto, teams, invoiceDetails);
 	}
 
 }

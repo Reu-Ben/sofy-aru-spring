@@ -15,8 +15,7 @@ public class CreateInvoiceLineRequest {
 
 	private String discountType;
 
-	private String cost;
+	private Float cost;
 
 	private List<Long> timeLineIds;
 }
- 
