@@ -410,8 +410,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public ProjectCostDetailsResponse getProjectCost(Long id) {
 
 		ProjectDTO dto = super.read(id);
-
-		return null;
+		return new ProjectCostDetailsResponse(dto);
 	}
 
 }
