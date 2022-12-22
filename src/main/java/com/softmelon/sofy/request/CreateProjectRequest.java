@@ -27,7 +27,7 @@ public class CreateProjectRequest {
 
 	private Date endDate;
 
-	private String hourBudget;
+	private Integer hourBudget;
 
 	private Long projectManagerId;
 
@@ -35,7 +35,7 @@ public class CreateProjectRequest {
 
 	private Date predictedInvoiceDate;
 
-	private String tariff;
+	private Float tariff;
 
 	private List<Long> projectReferees;
 

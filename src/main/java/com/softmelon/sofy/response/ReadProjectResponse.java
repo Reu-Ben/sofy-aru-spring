@@ -26,7 +26,7 @@ public class ReadProjectResponse {
 
 	private String endDate;
 
-	private String hourBudget;
+	private Integer hourBudget;
 
 	private String notes;
 
@@ -50,7 +50,7 @@ public class ReadProjectResponse {
 
 	private List<CompanyListResponse> companyId = new ArrayList<>();
 
-	private String rate;
+	private Float rate;
 
 	private ProjectChargeTypeEnum chargeType;
 
@@ -112,6 +112,5 @@ public class ReadProjectResponse {
 		this.relatedProjects = relatedProjects;
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());
 		this.teams = teams.stream().map(t -> new ReadProjectTeamMembersResponseV1(t)).collect(Collectors.toList());
-
 	}
 }
