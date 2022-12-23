@@ -30,7 +30,7 @@ public class ProjectCostDetailsResponse {
 
 	private Float rate;
 
-	private Float due;
+	private String due;
 
 	public ProjectCostDetailsResponse(ProjectDTO pDTO, List<TeamMemberDTO> team,
 			List<InvoiceCalculationResponse> invoiced) {
@@ -40,7 +40,7 @@ public class ProjectCostDetailsResponse {
 		this.paymentType = pDTO.getChargeType().name().toString();
 		this.hoursBudget = pDTO.getHoursBudget();
 		this.rate = pDTO.getRate();
-		if (pDTO.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_COLLABORARORE && !team.isEmpty()) {
+		if (!team.isEmpty()) {
 			this.teamMembers = true;
 			this.member = team.stream().map(t -> new ProjectTeamMembersResponse(t)).collect(Collectors.toList());
 		}
@@ -48,16 +48,17 @@ public class ProjectCostDetailsResponse {
 		due = this.getDue(pDTO);
 	}
 
-	private Float getDue(ProjectDTO p) {
+	private String getDue(ProjectDTO p) {
 
 		if (p.getChargeType() == ProjectChargeTypeEnum.FORFAIT_PROGETTO) {
-			return p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
+			return String.valueOf(p.getRate() - this.getTotalOfInvoice(alreadyInvoiced));
 		}
+
 		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_COLLABORARORE) {
-			return p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
+			return "N/A"; // p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
 		}
 		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_DI_PROGETTO) {
-			return p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
+			return "N/A"; // p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
 		}
 		return null;
 	}
