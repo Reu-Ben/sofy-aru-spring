@@ -12,4 +12,5 @@ public interface TeamMemberRepository extends GenericRepository<TeamMember> {
 
 	List<TeamMember> findAllByProjectId(Long id);
 
+	TeamMember findByMemberIdAndProjectId(Long memberId, Long project);
 }

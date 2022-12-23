@@ -1,6 +1,7 @@
 package com.softmelon.sofy.response;
 
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
+import com.softmelon.sofy.dto.TeamMemberDTO;
 
 import lombok.Data;
 
@@ -14,10 +15,12 @@ public class TimeLineCardsResponse {
 	private String activityType;
 
 	private String candidate;
-	
+
 	private Long candidateId;
 
 	private String collaborator;
+
+	private String collaboratorCost;
 
 	private String date;
 
@@ -27,9 +30,12 @@ public class TimeLineCardsResponse {
 
 	private String details;
 
-	public TimeLineCardsResponse(ProjectTimeLineDTO dto) {
+	public TimeLineCardsResponse(ProjectTimeLineDTO dto, TeamMemberDTO teamMember) {
 		id = dto.getId();
 		project = new ListOfProjectsResponse(dto.getProject());
+		if (teamMember != null) {
+			collaboratorCost = teamMember.getCost();
+		}
 		candidateId = dto.getCandidate().getId();
 		candidate = dto.getCandidate().getName() + " " + dto.getCandidate().getSurname();
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();

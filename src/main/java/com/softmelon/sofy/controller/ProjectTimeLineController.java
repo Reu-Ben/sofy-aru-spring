@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.softmelon.sofy.request.CreateProjectTimeLineRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.ProjectTimelineService;
+import com.softmelon.sofy.service.TeamMemberService;
 
 @RestController
 @CrossOrigin("*")
@@ -24,6 +25,14 @@ public class ProjectTimeLineController {
 
 	@Autowired
 	private ProjectTimelineService projectTimelineService;
+
+	@Autowired
+	private TeamMemberService memberService;
+
+	@GetMapping("/t/{mId}/{cId}")
+	public ResponseEntity<?> getCo(@PathVariable("mId") Long mId, @PathVariable("cId") Long cId) {
+		return ResponseEntity.status(HttpStatus.OK).body(memberService.findByMemberIdAndProjectId(mId, cId));
+	}
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createProjectTimeLine(@RequestBody CreateProjectTimeLineRequest request) {

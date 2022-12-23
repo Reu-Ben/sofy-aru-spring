@@ -31,6 +31,7 @@ public class ReadInvoiceLineResponse {
 		discountType = dto.getDiscountType();
 		cost = dto.getCost();
 		timeLineIds = dto.getTimeLine().stream().map(t -> t.getId()).collect(Collectors.toList());
-		timeLines = dto.getTimeLine().stream().map(t -> new TimeLineCardsResponse(t)).collect(Collectors.toList());
+		timeLines = dto.getTimeLine().stream().map(t -> new TimeLineCardsResponse(t, null))
+				.collect(Collectors.toList());
 	}
 }

@@ -50,4 +50,9 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 	public List<TeamMemberDTO> findAllByProjectId(Long id) {
 		return super.mapper.toDTO(((TeamMemberRepository) repository).findAllByProjectId(id));
 	}
+
+	public TeamMemberDTO findByMemberIdAndProjectId(Long memberId, Long projectId) {
+		return super.mapper.toDTO(((TeamMemberRepository) repository).findByMemberIdAndProjectId(memberId, projectId));
+	}
+
 }

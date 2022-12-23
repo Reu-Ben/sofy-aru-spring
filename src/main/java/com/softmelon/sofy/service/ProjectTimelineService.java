@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -9,6 +10,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
+import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.ProjectTimeLine;
 import com.softmelon.sofy.repository.ProjectTimeLineRepository;
@@ -27,6 +29,9 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 	@Autowired
 	private ProjectService projectService;
+
+	@Autowired
+	private TeamMemberService memberService;
 
 	@Autowired
 	private UserService userService;
@@ -51,7 +56,8 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	}
 
 	public List<TimeLineCardsResponse> getCards() {
-		return super.findAll().stream().map(tLine -> new TimeLineCardsResponse(tLine)).collect(Collectors.toList());
+		return super.findAll().stream().map(tLine -> new TimeLineCardsResponse(tLine, null))
+				.collect(Collectors.toList());
 	}
 
 	public void updateTimeLine(Long id, CreateProjectTimeLineRequest request) {
@@ -72,9 +78,23 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	}
 
 	public List<TimeLineCardsResponse> findAllNonInvoicedByProjectId(Long projectId) {
-		return ((ProjectTimeLineRepository) repository).findAllByProjectId(projectId).stream()
-				.filter(tline -> !tline.getInvoiced())
-				.map(tLine -> new TimeLineCardsResponse(super.mapper.toDTO(tLine))).collect(Collectors.toList());
+
+		List<TimeLineCardsResponse> response = new ArrayList<>();
+
+		((ProjectTimeLineRepository) repository).findAllByProjectId(projectId).forEach(tL -> {
+			if (!tL.getInvoiced()) {
+
+				Long memberId = tL.getCollaborator().getId();
+
+				System.out.println("MEMBER ID : " + memberId + " project Id : " + projectId);
+
+				TeamMemberDTO tMember = memberService.findByMemberIdAndProjectId(memberId, projectId);
+
+				response.add(new TimeLineCardsResponse(super.mapper.toDTO(tL), tMember));
+			}
+		});
+		return response;
+
 	}
 
 }
