@@ -11,9 +11,19 @@ public class PersonNameResponse {
 
 	private String fullName;
 
+	private String giftAddress;
+	
+	private String phone;
+	
+	private String dob;
+
 	public PersonNameResponse(PersonDTO person) {
 		id = person.getId();
 		fullName = person.getName() + " " + person.getSurname();
+		giftAddress = person.getGiftAddress();
+		dob = person.getDateOfBirth().toString().substring(0,10);
+		phone = person.getPrivatePhoneNumber();
+
 	}
 
 }
