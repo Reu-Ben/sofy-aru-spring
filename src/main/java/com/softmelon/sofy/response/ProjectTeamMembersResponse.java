@@ -20,6 +20,7 @@ public class ProjectTeamMembersResponse {
 	}
 
 	public ProjectTeamMembersResponse(TeamMemberDTO dto) {
+		id = dto.getMember().getId();
 		fullName = dto.getMember().getName() + " " + dto.getMember().getSurname();
 		cost = dto.getCost();
 	}

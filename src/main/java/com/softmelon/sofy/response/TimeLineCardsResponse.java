@@ -18,6 +18,8 @@ public class TimeLineCardsResponse {
 
 	private Long candidateId;
 
+	private Long collaboratorId;
+
 	private String collaborator;
 
 	private String collaboratorCost;
@@ -39,6 +41,7 @@ public class TimeLineCardsResponse {
 		candidateId = dto.getCandidate().getId();
 		candidate = dto.getCandidate().getName() + " " + dto.getCandidate().getSurname();
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
+		collaboratorId = dto.getCollaborator().getId();
 		date = dto.getDate().toString().substring(0, 10);
 		details = dto.getDetails();
 		time = dto.getHours() + "H" + dto.getMins() + "MINS";
