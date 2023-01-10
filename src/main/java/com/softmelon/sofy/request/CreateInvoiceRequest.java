@@ -11,6 +11,10 @@ public class CreateInvoiceRequest {
 
 	private Long docTypeId;
 
+	private Float discount;
+
+	private String discountType;
+
 	private Long paymentTermsId;
 
 	private Date documentDate;

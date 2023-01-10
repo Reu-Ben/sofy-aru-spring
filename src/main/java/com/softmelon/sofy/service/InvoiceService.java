@@ -36,6 +36,8 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 				+ super.findAll().size();
 
 		final InvoiceDTO invoice = new InvoiceDTO();
+		invoice.setDiscountType(req.getDiscountType());
+		invoice.setDiscount(req.getDiscount());
 		invoice.setClientReferee(req.getClientReferee());
 		invoice.setDocumentDate(req.getDocumentDate());
 		invoice.setFooterNotes(req.getFooterNotes());
@@ -66,6 +68,8 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setPaymentDate(req.getPaymentDate());
 		invoice.setIsPaid(req.getIsPaid());
 		invoice.setInternalNotes(req.getIntermediateClient());
+		invoice.setDiscountType(req.getDiscountType());
+		invoice.setDiscount(req.getDiscount());
 		invoice.setIva7_percent(req.getIva7_percent());
 		invoice.setIntermediateClient(req.getIntermediateClient());
 		invoice.setObject(req.getObject());

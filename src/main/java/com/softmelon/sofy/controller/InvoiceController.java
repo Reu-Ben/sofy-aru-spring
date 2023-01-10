@@ -49,6 +49,7 @@ public class InvoiceController {
 
 	@GetMapping("/{id}")
 	public ResponseEntity<?> read(@PathVariable("id") Long id) {
+		System.out.println("IM BEING CALLED");
 		List<InvoiceLineResponse> lines = invoiceLinesService.findAllByInvoiceId(id).stream()
 				.map(i -> new InvoiceLineResponse(i)).collect(Collectors.toList());
 		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.getInvoiceById(id, lines));

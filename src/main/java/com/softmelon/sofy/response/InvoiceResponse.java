@@ -34,6 +34,10 @@ public class InvoiceResponse {
 
 	private String footerNotes;
 
+	private String discountType;
+
+	private String discount;
+
 	private String internalNotes;
 
 	private List<InvoiceLineResponse> lines;
@@ -54,5 +58,7 @@ public class InvoiceResponse {
 		isPaid = dto.getIsPaid();
 		footerNotes = dto.getFooterNotes();
 		internalNotes = dto.getInternalNotes();
+		discountType = dto.getDiscountType();
+		discount = dto.getDiscount().toString();
 	}
 }

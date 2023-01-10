@@ -30,10 +30,6 @@ public class InvoiceLines extends AuditModel {
 
 	private String info;
 
-	private String discountType;
-
-	private String discount;
-
 	private Float cost;
 
 	@OneToMany

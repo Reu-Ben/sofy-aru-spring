@@ -19,11 +19,7 @@ public class InvoiceLinesDTO extends AuditDTO {
 
 	private String info;
 
-	private String discount;
-
 	private Float cost;
-
-	private String discountType;
 
 	private List<ProjectTimeLineDTO> timeLine;
 }

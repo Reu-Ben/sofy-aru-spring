@@ -27,6 +27,10 @@ public class Invoice extends AuditModel {
 	@OneToOne
 	private DocumentType docType;
 
+	private String discountType;
+
+	private String discount;
+
 	private String UId;
 
 	@OneToOne

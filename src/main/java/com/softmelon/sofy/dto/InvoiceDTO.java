@@ -19,6 +19,10 @@ public class InvoiceDTO extends AuditDTO {
 
 	private PaymentTermsDTO paymentTerms;
 
+	private String discountType;
+
+	private Float discount;
+
 	private Date documentDate;
 
 	private Date expiryDate;
