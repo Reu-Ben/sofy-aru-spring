@@ -1,5 +1,7 @@
 package com.softmelon.sofy.service;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,6 +29,12 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 	private DocumentTypeService documentTypeService;
 
 	public void save(CreateInvoiceRequest req) {
+
+		Date date = new Date();
+		SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yy");
+		String uId = formatter.format(date).split("/")[2] + formatter.format(date).split("/")[1] + "-"
+				+ super.findAll().size();
+
 		final InvoiceDTO invoice = new InvoiceDTO();
 		invoice.setClientReferee(req.getClientReferee());
 		invoice.setDocumentDate(req.getDocumentDate());
@@ -35,6 +43,7 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setPaymentTerms(paymentTermsService.read(req.getPaymentTermsId()));
 		invoice.setDocType(documentTypeService.read(req.getDocTypeId()));
 		invoice.setProject(projectService.read(req.getProjectId()));
+		invoice.setUId(uId);
 		invoice.setPaymentDate(req.getPaymentDate());
 		invoice.setIsPaid(req.getIsPaid());
 		invoice.setInternalNotes(req.getIntermediateClient());

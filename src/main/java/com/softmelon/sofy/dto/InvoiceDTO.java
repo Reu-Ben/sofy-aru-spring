@@ -13,6 +13,8 @@ public class InvoiceDTO extends AuditDTO {
 
 	private ProjectDTO project;
 
+	private String UId;
+
 	private DocumentTypeDTO docType;
 
 	private PaymentTermsDTO paymentTerms;

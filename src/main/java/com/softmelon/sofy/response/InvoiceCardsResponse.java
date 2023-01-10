@@ -8,7 +8,7 @@ import lombok.Data;
 public class InvoiceCardsResponse {
 
 	private Long id;
-	
+
 	private String projectName;
 
 	private String docType;
@@ -20,6 +20,8 @@ public class InvoiceCardsResponse {
 	private String expiryDate;
 
 	private String paymentDate;
+
+	private String uniqueId;
 
 	private String object;
 
@@ -34,7 +36,7 @@ public class InvoiceCardsResponse {
 	private String footerNotes;
 
 	private Long projectId;
-	
+
 	private String internalNotes;
 
 	public InvoiceCardsResponse(InvoiceDTO dto) {
@@ -47,6 +49,7 @@ public class InvoiceCardsResponse {
 		expiryDate = dto.getExpiryDate().toGMTString().substring(0, 10);
 		paymentDate = dto.getPaymentDate().toGMTString().substring(0, 10);
 		object = dto.getObject();
+		uniqueId = dto.getUId();
 		iva7_percent = dto.getIva7_percent();
 		clientReferee = dto.getClientReferee();
 		intermediateClient = dto.getIntermediateClient();

@@ -38,8 +38,11 @@ public class TimeLineCardsResponse {
 		if (teamMember != null) {
 			collaboratorCost = teamMember.getCost();
 		}
-		candidateId = dto.getCandidate().getId();
-		candidate = dto.getCandidate().getName() + " " + dto.getCandidate().getSurname();
+		if (dto.getCandidate() != null) {
+			candidateId = dto.getCandidate().getId();
+			candidate = dto.getCandidate().getName() + " " + dto.getCandidate().getSurname();
+
+		}
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
 		collaboratorId = dto.getCollaborator().getId();
 		date = dto.getDate().toString().substring(0, 10);
