@@ -43,9 +43,12 @@ public class InvoiceResponse {
 	private String internalNotes;
 
 	private List<InvoiceLineResponse> lines;
+	
+	private Long id;
 
 	public InvoiceResponse(InvoiceDTO dto, List<InvoiceLineResponse> lines) {
 
+		id = dto.getId();
 		projectId = Arrays.asList(new ListOfProjectsResponse(dto.getProject()));
 		docTypeId = Arrays.asList(new DocumentTypeResponse(dto.getDocType()));
 		paymentTermsId = Arrays.asList(new PaymentTermsResponse(dto.getPaymentTerms()));
