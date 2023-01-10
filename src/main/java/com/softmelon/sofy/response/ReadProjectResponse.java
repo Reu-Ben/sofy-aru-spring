@@ -62,9 +62,11 @@ public class ReadProjectResponse {
 
 	private List<ReadProjectTeamMembersResponseV1> teams;
 
+	private List<InvoiceResponse> invoices;
+
 	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
-			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams) {
+			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams, List<InvoiceResponse> invoices) {
 		startDate = project.getStartDate().toString().substring(0, 10);
 		this.companyId.add(new CompanyListResponse(companyDTO));
 		endDate = project.getEndDate().toString().substring(0, 10);
@@ -85,12 +87,12 @@ public class ReadProjectResponse {
 		this.relatedProjects = relatedProjects;
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());
 		this.teams = teams.stream().map(t -> new ReadProjectTeamMembersResponseV1(t)).collect(Collectors.toList());
-
+		this.invoices = invoices;
 	}
 
 	public ReadProjectResponse(ProjectDTO project, PersonDTO person, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
-			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams) {
+			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams, List<InvoiceResponse> invoices) {
 
 		this.privates.add(new PersonNameResponse(person));
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
@@ -112,5 +114,6 @@ public class ReadProjectResponse {
 		this.relatedProjects = relatedProjects;
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());
 		this.teams = teams.stream().map(t -> new ReadProjectTeamMembersResponseV1(t)).collect(Collectors.toList());
+		this.invoices = invoices;
 	}
 }

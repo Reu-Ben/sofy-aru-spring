@@ -15,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.softmelon.sofy.dto.CandidatedProjectsDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
+import com.softmelon.sofy.dto.InvoiceLinesDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
@@ -36,6 +37,8 @@ import com.softmelon.sofy.repository.ProjectTimeLineRepository;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
 import com.softmelon.sofy.response.InvoiceCalculationResponse;
+import com.softmelon.sofy.response.InvoiceLineResponse;
+import com.softmelon.sofy.response.InvoiceResponse;
 import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
@@ -275,6 +278,18 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		}
 	}
 
+	private List<InvoiceLineResponse> mapAllInvoiceLinesByInvoiceId(Long id) {
+		List<InvoiceLineResponse> toRet = new ArrayList<>();
+
+		Optional<List<InvoiceLines>> dto = this.invoiceLinesService.findAllByInvoiceId(id);
+		if (dto.isPresent()) {
+			for (InvoiceLines line : dto.get()) {
+				toRet.add(new InvoiceLineResponse(this.invoiceLinesMapper.toDTO(line)));
+			}
+		}
+		return toRet;
+	}
+
 	public ReadProjectResponse findByProjectId(Long id) {
 
 		ProjectDTO project = super.read(id);
@@ -289,15 +304,19 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		PersonDTO person = null;
 		CompanyDTO company = null;
 		List<TeamMemberDTO> team = teamMemberService.findAllByProjectId(id);
+		List<InvoiceResponse> invoices = this.invoiceRepository.findAllByProjectId(id).stream()
+				.map(invoice -> new InvoiceResponse(this.invoiceMapper.toDTO(invoice),
+						mapAllInvoiceLinesByInvoiceId(invoice.getId())))
+				.collect(Collectors.toList());
 
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
 			person = personService.findByProjectId(id);
 			return new ReadProjectResponse(project, person, thirdParties, relatedProjects, candidatedProjects,
-					timeLines, team);
+					timeLines, team, invoices);
 		} else if (project.getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
 			company = companyService.findByProjectId(id);
 			return new ReadProjectResponse(project, company, thirdParties, relatedProjects, candidatedProjects,
-					timeLines, team);
+					timeLines, team, invoices);
 		}
 		return null;
 	}
