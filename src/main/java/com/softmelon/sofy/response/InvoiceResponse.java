@@ -34,9 +34,11 @@ public class InvoiceResponse {
 
 	private String footerNotes;
 
-	private String discountType;
+	private String uId;
 
-	private String discount;
+	private String dType;
+
+	private String discountValue;
 
 	private String internalNotes;
 
@@ -51,6 +53,7 @@ public class InvoiceResponse {
 		expiryDate = dto.getExpiryDate().toString().substring(0, 10);
 		paymentDate = dto.getPaymentDate().toString().substring(0, 10);
 		this.lines = lines;
+		uId = dto.getUId();
 		object = dto.getObject();
 		iva7_percent = dto.getIva7_percent();
 		clientReferee = dto.getClientReferee();
@@ -58,7 +61,13 @@ public class InvoiceResponse {
 		isPaid = dto.getIsPaid();
 		footerNotes = dto.getFooterNotes();
 		internalNotes = dto.getInternalNotes();
-		discountType = dto.getDiscountType();
-		discount = dto.getDiscount().toString();
+		if (dto.getDiscountType() != null) {
+			dType = dto.getDiscountType();
+
+		}
+		if (dto.getDiscount() != null) {
+			discountValue = dto.getDiscount().toString();
+
+		}
 	}
 }

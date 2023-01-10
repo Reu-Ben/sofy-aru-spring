@@ -26,8 +26,12 @@ public class InvoiceLineResponse {
 		id = dto.getId();
 		invoiceId = dto.getInvoice().getId();
 		info = dto.getInfo();
-		discountType = dto.getInvoice().getDiscountType();
-		discount = dto.getInvoice().getDiscount().toString();
+		if (dto.getInvoice().getDiscount() != null) {
+			discount = dto.getInvoice().getDiscount().toString();
+		}
+		if (dto.getInvoice().getDiscountType() != null) {
+			discountType = dto.getInvoice().getDiscountType();
+		}
 		projectId = dto.getInvoice().getProject().getId();
 		cost = dto.getCost();
 	}
