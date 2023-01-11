@@ -41,7 +41,7 @@ public class Schedule {
 			String composition = "Hello, " + person.getName() + " " + person.getSurname()
 					+ "Is celebrating birthday on : " + person.getDateOfBirth();
 
-			mailServiceV2.sendEMailWithAuthentication(mailTo, composition, "Birthday Alert");
+			//mailServiceV2.sendEMailWithAuthentication(mailTo, composition, "Birthday Alert");
 		}
 
 	}

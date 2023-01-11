@@ -43,7 +43,7 @@ public class InvoiceResponse {
 	private String internalNotes;
 
 	private List<InvoiceLineResponse> lines;
-	
+
 	private Long id;
 
 	public InvoiceResponse(InvoiceDTO dto, List<InvoiceLineResponse> lines) {

@@ -16,11 +16,14 @@ public class InvoiceCalculationResponse {
 
 	private Float sum;
 
+	private Boolean paid;
+
 	public InvoiceCalculationResponse(InvoiceDTO dto, List<InvoiceLinesDTO> lines) {
 
 		type = dto.getDocType().getType();
 		date = dto.getPaymentDate().toString().substring(0, 10);
 		sum = sumCalculator(lines);
+		paid = dto.getIsPaid();
 	}
 
 	private Float sumCalculator(List<InvoiceLinesDTO> lines) {
