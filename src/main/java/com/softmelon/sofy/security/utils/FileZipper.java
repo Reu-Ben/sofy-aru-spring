@@ -14,9 +14,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class FileZipper {
 
-	static List<String> filesListInDir = new ArrayList<String>();
+	private List<String> filesListInDir;
 
 	public void zipDirectory(File dir, String zipDirName) {
+		filesListInDir = new ArrayList<String>();
 		try {
 			populateFilesList(dir);
 			// now zip files one by one
