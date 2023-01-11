@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreateInvoiceRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.response.FileDetails;
 import com.softmelon.sofy.response.InvoiceLineResponse;
 import com.softmelon.sofy.service.InvoiceLinesService;
 import com.softmelon.sofy.service.InvoiceService;
@@ -64,7 +65,7 @@ public class InvoiceController {
 
 	@GetMapping("/word/{id}")
 	public ResponseEntity<?> downloadWord(@PathVariable("id") Long id) throws IOException {
-		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.generateInvoiceDoc(id));
+		return ResponseEntity.status(HttpStatus.OK).body(new FileDetails(invoiceService.generateInvoiceDoc(id)));
 	}
 
 }

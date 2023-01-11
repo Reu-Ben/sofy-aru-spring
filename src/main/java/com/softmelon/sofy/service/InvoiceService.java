@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -99,7 +100,7 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		return new InvoiceResponse(super.read(id), lines);
 	}
 
-	public String generateInvoiceDoc(Long id) throws IOException {
+	public File generateInvoiceDoc(Long id) throws IOException {
 		InvoiceDocResponse response = null;
 		InvoiceDTO dto = super.read(id);
 		if (dto.getProject().getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
@@ -110,6 +111,6 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 			PersonDTO person = personService.findByProjectId(id);
 			response = new InvoiceDocResponse(dto, person);
 		}
-		return invoiceDoc.getInvoice(response).getAbsolutePath();
+		return invoiceDoc.getInvoice(response);
 	}
 }
