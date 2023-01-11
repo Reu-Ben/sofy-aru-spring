@@ -46,6 +46,7 @@ import com.softmelon.sofy.response.ProjectCostDetailsResponse;
 import com.softmelon.sofy.response.ReadProjectResponse;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
+import com.softmelon.sofy.staticEnum.SexEnum;
 
 @Service
 public class ProjectService extends PublicService<Project, ProjectDTO> {
@@ -204,6 +205,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		request.getProjectReferees().forEach(id -> {
 			projectReferees.add(super.read(id).getId());
 		});
+		project.setRefereeSex(request.getRefereeSex());
 		project.setIsActive(true);
 		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
 		project.setProjectId(generateProjectName());

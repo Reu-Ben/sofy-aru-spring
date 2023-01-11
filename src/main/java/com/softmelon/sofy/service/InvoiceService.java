@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -8,13 +9,17 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.InvoiceDTO;
+import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Invoice;
 import com.softmelon.sofy.request.CreateInvoiceRequest;
 import com.softmelon.sofy.response.InvoiceCardsResponse;
+import com.softmelon.sofy.response.InvoiceDocResponse;
 import com.softmelon.sofy.response.InvoiceLineResponse;
 import com.softmelon.sofy.response.InvoiceResponse;
+import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 
 @Service
 public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
@@ -23,10 +28,19 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 	private PaymentTermsService paymentTermsService;
 
 	@Autowired
+	private PersonService personService;
+
+	@Autowired
+	private CompanyService companyService;
+
+	@Autowired
 	private ProjectService projectService;
 
 	@Autowired
 	private DocumentTypeService documentTypeService;
+
+	@Autowired
+	private InvoiceGenerationService invoiceDoc;
 
 	public void save(CreateInvoiceRequest req) {
 
@@ -83,5 +97,19 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 
 	public InvoiceResponse getInvoiceById(Long id, List<InvoiceLineResponse> lines) {
 		return new InvoiceResponse(super.read(id), lines);
+	}
+
+	public String generateInvoiceDoc(Long id) throws IOException {
+		InvoiceDocResponse response = null;
+		InvoiceDTO dto = super.read(id);
+		if (dto.getProject().getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
+			CompanyDTO company = companyService.findByProjectId(id);
+			response = new InvoiceDocResponse(dto, company);
+		}
+		if (dto.getProject().getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
+			PersonDTO person = personService.findByProjectId(id);
+			response = new InvoiceDocResponse(dto, person);
+		}
+		return invoiceDoc.getInvoice(response).getAbsolutePath();
 	}
 }

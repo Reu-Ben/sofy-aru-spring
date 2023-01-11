@@ -64,6 +64,8 @@ public class ReadProjectResponse {
 
 	private List<InvoiceResponse> invoices;
 
+	private String refereeSex;
+
 	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
 			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams, List<InvoiceResponse> invoices) {
@@ -88,6 +90,10 @@ public class ReadProjectResponse {
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());
 		this.teams = teams.stream().map(t -> new ReadProjectTeamMembersResponseV1(t)).collect(Collectors.toList());
 		this.invoices = invoices;
+		if (project.getRefereeSex() != null) {
+			this.refereeSex = project.getRefereeSex().toString();
+
+		}
 	}
 
 	public ReadProjectResponse(ProjectDTO project, PersonDTO person, List<ThirdPartyDTO> thirdParties,
@@ -115,5 +121,10 @@ public class ReadProjectResponse {
 		this.timeLines = timeLines.stream().map(c -> new ReadProjectTimeLineResponse(c)).collect(Collectors.toList());
 		this.teams = teams.stream().map(t -> new ReadProjectTeamMembersResponseV1(t)).collect(Collectors.toList());
 		this.invoices = invoices;
+		if (project.getRefereeSex() != null) {
+			this.refereeSex = project.getRefereeSex().toString();
+
+		}
+
 	}
 }

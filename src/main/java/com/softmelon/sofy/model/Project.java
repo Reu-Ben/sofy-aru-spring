@@ -16,6 +16,7 @@ import com.softmelon.sofy.domain.AuditModel;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
+import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -42,6 +43,8 @@ public class Project extends AuditModel {
 	private Date predictedInvoiceDate;
 
 	private Integer hoursBudget;
+
+	private SexEnum refereeSex;
 
 	@ManyToOne
 	private User projectManager;

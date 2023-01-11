@@ -8,6 +8,7 @@ import com.softmelon.sofy.domain.dto.AuditDTO;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
+import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -39,6 +40,8 @@ public class ProjectDTO extends AuditDTO {
 	private String notes;
 
 	private Float rate;
+	
+	private SexEnum refereeSex;
 
 	private List<Long> refreeProjectIds;
 

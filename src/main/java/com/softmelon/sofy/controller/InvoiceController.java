@@ -1,5 +1,6 @@
 package com.softmelon.sofy.controller;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -60,4 +61,10 @@ public class InvoiceController {
 		invoiceService.delete(id);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+
+	@GetMapping("/word/{id}")
+	public ResponseEntity<?> downloadWord(@PathVariable("id") Long id) throws IOException {
+		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.generateInvoiceDoc(id));
+	}
+
 }

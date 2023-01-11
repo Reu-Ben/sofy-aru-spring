@@ -7,6 +7,7 @@ import org.springframework.lang.Nullable;
 
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
+import com.softmelon.sofy.staticEnum.SexEnum;
 
 import lombok.Data;
 
@@ -37,6 +38,8 @@ public class CreateProjectRequest {
 
 	private Float tariff;
 
+	private SexEnum refereeSex;
+	
 	private List<Long> projectReferees;
 
 	private String invoiceReferee;

@@ -6,11 +6,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.FileSystems;
+import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.response.InvoiceDocResponse;
 import com.softmelon.sofy.security.utils.FileZipper;
 
 @Service
@@ -25,12 +27,6 @@ public class InvoiceGenerationService {
 	private InputStream getInvoiceTemplate() throws IOException {
 		return resourceLoader.getResource("classpath:invoice_template/document.xml").getInputStream();
 	}
-
-	/*
-	 * private Resource getElaborationDocument() throws IOException { return
-	 * resourceLoader.getResource("classpath:invoice_elaboration/word/document.xml")
-	 * ; }
-	 */
 
 	private String converDataOfInputStreamToString(InputStream stream) throws IOException {
 		String outPut = "";
@@ -49,20 +45,22 @@ public class InvoiceGenerationService {
 		return outPut;
 	}
 
-	public void overRideOldTemplateFile() throws IOException {
+	public File getInvoice(InvoiceDocResponse response) throws IOException {
 
 		String origionalFile = converDataOfInputStreamToString(getInvoiceTemplate());
 
-		copyStream(replaceFileContents(origionalFile));
+		return copyStream(replaceFileContents(origionalFile, response));
 	}
 
-	private String replaceFileContents(String content) {
-		return content.replaceAll("!!greeting!!", "Hello WOrld").replaceAll("!!invoice_referee!!", "Invoice Refereee")
-				.replaceAll("!!company!!", "Company").replaceAll("!!address!!", "address").replaceAll("!!cap!!", "cap")
-				.replaceAll("!!city!!", "city").replaceAll("!!document_date!!", "document_date");
+	private String replaceFileContents(String content, InvoiceDocResponse response) {
+		return content.replaceAll("!!greeting!!", response.getGreeting())
+				.replaceAll("!!invoice_referee!!", response.getInvoiceReferee())
+				.replaceAll("!!company!!", response.getSocieta()).replaceAll("!!address!!", response.getVia())
+				.replaceAll("!!cap!!", response.getCap()).replaceAll("!!city!!", response.getCita())
+				.replaceAll("!!document_date!!", response.getDocDate());
 	}
 
-	private void copyStream(String data) throws IOException {
+	private File copyStream(String data) throws IOException {
 
 		final String lineSeperator = FileSystems.getDefault().getSeparator();
 
@@ -77,12 +75,18 @@ public class InvoiceGenerationService {
 		writerObj.write(data);
 		writerObj.close();
 
-		createZip(directoryToZip, System.getProperty("user.dir") + lineSeperator + "invoice_elaboration_files"
-				+ lineSeperator + "output" + lineSeperator + "file.docx");
+		return createZip(directoryToZip, System.getProperty("user.dir") + lineSeperator + "invoice_elaboration_files"
+				+ lineSeperator + "output" + lineSeperator + "file" + genRandomNumbver() + ".docx");
 	}
 
-	private void createZip(String from, String to) {
+	private int genRandomNumbver() {
+		Random rand = new Random(1000);
+		return rand.nextInt();
+	}
+
+	private File createZip(String from, String to) {
 		fileZipper.zipDirectory(new File(from), to);
+		return new File(to);
 	}
 
 }
