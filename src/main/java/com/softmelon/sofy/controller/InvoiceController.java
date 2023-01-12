@@ -1,11 +1,18 @@
 package com.softmelon.sofy.controller;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +24,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreateInvoiceRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
-import com.softmelon.sofy.response.FileDetails;
 import com.softmelon.sofy.response.InvoiceLineResponse;
 import com.softmelon.sofy.service.InvoiceLinesService;
 import com.softmelon.sofy.service.InvoiceService;
@@ -65,7 +71,24 @@ public class InvoiceController {
 
 	@GetMapping("/word/{id}")
 	public ResponseEntity<?> downloadWord(@PathVariable("id") Long id) throws IOException {
-		return ResponseEntity.status(HttpStatus.OK).body(new FileDetails(invoiceService.generateInvoiceDoc(id)));
+
+		File file = invoiceService.generateInvoiceDoc(id);
+		Path path = Paths.get(file.getAbsolutePath());
+		ByteArrayResource resource = new ByteArrayResource(Files.readAllBytes(path));
+
+		return ResponseEntity.ok().headers(this.headers(file.getName())).contentLength(file.length())
+				.contentType(MediaType.parseMediaType("application/octet-stream")).body(resource);
+	}
+
+	private HttpHeaders headers(String name) {
+
+		HttpHeaders header = new HttpHeaders();
+		header.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + name);
+		header.add("Cache-Control", "no-cache, no-store, must-revalidate");
+		header.add("Pragma", "no-cache");
+		header.add("Expires", "0");
+		return header;
+
 	}
 
 }

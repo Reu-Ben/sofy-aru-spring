@@ -44,6 +44,8 @@ public class InvoiceResponse {
 
 	private List<InvoiceLineResponse> lines;
 
+	private String invoiceUniqueId;
+
 	private Long id;
 
 	public InvoiceResponse(InvoiceDTO dto, List<InvoiceLineResponse> lines) {
@@ -72,5 +74,6 @@ public class InvoiceResponse {
 			discountValue = dto.getDiscount().toString();
 
 		}
+		invoiceUniqueId = dto.getUId();
 	}
 }
