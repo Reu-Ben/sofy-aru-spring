@@ -53,22 +53,18 @@ public class InvoiceGenerationService {
 	}
 
 	private String replaceFileContents(String content, InvoiceDocResponse response) {
+
 		return content.replaceAll("!!greeting!!", response.getGreeting())
 				.replaceAll("!!invoice_referee!!", response.getInvoiceReferee())
-				.replaceAll("!!company!!", response.getSocieta())
-				.replaceAll("!!address!!", response.getVia())
-				.replaceAll("!!cap!!", response.getCap())
-				.replaceAll("!!city!!", response.getCita())
-				.replaceAll("!!document_date!!", response.getDocDate())
+				.replaceAll("!!address!!", response.getVia()).replaceAll("!!cap!!", response.getCap())
+				.replaceAll("!!city!!", response.getCita()).replaceAll("!!document_date!!", response.getDocDate())
 				.replaceAll("!!aru_referee!!", response.getAruReferee())
 				.replaceAll("!!project_number!!", response.getProject_number())
 				.replaceAll("!!team_members!!", response.getTeamMembers())
 				.replaceAll("!!greetings!!", response.getGreetings())
-				.replaceAll("!!payment_terms!!", response.getTerminePagamentoFattura());
+				.replaceAll("!!payment_terms!!", response.getTerminePagamentoFattura())
+				.replaceAll("__azienda__", response.getSocieta());
 
-		
-		
-		
 	}
 
 	private File copyStream(String data) throws IOException {

@@ -61,6 +61,7 @@ public class InvoiceDocResponse {
 		greeting = person.getSex().equals(SexEnum.MALE) ? "Egregio Signor" : "Egregio Signora";
 		invoiceReferee = invoice.getProject().getInvoiceReferee();
 		this.via = person.getResidenceAddress();
+		this.societa = "";
 		this.cita = person.getMunicipality();
 		cap = person.getNpa();
 		docDate = invoice.getDocumentDate().toString().substring(0, 10);
@@ -68,6 +69,11 @@ public class InvoiceDocResponse {
 		aruReferee = "N/A";
 		this.teamMembers = getTeamMembers(teamMembers);
 		greetings = "Lieti di contribuire al vostro successo";
+		if (!invoice.getPaymentTerms().getType().contains("Ricezzione Fattura")) {
+			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
+		} else {
+			terminePagamentoFattura = invoice.getPaymentTerms().getType();
+		}
 
 	}
 
