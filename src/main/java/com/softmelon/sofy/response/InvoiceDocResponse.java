@@ -33,6 +33,10 @@ public class InvoiceDocResponse {
 
 	private String teamMembers;
 
+	private String greetings;
+
+	private String terminePagamentoFattura; // 30 giorni netto
+
 	public InvoiceDocResponse(InvoiceDTO invoice, CompanyDTO company, List<TeamMemberDTO> teamMembers) {
 		greeting = invoice.getProject().getRefereeSex().equals(SexEnum.MALE) ? "Egregio Signor" : "Egregio Signora";
 		invoiceReferee = invoice.getProject().getInvoiceReferee();
@@ -45,6 +49,12 @@ public class InvoiceDocResponse {
 		aruReferee = company.getAruReferee().getInitials();
 		project_number = invoice.getProject().getProjectId();
 		this.teamMembers = getTeamMembers(teamMembers);
+		greetings = "Lieti di contribuire al successo della vostra azienda";
+		if (!invoice.getPaymentTerms().getType().contains("Ricezzione Fattura")) {
+			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
+		} else {
+			terminePagamentoFattura = invoice.getPaymentTerms().getType();
+		}
 	}
 
 	public InvoiceDocResponse(InvoiceDTO invoice, PersonDTO person, List<TeamMemberDTO> teamMembers) {
@@ -57,6 +67,8 @@ public class InvoiceDocResponse {
 		project_number = invoice.getProject().getProjectId();
 		aruReferee = "N/A";
 		this.teamMembers = getTeamMembers(teamMembers);
+		greetings = "Lieti di contribuire al vostro successo";
+
 	}
 
 	private String getTeamMembers(List<TeamMemberDTO> teamMembers) {
