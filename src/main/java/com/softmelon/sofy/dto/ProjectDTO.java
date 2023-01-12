@@ -1,6 +1,5 @@
 package com.softmelon.sofy.dto;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -40,7 +39,7 @@ public class ProjectDTO extends AuditDTO {
 	private String notes;
 
 	private Float rate;
-	
+
 	private SexEnum refereeSex;
 
 	private List<Long> refreeProjectIds;
@@ -55,6 +54,6 @@ public class ProjectDTO extends AuditDTO {
 
 	private Boolean isActive;
 
-	private List<String> projectFiles = new ArrayList<>();
+	private List<String> projectFiles;
 
 }

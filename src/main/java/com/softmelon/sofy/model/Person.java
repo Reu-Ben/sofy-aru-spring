@@ -1,6 +1,5 @@
 package com.softmelon.sofy.model;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -83,7 +82,7 @@ public class Person extends AuditModel {
 	private Eductaion education;
 
 	@OneToMany
-	private List<Project> projects = new ArrayList<>();
+	private List<Project> projects;
 
 	private Boolean birthDayReminder;
 

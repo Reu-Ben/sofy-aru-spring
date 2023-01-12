@@ -57,7 +57,10 @@ public class InvoiceGenerationService {
 				.replaceAll("!!invoice_referee!!", response.getInvoiceReferee())
 				.replaceAll("!!company!!", response.getSocieta()).replaceAll("!!address!!", response.getVia())
 				.replaceAll("!!cap!!", response.getCap()).replaceAll("!!city!!", response.getCita())
-				.replaceAll("!!document_date!!", response.getDocDate());
+				.replaceAll("!!document_date!!", response.getDocDate())
+				.replaceAll("!!aru_referee!!", response.getAruReferee())
+				.replaceAll("!!project_number!!", response.getProject_number())
+				.replaceAll("!!team_members!!", response.getTeamMembers());
 	}
 
 	private File copyStream(String data) throws IOException {

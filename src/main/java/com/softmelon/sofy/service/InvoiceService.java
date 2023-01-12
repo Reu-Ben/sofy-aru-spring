@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.InvoiceDTO;
 import com.softmelon.sofy.dto.PersonDTO;
+import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Invoice;
 import com.softmelon.sofy.request.CreateInvoiceRequest;
@@ -39,6 +40,9 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 
 	@Autowired
 	private DocumentTypeService documentTypeService;
+
+	@Autowired
+	private TeamMemberService teamMemberService;
 
 	@Autowired
 	private InvoiceGenerationService invoiceDoc;
@@ -103,13 +107,19 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 	public File generateInvoiceDoc(Long id) throws IOException {
 		InvoiceDocResponse response = null;
 		InvoiceDTO dto = super.read(id);
+
+		List<TeamMemberDTO> teamMembers = teamMemberService.findAllByProjectId(dto.getProject().getId());
+
 		if (dto.getProject().getOwnerType().equals(ProjectOwnerTypeEnum.COMPANY)) {
-			CompanyDTO company = companyService.findByProjectId(id);
-			response = new InvoiceDocResponse(dto, company);
+			CompanyDTO company = companyService.findByProjectId(dto.getProject().getId());
+			response = new InvoiceDocResponse(dto, company, teamMembers);
 		}
 		if (dto.getProject().getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
-			PersonDTO person = personService.findByProjectId(id);
-			response = new InvoiceDocResponse(dto, person);
+
+			PersonDTO person = personService.findByProjectId(dto.getProject().getId());
+			System.out.println("THIS S  A PERSON " + person);
+
+			response = new InvoiceDocResponse(dto, person, teamMembers);
 		}
 		return invoiceDoc.getInvoice(response);
 	}

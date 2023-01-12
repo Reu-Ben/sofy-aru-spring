@@ -110,10 +110,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public List<CandidatedProjectsDTO> findAllPeopleOnAProject(Long projectId) {
- 		return candidatedProjectsService.findAllByProjectId(projectId); /*.forEach(cProject -> {
-			people.add(cProject.getCandidate());
-		});*/
- 	}
+		return candidatedProjectsService
+				.findAllByProjectId(projectId); /*
+												 * .forEach(cProject -> { people.add(cProject.getCandidate()); });
+												 */
+	}
 
 	public List<BelongingListResponse> getBelongingsLists() {
 		return personBelonginListService.findAll().stream().map(p -> new BelongingListResponse(p))
@@ -260,7 +261,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setBelongingList(personBelongings);
 		person.setNotes(request.getNotes());
 		person.setBirthDayReminder(request.getBirthDayReminder());
-		
+
 		EductaionDTO education = person.getEducation();
 		List<LanguageDTO> languages = education.getLanguages();
 
@@ -268,7 +269,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getEducation().getLanguageIds().forEach(ids -> {
 			languages.add(languageService.read(ids));
 		});
-		 
+
 		education.setLanguages(languages);
 		education.setEducation(request.getEducation().getEducation());
 		education.setTechSkills(request.getEducation().getTechSkills());
