@@ -13,7 +13,7 @@ public class ThirdPartyDTO extends AuditDTO {
 
 	private Long id;
 
-	private String cost;
+	private Float cost;
 
 	private String notes;
 

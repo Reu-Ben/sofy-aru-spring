@@ -23,7 +23,7 @@ public class ThirdParty extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	private String cost;
+	private Float cost;
 
 	private String notes;
 

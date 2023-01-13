@@ -11,7 +11,7 @@ public class CreateThirdPartyRequest {
 
 	private String notes;
 
-	private String cost;
+	private Float cost;
 
 	@Nullable
 	private Long thirdPartyId;

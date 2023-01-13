@@ -29,9 +29,9 @@ public class ProfitAndLossResponse {
 	
 	private String notPaid;
 
-	
+	private String thirdPartyCosts;
 
-	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid) {
+	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid, String thirdPartyCosts) {
 		this.projectId = dto.getProjectId();
 		this.projectOwner = owner;
 		projetType = dto.getBusinessline().getType();
@@ -43,6 +43,7 @@ public class ProfitAndLossResponse {
 		this.total = total.toString();
 		this.paid = paid.toString();
 		this.notPaid = notPaid.toString();
+		this.thirdPartyCosts = thirdPartyCosts;
 	}
 
 }
