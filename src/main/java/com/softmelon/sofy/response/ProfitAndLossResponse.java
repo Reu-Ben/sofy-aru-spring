@@ -28,7 +28,7 @@ public class ProfitAndLossResponse {
 		this.projectOwner = owner;
 		projetType = dto.getBusinessline().getType();
 		description = dto.getNotes();
-		paymentType = dto.getChargeType().toString();
+		paymentType = dto.getChargeType().toString().replace("_", " ");
 		commenceDate = dto.getStartDate().toString().substring(0, 10);
 		projectName = dto.getName();
 		id = dto.getId();
