@@ -70,6 +70,8 @@ public class ReadProjectResponse {
 
 	private String refereeSex;
 
+	private Long id;
+
 	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
 			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams, List<InvoiceResponse> invoices) {
@@ -100,6 +102,7 @@ public class ReadProjectResponse {
 
 		}
 		projectId = project.getProjectId();
+		id = project.getId();
 	}
 
 	public ReadProjectResponse(ProjectDTO project, PersonDTO person, List<ThirdPartyDTO> thirdParties,
@@ -133,6 +136,7 @@ public class ReadProjectResponse {
 
 		}
 		projectId = project.getProjectId();
+		id = project.getId();
 
 	}
 }

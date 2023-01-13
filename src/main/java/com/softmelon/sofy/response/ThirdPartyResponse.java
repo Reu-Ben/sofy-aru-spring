@@ -20,7 +20,7 @@ public class ThirdPartyResponse {
 	public ThirdPartyResponse(ThirdPartyDTO dto) {
 		companyName = dto.getParty().getName();
 		notes = dto.getNotes();
-		cost = dto.getCost();
+		cost = dto.getCost().toString();
 		id = dto.getParty().getId();
 		thirdPartyId = dto.getId();
 	}
