@@ -159,7 +159,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		request.getProjectReferees().forEach(id -> {
 			projectReferees.add(super.read(id).getId());
 		});
-
+		project.setRefereeSex(request.getRefereeSex());
 		project.setIsActive(true);
 		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
 		project.setProjectId(generateProjectName());
