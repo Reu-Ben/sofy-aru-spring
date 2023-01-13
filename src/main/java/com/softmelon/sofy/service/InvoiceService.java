@@ -16,6 +16,7 @@ import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Invoice;
+import com.softmelon.sofy.repository.InvoiceRepository;
 import com.softmelon.sofy.request.CreateInvoiceRequest;
 import com.softmelon.sofy.response.InvoiceCardsResponse;
 import com.softmelon.sofy.response.InvoiceDocResponse;
@@ -121,5 +122,9 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 			response = new InvoiceDocResponse(dto, person, teamMembers);
 		}
 		return invoiceDoc.getInvoice(response);
+	}
+
+	public List<InvoiceDTO> findAllByProjectId(Long id) {
+		return super.mapper.toDTO(((InvoiceRepository) repository).findAllByProjectId(id));
 	}
 }
