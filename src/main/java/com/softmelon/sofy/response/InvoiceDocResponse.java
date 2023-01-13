@@ -79,8 +79,14 @@ public class InvoiceDocResponse {
 
 	private String getTeamMembers(List<TeamMemberDTO> teamMembers) {
 		String toRet = "";
+		int i = 0;
 		for (TeamMemberDTO t : teamMembers) {
-			toRet += t.getMember().getInitials() + ", ";
+			if (teamMembers.size() - i != 1) {
+				toRet += t.getMember().getInitials() + ", ";
+			} else {
+				toRet += t.getMember().getInitials();
+			}
+			i++;
 		}
 		return toRet;
 	}

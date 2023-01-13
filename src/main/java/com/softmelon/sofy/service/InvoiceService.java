@@ -117,7 +117,6 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		if (dto.getProject().getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
 
 			PersonDTO person = personService.findByProjectId(dto.getProject().getId());
-			System.out.println("THIS S  A PERSON " + person);
 
 			response = new InvoiceDocResponse(dto, person, teamMembers);
 		}

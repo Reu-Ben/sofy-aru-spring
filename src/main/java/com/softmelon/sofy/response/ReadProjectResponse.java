@@ -20,6 +20,8 @@ public class ReadProjectResponse {
 
 	private String ownerType;
 
+	private String projectId;
+
 	private String no;
 
 	private String startDate;
@@ -27,6 +29,8 @@ public class ReadProjectResponse {
 	private String endDate;
 
 	private Integer hourBudget;
+
+	private String owner;
 
 	private String notes;
 
@@ -78,6 +82,7 @@ public class ReadProjectResponse {
 		notes = project.getNotes();
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
 				.collect(Collectors.toList());
+		owner = companyDTO.getName();
 		rate = project.getRate();
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType();
@@ -94,12 +99,14 @@ public class ReadProjectResponse {
 			this.refereeSex = project.getRefereeSex().toString();
 
 		}
+		projectId = project.getProjectId();
 	}
 
 	public ReadProjectResponse(ProjectDTO project, PersonDTO person, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
 			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams, List<InvoiceResponse> invoices) {
 
+//		owner = person.getName() + " " + person.getSurname();
 		this.privates.add(new PersonNameResponse(person));
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
 				.collect(Collectors.toList());
@@ -125,6 +132,7 @@ public class ReadProjectResponse {
 			this.refereeSex = project.getRefereeSex().toString();
 
 		}
+		projectId = project.getProjectId();
 
 	}
 }

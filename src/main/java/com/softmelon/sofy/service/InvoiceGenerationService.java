@@ -95,5 +95,4 @@ public class InvoiceGenerationService {
 		fileZipper.zipDirectory(new File(from), to);
 		return new File(to);
 	}
-
 }
