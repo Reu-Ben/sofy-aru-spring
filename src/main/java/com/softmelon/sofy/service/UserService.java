@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +38,7 @@ import com.softmelon.sofy.response.ListOfUsersResponse;
 import com.softmelon.sofy.response.ProjectManageresResponse;
 import com.softmelon.sofy.response.UserDetailsResponseV2;
 import com.softmelon.sofy.response.UserResponse;
+import com.softmelon.sofy.security.utils.HtmlCreationUtils;
 import com.softmelon.sofy.security.utils.RandomPasswordGenerator;
 import com.softmelon.sofy.security.utils.UserImages;
 
@@ -66,14 +68,11 @@ public class UserService extends PublicService<User, UserDTO> {
 	@Autowired
 	private HourlyCostService hourlyRateService;
 
-	@Autowired
-	private EmailService emailService;
-
-	@Autowired
-	private EmailService2 emailService2;
-
 	@Autowired // CORRECT MAIL SEVICE
 	private MailServiceV2 mailService;
+
+	@Autowired
+	private HtmlCreationUtils htmlCreationUtils;
 
 	@Value("${app.baseUrl}")
 	private String baseUrl;
@@ -89,7 +88,7 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	@org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRED)
-	public void create(CreateUserRequest createUserRequest) {
+	public void create(CreateUserRequest createUserRequest) throws IOException {
 
 		this.userProfiles = UserImages.getInstance();
 
@@ -124,7 +123,9 @@ public class UserService extends PublicService<User, UserDTO> {
 			hourlyRateService.create(rate);
 
 			mailService.sendEMailWithAuthentication(created.getEmail(),
-					this.buildDefaultPasswordMail(created.getSurname(), randomPassword, createUserRequest.getMessage()),
+					this.htmlCreationUtils.parseHtmlWithUserDetails(user, randomPassword,
+							createUserRequest.getMessage()),
+
 					"Password Communication");
 			/*
 			 * try { emailService2.prepareAndSendEmail(created.getEmail(),

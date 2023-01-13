@@ -1,6 +1,8 @@
 package com.softmelon.sofy.scheduler;
 
 import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -27,21 +29,31 @@ public class Schedule {
 	@Autowired
 	private MailServiceV2 mailServiceV2;
 
+	private String toSend;
+
 	@Scheduled(cron = "*/3 * * * * *")
 	public void cronJobSch() throws ParseException {
-
+		toSend = "";
 		String mailTo = birthDaySettingsService.read(1L).getMailTo();
+		List<String> mail = new ArrayList<>();
 
 		if (mailTo == null) {
 			throw new ResourceNotFoundException("THE MAIL IS WRONG");
 		}
 
 		for (PersonDTO person : personService.getAllAproachingBirthdays()) {
+			System.out.println("FOUND  " + person.getName());
 
-			String composition = "Hello, " + person.getName() + " " + person.getSurname()
-					+ "Is celebrating birthday on : " + person.getDateOfBirth();
-
-			//mailServiceV2.sendEMailWithAuthentication(mailTo, composition, "Birthday Alert");
+			String composition = person.getName() + " " + person.getSurname() + " Date : " + person.getDateOfBirth()
+					+ "\n " + "Address :" + person.getGiftAddress() + " Phone :" + person.getPrivatePhoneNumber();
+			mail.add(composition);
+		}
+		if (!mail.isEmpty()) {
+			mail.forEach(person -> {
+				toSend += person;
+			});
+	
+			mailServiceV2.sendEMailWithAuthentication(mailTo, toSend, "Birthday Alert");
 		}
 
 	}

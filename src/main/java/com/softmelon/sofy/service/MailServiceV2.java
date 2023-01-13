@@ -15,7 +15,7 @@ import javax.mail.internet.MimeMessage;
 import org.springframework.stereotype.Service;
 
 @Service
-public class MailServiceV2 {
+public class MailServiceV2  {
 
 	private void sendEmail(Session session, String toEmail, String subject, String body) {
 		try {

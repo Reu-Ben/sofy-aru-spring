@@ -1,5 +1,7 @@
 package com.softmelon.sofy.controller;
 
+import java.io.IOException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -62,7 +64,7 @@ public class UserController {
 	}
 
 	@PostMapping("/create")
-	public ResponseEntity<?> createUser(@RequestBody CreateUserRequest createUserRequest) {
+	public ResponseEntity<?> createUser(@RequestBody CreateUserRequest createUserRequest) throws IOException {
 		userService.create(createUserRequest);
 		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
 	}
