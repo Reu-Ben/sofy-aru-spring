@@ -63,7 +63,8 @@ public class InvoiceGenerationService {
 				.replaceAll("!!team_members!!", response.getTeamMembers())
 				.replaceAll("!!greetings!!", response.getGreetings())
 				.replaceAll("!!payment_terms!!", response.getTerminePagamentoFattura())
-				.replaceAll("__azienda__", response.getSocieta());
+				.replaceAll("__azienda__", response.getSocieta())
+				.replaceAll("!!invoice_number!!", response.getInvoiceNumber());
 
 	}
 

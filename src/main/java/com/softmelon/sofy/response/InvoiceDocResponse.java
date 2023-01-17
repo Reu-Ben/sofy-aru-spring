@@ -37,8 +37,10 @@ public class InvoiceDocResponse {
 
 	private String terminePagamentoFattura; // 30 giorni netto
 
+	private String invoiceNumber;
+
 	public InvoiceDocResponse(InvoiceDTO invoice, CompanyDTO company, List<TeamMemberDTO> teamMembers) {
-		greeting = invoice.getProject().getRefereeSex().equals(SexEnum.MALE) ? "Egregio Signor" : "Egregio Signora";
+		greeting = invoice.getProject().getRefereeSex().equals(SexEnum.MALE) ? "Egregio Signore" : "Gentile Signora";
 		invoiceReferee = invoice.getProject().getInvoiceReferee();
 		this.societa = company.getName();
 		cap = company.getNpa();
@@ -50,7 +52,7 @@ public class InvoiceDocResponse {
 		project_number = invoice.getProject().getProjectId();
 		this.teamMembers = getTeamMembers(teamMembers);
 		greetings = "Lieti di contribuire al successo della vostra azienda";
-		if (!invoice.getPaymentTerms().getType().contains("Ricezzione Fattura")) {
+		if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
 		} else {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType();
@@ -58,7 +60,7 @@ public class InvoiceDocResponse {
 	}
 
 	public InvoiceDocResponse(InvoiceDTO invoice, PersonDTO person, List<TeamMemberDTO> teamMembers) {
-		greeting = person.getSex().equals(SexEnum.MALE) ? "Egregio Signor" : "Egregio Signora";
+		greeting = person.getSex().equals(SexEnum.MALE) ? "Egregio Signore" : "Gentile Signora";
 		invoiceReferee = invoice.getProject().getInvoiceReferee();
 		this.via = person.getResidenceAddress();
 		this.societa = "";
@@ -69,11 +71,12 @@ public class InvoiceDocResponse {
 		aruReferee = "N/A";
 		this.teamMembers = getTeamMembers(teamMembers);
 		greetings = "Lieti di contribuire al vostro successo";
-		if (!invoice.getPaymentTerms().getType().contains("Ricezzione Fattura")) {
+		if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
 		} else {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType();
 		}
+		invoiceNumber = invoice.getUId();
 
 	}
 
