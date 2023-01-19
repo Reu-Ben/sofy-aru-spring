@@ -1,6 +1,8 @@
 package com.softmelon.sofy.service;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -26,6 +28,7 @@ import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.mapper.ProjectMapper;
+import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.model.User;
 import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.repository.UserRepository;
@@ -176,12 +179,21 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	private Integer getUsersProjects(Long userId) {
 		return projectRepository.findAllByProjectManagerId(userId).stream()
-				.filter(project -> project.getIsActive().equals(true)).collect(Collectors.toList()).size();
+				.filter(project -> project.getIsActive().equals(true) && getProjectsOfCurrentYEar(project))
+				.collect(Collectors.toList()).size();
+	}
+
+	private boolean getProjectsOfCurrentYEar(Project p) {
+		Date date = new Date();
+		SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+		String year = formatter.format(date).split("/")[2];
+		return p.getStartDate().toString().split("-")[0].equals(year);
 	}
 
 	private Integer getUsersClosedProjects(Long userId) {
 		return projectRepository.findAllByProjectManagerId(userId).stream()
-				.filter(project -> project.getIsActive().equals(false)).collect(Collectors.toList()).size();
+				.filter(project -> project.getIsActive().equals(false) && getProjectsOfCurrentYEar(project))
+				.collect(Collectors.toList()).size();
 	}
 
 	public void processForgotPassword(PasswordResetRequest passwordResetRequest) {
