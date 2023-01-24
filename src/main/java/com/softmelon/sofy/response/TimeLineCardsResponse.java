@@ -45,10 +45,16 @@ public class TimeLineCardsResponse {
 		}
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
 		collaboratorId = dto.getCollaborator().getId();
-		date = dto.getDate().toString().substring(0, 10);
+		if (dto.getDate() != null) {
+			date = dto.getDate().toString().substring(0, 10);
+
+		}
 		details = dto.getDetails();
 		time = dto.getHours() + "H" + dto.getMins() + "MINS";
-		activityType = dto.getActivityType().getBusinessLine();
+		if (dto.getActivityType() != null) {
+			activityType = dto.getActivityType().getBusinessLine();
+
+		}
 		invoiced = dto.getInvoiced();
 	}
 }

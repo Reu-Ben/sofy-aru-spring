@@ -28,15 +28,21 @@ public class ReadProjectTimeLineResponse {
 
 	public ReadProjectTimeLineResponse(ProjectTimeLineDTO dto) {
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
-		candidateId.add(new PersonNameResponse(dto.getCandidate()));
-		businessLineId.add(new BusinessLinesChildResponse(dto.getActivityType()));
-		date = dto.getDate().toString().substring(0, 10);
+		if (dto.getCandidate() != null) {
+			candidateId.add(new PersonNameResponse(dto.getCandidate()));
+		}
+		if (dto.getActivityType() != null) {
+			businessLineId.add(new BusinessLinesChildResponse(dto.getActivityType()));
+
+		}
+		if (dto.getDate() != null) {
+			date = dto.getDate().toString().substring(0, 10);
+
+		}
 		hours = dto.getHours();
 		mins = dto.getMins() * 60 / 100;
 		activityDetails = dto.getDetails();
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
-
-		System.out.println("MIBS :" + mins + " dto :" + dto.getMins());
 	}
 
 }

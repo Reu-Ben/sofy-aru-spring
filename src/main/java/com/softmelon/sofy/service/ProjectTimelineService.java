@@ -39,7 +39,10 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	@Transactional(propagation = Propagation.REQUIRED)
 	public void createTimeLine(CreateProjectTimeLineRequest request) {
 		ProjectTimeLineDTO timeLine = new ProjectTimeLineDTO();
-		timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+
+		if (request.getBusinessLineId() != null) {
+			timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+		}
 
 		if (request.getCandidateId() != null) {
 			timeLine.setCandidate(personService.read(request.getCandidateId()));
@@ -49,10 +52,16 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 		timeLine.setDate(request.getDate());
 		timeLine.setDetails(request.getActivityDetails());
-		timeLine.setProject(projectService.read(request.getProjectId()));
+		if (request.getProjectId() != null) {
+			timeLine.setProject(projectService.read(request.getProjectId()));
+
+		}
 		timeLine.setHours(request.getHours());
 		timeLine.setMins(convertMinsToCents(request.getMins()));
-		timeLine.setCollaborator(userService.read(request.getCollaboratorId()));
+		if (request.getCollaboratorId() != null) {
+			timeLine.setCollaborator(userService.read(request.getCollaboratorId()));
+
+		}
 		timeLine.setInvoiced(false);
 		super.create(timeLine);
 	}
