@@ -40,13 +40,18 @@ public class ProjectCardsResponse {
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates) {
 		id = project.getId();
 		projectId = project.getProjectId();
-		startDate = project.getStartDate().toGMTString().substring(0, 11);
+		if (project.getStartDate() != null) {
+			startDate = project.getStartDate().toGMTString().substring(0, 11);
+		}
 		projectType = project.getBusinessline().getType();
 		this.ownerName = ownerName;
 		projectName = project.getName();
 		isActive = project.getIsActive();
 		ammount = project.getRate().toString();
-		invoiceDueDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 11);
+		if (project.getPredictedInvoiceDate() != null) {
+			invoiceDueDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 11);
+
+		}
 		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 		this.numberOfCandidates = numberOfCandidates;
