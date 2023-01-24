@@ -143,7 +143,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setName(request.getName());
 		person.setSurname(request.getSurname());
 		person.setSex(request.getSex());
-		person.setNation(countryService.read(request.getCountryId()));
+		if (request.getCountryId() != null) {
+			person.setNation(countryService.read(request.getCountryId()));
+		}
 		person.setDateOfBirth(request.getDateOfBirth());
 		person.setPrivateMail(request.getPrivateMail());
 		person.setNationality(request.getNationality());
@@ -163,10 +165,15 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
 		person.setResidenceAddress(request.getResidenceAddress());
 		person.setNpa(request.getNpa());
-		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
-		request.getBelongingListIds().forEach(id -> {
-			personBelongings.add(personBelonginListService.read(id));
-		});
+		if (request.getProfessionalSectorId() != null) {
+			person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
+		}
+		if (request.getBelongingListIds() != null) {
+			request.getBelongingListIds().forEach(id -> {
+				personBelongings.add(personBelonginListService.read(id));
+			});
+		}
+
 		if (request.getRefereeInformation() != null) {
 			request.getRefereeInformation().forEach(detail -> {
 				PersonRefereeDetailsDTO details = new PersonRefereeDetailsDTO();
@@ -185,9 +192,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		List<LanguageDTO> languages = new ArrayList<>();
 
 		education.setSalary(request.getEducation().getSalary());
-		request.getEducation().getLanguageIds().forEach(id -> {
-			languages.add(languageService.read(id));
-		});
+		if (request.getEducation().getLanguageIds() != null) {
+			request.getEducation().getLanguageIds().forEach(id -> {
+				languages.add(languageService.read(id));
+			});
+		}
+
 		education.setLanguages(languages);
 		education.setEducation(request.getEducation().getEducation());
 		education.setTechSkills(request.getEducation().getTechSkills());
@@ -214,6 +224,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public void updatePerson(UpdatePersonRequest request, Long id) {
+
+		System.out.println("DATA : " + request.toString());
 		PersonDTO person = super.read(id);
 		cleanBeforeUpdate(person);
 		List<PersonBelonginListDTO> personBelongings = person.getBelongingList();
@@ -223,7 +235,10 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setName(request.getName());
 		person.setSurname(request.getSurname());
 		person.setSex(request.getSex());
-		person.setNation(countryService.read(request.getCountryId()));
+
+		if (request.getCountryId() != null) {
+			person.setNation(countryService.read(request.getCountryId()));
+		}
 		person.setDateOfBirth(request.getDateOfBirth());
 		person.setPrivateMail(request.getPrivateMail());
 		person.setNationality(request.getNationality());
@@ -242,10 +257,14 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setPrivatePhoneNumber(request.getPrivatePhoneNumber());
 		person.setResidenceAddress(request.getResidenceAddress());
 		person.setNpa(request.getNpa());
-		person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
-		request.getBelongingListIds().forEach(ids -> {
-			personBelongings.add(personBelonginListService.read(ids));
-		});
+		if (request.getProfessionalSectorId() != null) {
+			person.setProfessionalSector(sectorService.read(request.getProfessionalSectorId()));
+		}
+		if (request.getBelongingListIds() != null) {
+			request.getBelongingListIds().forEach(ids -> {
+				personBelongings.add(personBelonginListService.read(ids));
+			});
+		}
 
 		if (request.getRefereeInformation() != null) {
 			request.getRefereeInformation().forEach(detail -> {
@@ -266,9 +285,11 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		List<LanguageDTO> languages = education.getLanguages();
 
 		education.setSalary(request.getEducation().getSalary());
-		request.getEducation().getLanguageIds().forEach(ids -> {
-			languages.add(languageService.read(ids));
-		});
+		if (request.getEducation().getLanguageIds() != null) {
+			request.getEducation().getLanguageIds().forEach(ids -> {
+				languages.add(languageService.read(ids));
+			});
+		}
 
 		education.setLanguages(languages);
 		education.setEducation(request.getEducation().getEducation());

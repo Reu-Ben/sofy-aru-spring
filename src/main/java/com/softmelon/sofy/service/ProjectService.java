@@ -228,7 +228,11 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				thirdPartyService.create(thirdParty);
 			});
 		}
-		teamMemberService.createProjectTeam(request.getCreateProjectTeamMembersRequestV1s(), saved);
+
+		if (request.getCreateProjectTeamMembersRequestV1s() != null) {
+			teamMemberService.createProjectTeam(request.getCreateProjectTeamMembersRequestV1s(), saved);
+
+		}
 
 		return saved;
 

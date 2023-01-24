@@ -82,7 +82,9 @@ public class PersonRespone {
 		surname = person.getSurname();
 		personTypeIds = person.getType().stream().map(type -> new PersonTypeResponse(type))
 				.collect(Collectors.toList());
-		dateOfBirth = person.getDateOfBirth().toString().substring(0, 11);
+		if (person.getDateOfBirth() != null) {
+			dateOfBirth = person.getDateOfBirth().toString().substring(0, 11);
+		}
 		countryId.add(new ListOfCoutrieResponse(person.getNation()));
 		sex = person.getSex().toString();
 		nationality = person.getNationality();
@@ -97,7 +99,10 @@ public class PersonRespone {
 		mail = person.getMail();
 		privateMail = person.getPrivateMail();
 		notes = person.getNotes();
-		professionalSectorId.add(new ListOfSectors(person.getProfessionalSector()));
+
+		if (person.getProfessionalSector() != null) {
+			professionalSectorId.add(new ListOfSectors(person.getProfessionalSector()));
+		}
 		birthDayReminder = person.getBirthDayReminder();
 		professionalExperiences = person.getProfessionalExperiences();
 		birthDayReminer = person.getBirthDayReminder();

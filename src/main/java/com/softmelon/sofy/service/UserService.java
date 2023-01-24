@@ -130,11 +130,6 @@ public class UserService extends PublicService<User, UserDTO> {
 							createUserRequest.getMessage()),
 
 					"Password Communication");
-			/*
-			 * try { emailService2.prepareAndSendEmail(created.getEmail(),
-			 * created.getSurname() , randomPassword, createUserRequest.getMessage()); }
-			 * catch (MessagingException e) { e.printStackTrace(); }
-			 */
 
 		} else {
 			throw new UserExistsException();

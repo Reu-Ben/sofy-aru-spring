@@ -77,7 +77,6 @@ public class InvoiceDocResponse {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType();
 		}
 		invoiceNumber = invoice.getUId();
-
 	}
 
 	private String getTeamMembers(List<TeamMemberDTO> teamMembers) {
@@ -93,5 +92,4 @@ public class InvoiceDocResponse {
 		}
 		return toRet;
 	}
-
 }

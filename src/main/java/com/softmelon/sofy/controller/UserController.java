@@ -119,5 +119,4 @@ public class UserController {
 	public ResponseEntity<?> getUserDetails(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(userService.getUsersDetails(id));
 	}
-
 }

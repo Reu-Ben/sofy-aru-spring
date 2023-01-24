@@ -115,7 +115,10 @@ public class ReadProjectResponse {
 				.collect(Collectors.toList());
 		name = project.getName();
 		startDate = project.getStartDate().toString().substring(0, 10);
-		endDate = project.getEndDate().toString().substring(0, 10);
+		if (project.getEndDate() != null) {
+			endDate = project.getEndDate().toString().substring(0, 10);
+
+		}
 		hourBudget = project.getHoursBudget();
 		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
 		notes = project.getNotes();

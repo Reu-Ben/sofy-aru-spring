@@ -56,11 +56,11 @@ public class PersonCardsResponse {
 	private String personTypeAbr;
 
 	private List<PersonTypeResponse> personType;
-	
+
 	private String skills;
-	
+
 	private String education;
-	
+
 	private String workExperience;
 
 	public PersonCardsResponse(PersonDTO dto) {
@@ -70,7 +70,10 @@ public class PersonCardsResponse {
 		workExperience = dto.getProfessionalExperiences();
 		sex = dto.getSex().toString();
 		fullName = dto.getName() + " " + dto.getSurname();
-		dateOfBirth = dto.getDateOfBirth().toGMTString().substring(0, 11);
+		if (dto.getDateOfBirth() != null) {
+			dateOfBirth = dto.getDateOfBirth().toGMTString().substring(0, 11);
+
+		}
 		// state = dto.getState().toString();
 		residenceAddress = dto.getResidenceAddress();
 		npa = dto.getNpa();
@@ -78,14 +81,16 @@ public class PersonCardsResponse {
 		country = dto.getNation().getName();
 		mail = dto.getMail();
 		nationality = dto.getNationality();
-		belongingList = dto.getBelongingList().stream().map( l -> l.getType()).collect(Collectors.toList()).toString();
+		belongingList = dto.getBelongingList().stream().map(l -> l.getType()).collect(Collectors.toList()).toString();
 		noTouch = dto.getNoTouch();
 		tribute = dto.getTribute();
 		telephoneNumber = dto.getTelephoneNumber();
 		privateMail = dto.getPrivateMail();
 		privatePhoneNumber = dto.getPrivatePhoneNumber();
 		mobile = dto.getTelephoneNumber();
-		professionalSector = dto.getProfessionalSector().getName();
+		if (dto.getProfessionalSector() != null) {
+			professionalSector = dto.getProfessionalSector().getName();
+		}
 		notes = dto.getNotes();
 		String pTypeComposer = "";
 
