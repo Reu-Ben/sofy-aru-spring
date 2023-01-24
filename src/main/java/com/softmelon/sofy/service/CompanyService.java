@@ -72,23 +72,38 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		CompanyDTO company = new CompanyDTO();
 		List<ClientTypesDTO> clientTypes = new ArrayList<>();
 		List<PersonBelonginListDTO> belongingLists = new ArrayList<>();
-		request.getClientTypeIds().forEach(id -> {
-			clientTypes.add(clientTypeService.read(id));
-		});
+
+		if (request.getClientTypeIds() != null) {
+			request.getClientTypeIds().forEach(id -> {
+				clientTypes.add(clientTypeService.read(id));
+			});
+		}
 		int size = super.findAll().size();
-		request.getBelongingListIds().forEach(id -> {
-			belongingLists.add(belongingListService.read(id));
-		});
+		if (request.getBelongingListIds() != null) {
+			request.getBelongingListIds().forEach(id -> {
+				belongingLists.add(belongingListService.read(id));
+			});
+		}
+
 		company.setName(request.getName());
 		company.setMunicipality(request.getMunicipality());
 		company.setEmail(request.getEmail());
 		company.setNpa(request.getNpa());
 		company.setOfficePhone(request.getOfficePhone());
 		company.setClientType(clientTypes);
-		company.setSector(sectorService.read(request.getSectorId()));
-		company.setNumberOfEmployees(numberOfEmployeesService.read(request.getNumberOfEmployeesId()));
-		company.setAruReferee(userService.read(request.getAruRefereeId()));
-		company.setCountry(countryService.read(request.getNation()));
+		if (request.getSectorId() != null) {
+			company.setSector(sectorService.read(request.getSectorId()));
+
+		}
+		if (request.getNumberOfEmployeesId() != null) {
+			company.setNumberOfEmployees(numberOfEmployeesService.read(request.getNumberOfEmployeesId()));
+		}
+		if (request.getAruRefereeId() != null) {
+			company.setAruReferee(userService.read(request.getAruRefereeId()));
+		}
+		if (request.getNation() != null) {
+			company.setCountry(countryService.read(request.getNation()));
+		}
 		company.setNotes(request.getNotes());
 		company.setNoTouch(request.getNoTouch());
 		company.setIsActive(request.getIsActive());
@@ -126,10 +141,22 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		company.setClientType(clientTypes);
 		company.setIsActive(request.getIsActive());
 		company.setNoTouch(request.getNoTouch());
-		company.setSector(sectorService.read(request.getSectorId()));
-		company.setNumberOfEmployees(numberOfEmployeesService.read(request.getNumberOfEmployeesId()));
-		company.setAruReferee(userService.read(request.getAruRefereeId()));
-		company.setCountry(countryService.read(request.getNation()));
+		if (request.getSectorId() != null) {
+			company.setSector(sectorService.read(request.getSectorId()));
+
+		}
+		if (request.getNumberOfEmployeesId() != null) {
+			company.setNumberOfEmployees(numberOfEmployeesService.read(request.getNumberOfEmployeesId()));
+		}
+
+		if (request.getAruRefereeId() != null) {
+			company.setAruReferee(userService.read(request.getAruRefereeId()));
+		}
+
+		if (request.getNation() != null) {
+			company.setCountry(countryService.read(request.getNation()));
+
+		}
 		company.setNotes(request.getNotes());
 		company.setAddress(request.getAddress());
 		company.setWeb(request.getWeb());
