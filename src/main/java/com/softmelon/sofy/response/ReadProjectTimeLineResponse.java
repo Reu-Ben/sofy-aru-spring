@@ -24,10 +24,13 @@ public class ReadProjectTimeLineResponse {
 
 	private String activityDetails;
 
+	private Long pId ;
+	
 	private String collaborator;
 
 	public ReadProjectTimeLineResponse(ProjectTimeLineDTO dto) {
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
+		pId= dto.getProject().getId();
 		if (dto.getCandidate() != null) {
 			candidateId.add(new PersonNameResponse(dto.getCandidate()));
 		}
