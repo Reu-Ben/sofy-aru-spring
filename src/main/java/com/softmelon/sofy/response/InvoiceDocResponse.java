@@ -60,7 +60,8 @@ public class InvoiceDocResponse {
 	}
 
 	public InvoiceDocResponse(InvoiceDTO invoice, PersonDTO person, List<TeamMemberDTO> teamMembers) {
-		greeting = person.getSex().equals(SexEnum.MALE) ? "Egregio Signore" : "Gentile Signora";
+
+		greeting = invoice.getProject().getRefereeSex().equals(SexEnum.MALE) ? "Egregio Signore" : "Gentile Signora";
 		invoiceReferee = invoice.getProject().getInvoiceReferee();
 		this.via = person.getResidenceAddress();
 		this.societa = "";
