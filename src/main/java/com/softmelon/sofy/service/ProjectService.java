@@ -100,6 +100,10 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	public Long createProject(CreateProjectRequest request) {
 
+		if (request.getCompanyId() == null && request.getPersonId() == null) {
+			throw new ResourceNotFoundException("Specify the owner");
+		}
+
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
 			ProjectDTO project = this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY);

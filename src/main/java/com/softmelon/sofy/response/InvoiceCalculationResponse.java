@@ -21,7 +21,10 @@ public class InvoiceCalculationResponse {
 	public InvoiceCalculationResponse(InvoiceDTO dto, List<InvoiceLinesDTO> lines) {
 
 		type = dto.getDocType().getType();
-		date = dto.getPaymentDate().toString().substring(0, 10);
+		if (dto.getPaymentDate() != null) {
+			date = dto.getPaymentDate().toString().substring(0, 10);
+
+		}
 		sum = sumCalculator(lines);
 		paid = dto.getIsPaid();
 	}
