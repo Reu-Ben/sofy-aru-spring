@@ -28,6 +28,10 @@ public class InvoiceGenerationService {
 		return resourceLoader.getResource("classpath:invoice_template/document.xml").getInputStream();
 	}
 
+	private InputStream getPrivateInvoiceTemplate() throws IOException {
+		return resourceLoader.getResource("classpath:private_invoice_template/document.xml").getInputStream();
+	}
+
 	private String converDataOfInputStreamToString(InputStream stream) throws IOException {
 		String outPut = "";
 
@@ -47,24 +51,39 @@ public class InvoiceGenerationService {
 
 	public File getInvoice(InvoiceDocResponse response) throws IOException {
 
-		String origionalFile = converDataOfInputStreamToString(getInvoiceTemplate());
+		String origionalFile;
+		if (response.getIsCompany()) {
+			origionalFile = converDataOfInputStreamToString(getInvoiceTemplate());
+		} else {
+			origionalFile = converDataOfInputStreamToString(getPrivateInvoiceTemplate());
+		}
 
 		return copyStream(replaceFileContents(origionalFile, response));
 	}
 
 	private String replaceFileContents(String content, InvoiceDocResponse response) {
-
 		return content.replaceAll("!!greeting!!", response.getGreeting())
 				.replaceAll("!!invoice_referee!!", response.getInvoiceReferee())
 				.replaceAll("!!address!!", response.getVia()).replaceAll("!!cap!!", response.getCap())
-				.replaceAll("!!city!!", response.getCita()).replaceAll("!!document_date!!", response.getDocDate())
+				.replaceAll("!!city!!", response.getCita())
+				.replaceAll("!!document_date!!", parseDocDate(response.getDocDate()))
 				.replaceAll("!!aru_referee!!", response.getAruReferee())
 				.replaceAll("!!project_number!!", response.getProject_number())
 				.replaceAll("!!team_members!!", response.getTeamMembers())
 				.replaceAll("!!greetings!!", response.getGreetings())
 				.replaceAll("!!payment_terms!!", response.getTerminePagamentoFattura())
-				.replaceAll("__azienda__", response.getSocieta())
-				.replaceAll("!!invoice_number!!", response.getInvoiceNumber());
+				.replaceAll("!!invoice_number!!", response.getInvoiceNumber())
+				.replaceAll("__azienda__", response.getSocieta());
+
+	}
+
+	private String parseDocDate(String date) {
+		if (date != null) {
+			String[] d = date.split("-");
+			return d[2] + "-" + d[1] + "-" + d[0];
+		} else {
+			return null;
+		}
 
 	}
 
