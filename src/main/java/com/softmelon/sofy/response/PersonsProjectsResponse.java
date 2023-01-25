@@ -20,35 +20,45 @@ public class PersonsProjectsResponse {
 	private Boolean isActive;
 
 	private String projectManager;
-	
+
 	private String referee;
-	
+
 	private String date;
-	
+
 	private String state;
-	
+
 	private Long candidatedProjectsId;
 
 	public PersonsProjectsResponse(ProjectDTO dto) {
 		id = dto.getId();
 		name = dto.getName();
- 		startDate = dto.getStartDate().toString().substring(0, 10);
-		endDate = dto.getEndDate().toString().substring(0, 10);
+		if (dto.getStartDate() != null) {
+			startDate = dto.getStartDate().toString().substring(0, 10);
+		}
+
+		if (dto.getEndDate() != null) {
+			endDate = dto.getEndDate().toString().substring(0, 10);
+		}
 		isActive = dto.getIsActive();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
-		referee =dto.getInvoiceReferee();
+		referee = dto.getInvoiceReferee();
 	}
-	
+
 	public PersonsProjectsResponse(ProjectDTO dto, String state, Long candidatedProjectsId, String date) {
 		id = dto.getId();
 		name = dto.getName();
- 		startDate = dto.getStartDate().toString().substring(0, 10);
-		endDate = dto.getEndDate().toString().substring(0, 10);
+		if (dto.getStartDate() != null) {
+			startDate = dto.getStartDate().toString().substring(0, 10);
+		}
+
+		if (dto.getEndDate() != null) {
+			endDate = dto.getEndDate().toString().substring(0, 10);
+		}
 		isActive = dto.getIsActive();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
-		referee =dto.getInvoiceReferee();
+		referee = dto.getInvoiceReferee();
 		this.candidatedProjectsId = candidatedProjectsId;
 		this.state = state;
-		this.date = date.substring(0,10);
+		this.date = date.substring(0, 10);
 	}
 }

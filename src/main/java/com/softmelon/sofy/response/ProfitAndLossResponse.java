@@ -26,18 +26,23 @@ public class ProfitAndLossResponse {
 	private String total;
 
 	private String paid;
-	
+
 	private String notPaid;
 
 	private String thirdPartyCosts;
 
-	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid, String thirdPartyCosts) {
+	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid,
+			String thirdPartyCosts) {
 		this.projectId = dto.getProjectId();
 		this.projectOwner = owner;
 		projetType = dto.getBusinessline().getType();
 		description = dto.getNotes();
-		paymentType = dto.getChargeType().toString().replace("_", " ");
-		commenceDate = dto.getStartDate().toString().substring(0, 10);
+		if (dto.getChargeType() != null) {
+			paymentType = dto.getChargeType().toString().replace("_", " ");
+		}
+		if (dto.getStartDate() != null) {
+			commenceDate = dto.getStartDate().toString().substring(0, 10);
+		}
 		projectName = dto.getName();
 		id = dto.getId();
 		this.total = total.toString();

@@ -15,7 +15,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.softmelon.sofy.dto.CandidatedProjectsDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
-import com.softmelon.sofy.dto.InvoiceLinesDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
@@ -23,6 +22,7 @@ import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
+import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.mapper.InvoiceLinesMapper;
 import com.softmelon.sofy.mapper.InvoiceMapper;
@@ -46,7 +46,6 @@ import com.softmelon.sofy.response.ProjectCostDetailsResponse;
 import com.softmelon.sofy.response.ReadProjectResponse;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
-import com.softmelon.sofy.staticEnum.SexEnum;
 
 @Service
 public class ProjectService extends PublicService<Project, ProjectDTO> {
@@ -120,8 +119,12 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	@Transactional(propagation = Propagation.REQUIRED)
 	public void updateProject(CreateProjectRequest request, Long id) {
+		if (request.getPersonId() == null && request.getCompanyId() == null) {
+			throw new ResourceNotFoundException("Specify the owner");
+		}
 		ProjectDTO project = super.read(id);
 		cleanProjectOwnerBeforeUpdate(project);
+
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
 			company.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, project));

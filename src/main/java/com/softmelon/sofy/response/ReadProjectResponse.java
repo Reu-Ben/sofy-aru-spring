@@ -79,7 +79,11 @@ public class ReadProjectResponse {
 		if (project.getStartDate() != null) {
 			startDate = project.getStartDate().toString().substring(0, 10);
 		}
-		this.companyId.add(new CompanyListResponse(companyDTO));
+
+		if (companyDTO != null) {
+			this.companyId.add(new CompanyListResponse(companyDTO));
+			owner = companyDTO.getName();
+		}
 
 		if (project.getEndDate() != null) {
 			endDate = project.getEndDate().toString().substring(0, 10);
@@ -90,7 +94,6 @@ public class ReadProjectResponse {
 		notes = project.getNotes();
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
 				.collect(Collectors.toList());
-		owner = companyDTO.getName();
 		rate = project.getRate();
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType();

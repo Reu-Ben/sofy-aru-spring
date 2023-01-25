@@ -18,12 +18,13 @@ public class PersonRefereeDetailsResponse {
 	public PersonRefereeDetailsResponse(PersonRefereeDetailsDTO personRefereeDetailsDTO) {
 
 		companyName = personRefereeDetailsDTO.getCompany().getName();
-
-		startDate = personRefereeDetailsDTO.getDateStart().toString().substring(0, 10);
-
-		endDate = personRefereeDetailsDTO.getDateEnd().toString().substring(0, 10);
-
-		endDate = personRefereeDetailsDTO.getRole();
+		if (personRefereeDetailsDTO.getDateStart() != null) {
+			startDate = personRefereeDetailsDTO.getDateStart().toString().substring(0, 10);
+		}
+		if (personRefereeDetailsDTO.getDateEnd() != null) {
+			endDate = personRefereeDetailsDTO.getDateEnd().toString().substring(0, 10);
+		}
+		role = personRefereeDetailsDTO.getRole();
 
 	}
 
