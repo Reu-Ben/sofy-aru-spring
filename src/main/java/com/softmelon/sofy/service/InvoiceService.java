@@ -62,9 +62,18 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setDocumentDate(req.getDocumentDate());
 		invoice.setFooterNotes(req.getFooterNotes());
 		invoice.setExpiryDate(req.getExpiryDate());
-		invoice.setPaymentTerms(paymentTermsService.read(req.getPaymentTermsId()));
-		invoice.setDocType(documentTypeService.read(req.getDocTypeId()));
-		invoice.setProject(projectService.read(req.getProjectId()));
+
+		if (req.getPaymentTermsId() != null) {
+			invoice.setPaymentTerms(paymentTermsService.read(req.getPaymentTermsId()));
+		}
+
+		if (req.getDocTypeId() != null) {
+			invoice.setDocType(documentTypeService.read(req.getDocTypeId()));
+		}
+		if (req.getProjectId() != null) {
+			invoice.setProject(projectService.read(req.getProjectId()));
+		}
+
 		invoice.setUId(uId);
 		invoice.setPaymentDate(req.getPaymentDate());
 		invoice.setIsPaid(req.getIsPaid());

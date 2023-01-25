@@ -43,11 +43,23 @@ public class InvoiceCardsResponse {
 		id = dto.getId();
 		projectName = dto.getProject().getName();
 		projectId = dto.getProject().getId();
+
 		docType = dto.getDocType().getType();
-		paymentTerms = dto.getPaymentTerms().getType();
-		documentDate = dto.getDocumentDate().toGMTString().substring(0, 10);
-		expiryDate = dto.getExpiryDate().toGMTString().substring(0, 10);
-		paymentDate = dto.getPaymentDate().toGMTString().substring(0, 10);
+
+		if (dto.getPaymentTerms() != null) {
+			paymentTerms = dto.getPaymentTerms().getType();
+		}
+		if (dto.getDocumentDate() != null) {
+			documentDate = dto.getDocumentDate().toGMTString().substring(0, 10);
+
+		}
+		if (dto.getExpiryDate() != null) {
+			expiryDate = dto.getExpiryDate().toGMTString().substring(0, 10);
+		}
+		if (dto.getPaymentDate() != null) {
+			paymentDate = dto.getPaymentDate().toGMTString().substring(0, 10);
+
+		}
 		object = dto.getObject();
 		uniqueId = dto.getUId();
 		iva7_percent = dto.getIva7_percent();

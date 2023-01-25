@@ -1,5 +1,6 @@
 package com.softmelon.sofy.response;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -10,11 +11,11 @@ import lombok.Data;
 @Data
 public class InvoiceResponse {
 
-	private List<ListOfProjectsResponse> projectId;
+	private List<ListOfProjectsResponse> projectId = new ArrayList<>();
 
-	private List<DocumentTypeResponse> docTypeId;
+	private List<DocumentTypeResponse> docTypeId = new ArrayList<>();
 
-	private List<PaymentTermsResponse> paymentTermsId;
+	private List<PaymentTermsResponse> paymentTermsId = new ArrayList<>();
 
 	private String documentDate;
 
@@ -53,10 +54,25 @@ public class InvoiceResponse {
 		id = dto.getId();
 		projectId = Arrays.asList(new ListOfProjectsResponse(dto.getProject()));
 		docTypeId = Arrays.asList(new DocumentTypeResponse(dto.getDocType()));
-		paymentTermsId = Arrays.asList(new PaymentTermsResponse(dto.getPaymentTerms()));
-		documentDate = dto.getDocumentDate().toString().substring(0, 10);
-		expiryDate = dto.getExpiryDate().toString().substring(0, 10);
-		paymentDate = dto.getPaymentDate().toString().substring(0, 10);
+
+		if (dto.getPaymentTerms() != null) {
+			paymentTermsId = Arrays.asList(new PaymentTermsResponse(dto.getPaymentTerms()));
+
+		}
+		if (dto.getDocumentDate() != null) {
+			documentDate = dto.getDocumentDate().toString().substring(0, 10);
+
+		}
+
+		if (dto.getExpiryDate() != null) {
+			expiryDate = dto.getExpiryDate().toString().substring(0, 10);
+
+		}
+
+		if (dto.getPaymentDate() != null) {
+			paymentDate = dto.getPaymentDate().toString().substring(0, 10);
+
+		}
 		this.lines = lines;
 		uId = dto.getUId();
 		object = dto.getObject();
