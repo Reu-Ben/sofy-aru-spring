@@ -336,7 +336,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	private String generateProjectName() {
 		String year = String.valueOf(Calendar.getInstance().get(Calendar.YEAR)).split("0")[1];
-		return String.format(Locale.getDefault(), year + "-" + "000%d", super.findAll().size());
+		return String.format(Locale.getDefault(), year + "-" + "000%d", super.findAll().size() + 1);
 	}
 
 	public void updateProjectState(Long projectId) {
