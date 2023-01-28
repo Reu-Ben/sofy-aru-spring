@@ -13,6 +13,7 @@ import com.softmelon.sofy.repository.HourlyRateRepository;
 public class HourlyCostService extends PublicService<HourlyRate, HourlyRateDTO> {
 
 	public HourlyRateDTO findByUserId(Long userId) {
+
 		Optional<HourlyRate> rate = ((HourlyRateRepository) repository).findByUserId(userId);
 
 		if (rate.isPresent()) {

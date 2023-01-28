@@ -51,6 +51,7 @@ public class TimeLineCardsResponse {
 		}
 		details = dto.getDetails();
 		time = dto.getHours() + "H" + dto.getMins() + "MINS";
+		System.out.println(dto.getHours() + "H" + dto.getMins() + "MINS");
 		if (dto.getActivityType() != null) {
 			activityType = dto.getActivityType().getBusinessLine();
 

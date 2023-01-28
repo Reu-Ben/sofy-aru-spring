@@ -2,6 +2,7 @@ package com.softmelon.sofy.controller;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -69,7 +70,7 @@ public class InvoiceController {
 	}
 
 	@GetMapping("/word/{id}")
-	public ResponseEntity<?> downloadWord(@PathVariable("id") Long id) throws IOException {
+	public ResponseEntity<?> downloadWord(@PathVariable("id") Long id) throws IOException, URISyntaxException {
 
 		File file = invoiceService.generateInvoiceDoc(id);
 		Path path = Paths.get(file.getAbsolutePath());

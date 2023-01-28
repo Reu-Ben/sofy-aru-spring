@@ -118,4 +118,13 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 	}
 
+	public List<ProjectTimeLineDTO> findAllByCollaboratorIdAndProjetId(Long collId, Long pId) {
+		return super.mapper
+				.toDTO(((ProjectTimeLineRepository) repository).findAllByCollaboratorIdAndProjectId(collId, pId));
+	}
+
+	public List<ProjectTimeLineDTO> findAllByCollaboratorId(Long id) {
+		return super.mapper.toDTO(((ProjectTimeLineRepository) repository).findAllByCollaboratorId(id));
+	}
+
 }

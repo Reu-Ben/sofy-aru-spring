@@ -11,4 +11,9 @@ import com.softmelon.sofy.model.ProjectTimeLine;
 public interface ProjectTimeLineRepository extends GenericRepository<ProjectTimeLine> {
 
 	public List<ProjectTimeLine> findAllByProjectId(Long id);
+
+	public List<ProjectTimeLine> findAllByCollaboratorId(Long id);
+
+	public List<ProjectTimeLine> findAllByCollaboratorIdAndProjectId(Long collaboratorId, Long projectId);
+
 }

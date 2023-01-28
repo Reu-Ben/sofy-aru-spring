@@ -5,10 +5,12 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URISyntaxException;
 import java.nio.file.FileSystems;
 import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +34,10 @@ public class InvoiceGenerationService {
 		return resourceLoader.getResource("classpath:private_invoice_template/document.xml").getInputStream();
 	}
 
+	private Resource getFilesForElaboration() throws IOException {
+		return resourceLoader.getResource("classpath:invoice_elaboration/word/document.xml");
+	}
+
 	private String converDataOfInputStreamToString(InputStream stream) throws IOException {
 		String outPut = "";
 
@@ -49,7 +55,7 @@ public class InvoiceGenerationService {
 		return outPut;
 	}
 
-	public File getInvoice(InvoiceDocResponse response) throws IOException {
+	public File getInvoice(InvoiceDocResponse response) throws IOException, URISyntaxException {
 
 		String origionalFile;
 		if (response.getIsCompany()) {
@@ -87,20 +93,25 @@ public class InvoiceGenerationService {
 
 	}
 
-	private File copyStream(String data) throws IOException {
+	private File copyStream(String data) throws IOException, URISyntaxException {
 
 		final String lineSeperator = FileSystems.getDefault().getSeparator();
 
-		String dir = System.getProperty("user.dir") + lineSeperator + "invoice_elaboration_files" + lineSeperator
-				+ "elaboration" + lineSeperator + "word" + lineSeperator + "document.xml";
-		String directoryToZip = System.getProperty("user.dir") + lineSeperator + "invoice_elaboration_files"
-				+ lineSeperator + "elaboration";
-		File file = new File(dir);
+		Resource xmlDocument = getFilesForElaboration();
 
-		FileWriter writerObj = new FileWriter(file, false);
+		String directoryToZip = resourceLoader.getResource("classpath:invoice_elaboration").getURL().toString()
+				.replaceAll("file:", "");
+
+		System.out.println("Directory to zip " + directoryToZip);
+
+		System.out.println("CURRENT PATH : " + xmlDocument.getURL().toString().replaceAll("file:", ""));
+
+		FileWriter writerObj = new FileWriter(xmlDocument.getURL().toString().replaceAll("file:", ""), false);
 
 		writerObj.write(data);
 		writerObj.close();
+
+		System.out.println("DIrectory to zip : " + directoryToZip);
 
 		return createZip(directoryToZip, System.getProperty("user.dir") + lineSeperator + "invoice_elaboration_files"
 				+ lineSeperator + "output" + lineSeperator + "file" + genRandomNumbver() + ".docx");
@@ -111,8 +122,9 @@ public class InvoiceGenerationService {
 		return rand.nextInt();
 	}
 
-	private File createZip(String from, String to) {
-		fileZipper.zipDirectory(new File(from), to);
+	private File createZip(String dir, String to) {
+		System.out.println("WE GOT HERE");
+		fileZipper.zipDirectory(new File(dir), to);
 		return new File(to);
 	}
 }

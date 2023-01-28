@@ -138,21 +138,37 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	@org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRED)
 	public void updateUser(UpdateUserRequest createUserRequest, Long id) {
+
 		UserDTO user = super.read(id);
+		HourlyRateDTO rate = null;
+		boolean isRateUpdatable = true;
 
 		if (!mailService.isValidEmailAddress(createUserRequest.getEmail())) {
 			throw new EmailInvalid("The specified Email is Invalid");
 		}
+
 		user.setName(createUserRequest.getName());
 		user.setSurname(createUserRequest.getSurname());
 		user.setEmail(createUserRequest.getEmail());
 		user.setInitials(createUserRequest.getInitials());
 		super.update(user);
-		HourlyRateDTO rate = hourlyRateService.findByUserId(id);
+
+		rate = hourlyRateService.findByUserId(user.getId());
+		if (rate == null) {
+			rate = new HourlyRateDTO();
+			isRateUpdatable = false;
+		}
+
 		rate.setHourCost(createUserRequest.getHourlyRateRequest().getHourCost());
 		rate.setHourTarriff(createUserRequest.getHourlyRateRequest().getHourTarriff());
 		rate.setValidFrom(createUserRequest.getHourlyRateRequest().getValidFrom());
-		hourlyRateService.update(rate);
+		rate.setUser(user);
+		if (isRateUpdatable) {
+			hourlyRateService.update(rate);
+		} else {
+			hourlyRateService.create(rate);
+		}
+
 		mailService.sendEMailWithAuthentication(user.getEmail(),
 				"Hello " + user.getName() + ", Update has been done correctly", "Update Communication");
 	}
@@ -182,7 +198,11 @@ public class UserService extends PublicService<User, UserDTO> {
 		Date date = new Date();
 		SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
 		String year = formatter.format(date).split("/")[2];
-		return p.getStartDate().toString().split("-")[0].equals(year);
+		if (p.getStartDate() != null) {
+			return p.getStartDate().toString().split("-")[0].equals(year);
+		} else {
+			return false;
+		}
 	}
 
 	private Integer getUsersClosedProjects(Long userId) {

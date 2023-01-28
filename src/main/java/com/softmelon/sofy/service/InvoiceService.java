@@ -2,6 +2,7 @@ package com.softmelon.sofy.service;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -114,7 +115,7 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		return new InvoiceResponse(super.read(id), lines);
 	}
 
-	public File generateInvoiceDoc(Long id) throws IOException {
+	public File generateInvoiceDoc(Long id) throws IOException, URISyntaxException {
 		InvoiceDocResponse response = null;
 		InvoiceDTO dto = super.read(id);
 

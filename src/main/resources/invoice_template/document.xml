@@ -300,7 +300,7 @@
 					<w:szCs w:val="16"/>
 					<w:lang w:eastAsia="fr-FR"/>
 				</w:rPr>
-				<w:t>(acquisitore+PM+Team)</w:t>
+				<w:t></w:t>
 			</w:r>
 			<w:r>
 				<w:rPr>
