@@ -33,6 +33,8 @@ public class ProfitAndLossResponse {
 
 	private String collaboratorCost;
 
+	private Float profit;
+
 	private Float cp;
 
 	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid,
@@ -50,6 +52,7 @@ public class ProfitAndLossResponse {
 		projectName = dto.getName();
 		id = dto.getId();
 		this.total = total.toString();
+		profit = total - (totalCollaboratorsCost + thirdPartyCosts);
 		this.paid = paid.toString();
 		this.notPaid = notPaid.toString();
 		this.thirdPartyCosts = thirdPartyCosts.toString();
