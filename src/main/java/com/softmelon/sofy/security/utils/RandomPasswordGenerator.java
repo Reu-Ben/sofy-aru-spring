@@ -35,6 +35,7 @@ public class RandomPasswordGenerator {
 			password[i] = password[randomPosition];
 			password[randomPosition] = temp;
 		}
+		System.out.println("\n \n lenght" + password.length );
 		return new String(password);
 	}
 

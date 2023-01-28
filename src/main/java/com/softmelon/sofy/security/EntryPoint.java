@@ -38,7 +38,7 @@ public class EntryPoint extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		//http.cors().disable();
+		// http.cors().disable();
 		if (enableSecurity) {
 			System.out.println("Security enabled ");
 			http.csrf().disable().authorizeRequests().antMatchers(ignorePaths()).permitAll().anyRequest()
@@ -48,12 +48,12 @@ public class EntryPoint extends WebSecurityConfigurerAdapter {
 			System.out.println("Security disabled ");
 			http.csrf().disable().authorizeRequests().antMatchers("/**").permitAll().anyRequest().authenticated();
 		}
-		
+
 		http.cors();
 	}
 
 	private final String[] ignorePaths() {
-		String paths[] = {  "/login", "/swagger-ui/index.html/**", "/*" };
+		String paths[] = { "/login", "/forgot_password", "/swagger-ui/index.html/**", "/*", "/reset_password" };
 		return paths;
 	}
 

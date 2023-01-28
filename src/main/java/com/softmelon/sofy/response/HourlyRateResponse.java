@@ -17,7 +17,6 @@ public class HourlyRateResponse {
 		hourTarriff = hourlyRateDTO.getHourTarriff();
 		hourCost = hourlyRateDTO.getHourCost();
 		validFrom = hourlyRateDTO.getValidFrom().toString().substring(0, 10);
-
 	}
 
 }

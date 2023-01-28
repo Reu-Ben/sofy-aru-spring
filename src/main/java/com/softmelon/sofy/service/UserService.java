@@ -24,6 +24,7 @@ import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.exceptions.EmailInvalid;
 import com.softmelon.sofy.exceptions.PagableException;
 import com.softmelon.sofy.exceptions.PasswordMisMatchException;
+import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.exceptions.UserExistsException;
 import com.softmelon.sofy.exceptions.UserNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -217,11 +218,12 @@ public class UserService extends PublicService<User, UserDTO> {
 				.orElseThrow(() -> new UserNotFoundException(
 						String.format(USER_NOT_FOUND_MESSAGE, "email", passwordResetRequest.getEmail())));
 
-		String password = passwordGenerator.getPassword(7);
-		foundUser.setPassword(passwordEncoder.encode(password));
+		String password = passwordGenerator.getPassword(4);
+		// foundUser.setPassword();
+		foundUser.setResetPasswordToken(passwordEncoder.encode(password));
 		mailService.sendEMailWithAuthentication(foundUser.getEmail(), "code : " + password, "RESET PASSWORD");
 		repository.save(foundUser);
-
+		System.out.println("\n \n \n \n OTP  _ " + password);
 	}
 
 	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {
@@ -255,18 +257,6 @@ public class UserService extends PublicService<User, UserDTO> {
 		super.update(user);
 	}
 
-	private String buildMail(String name, String link) {
-		return "<p>Hello, " + name + "</p>" + "<p>You have requested to reset your password.</p>"
-				+ "<p>Click the link below to change your password:</p>" + "<p><a href=\"" + link
-				+ "\">Change my password</a></p>" + "<br>" + "<p>Ignore this email if you do remember your password, "
-				+ "or you have not made the request.</p>";
-	}
-
-	private String buildDefaultPasswordMail(String name, String temporalPassword, String message) {
-		return "<p>Hello, " + name + "</p>Here is your temporal password:<b>" + temporalPassword
-				+ "</b><p>Please update your password after login.</p>" + message;
-	}
-
 	public List<ProjectManageresResponse> getProjectManagers() {
 		return super.findAll().stream().map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
 	}
@@ -293,5 +283,22 @@ public class UserService extends PublicService<User, UserDTO> {
 	private List<ListOfProjectsResponse> getUserProjects(Long userID) {
 		return projectRepository.findAllByProjectManagerId(userID).stream()
 				.map(p -> new ListOfProjectsResponse(projectMapper.toDTO(p))).collect(Collectors.toList());
+	}
+
+	public void changeUserPassword(String code, String newPassword, String email) {
+		Optional<User> user = ((UserRepository) repository).findByEmail(email);
+
+		if (user.isPresent()) {
+			User foundUser = user.get();
+			if (passwordEncoder.matches(code, foundUser.getResetPasswordToken())) {
+				foundUser.setPassword(passwordEncoder.encode(newPassword));
+				foundUser.setResetPasswordToken(null);
+				super.update(super.mapper.toDTO(foundUser));
+			} else {
+				throw new ResourceNotFoundException("The specified CODE IS WRONG");
+			}
+		} else {
+			throw new ResourceNotFoundException("User Is not present ");
+		}
 	}
 }
