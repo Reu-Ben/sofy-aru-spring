@@ -1,26 +1,23 @@
 package com.softmelon.sofy.response;
 
-import java.util.Date;
-
 import com.softmelon.sofy.dto.HourlyRateDTO;
 
 import lombok.Data;
 
 @Data
 public class HourlyRateResponse {
-	
+
 	private String hourTarriff;
 
 	private String hourCost;
 
-	private Date validFrom;
-	
+	private String validFrom;
+
 	public HourlyRateResponse(HourlyRateDTO hourlyRateDTO) {
 		hourTarriff = hourlyRateDTO.getHourTarriff();
 		hourCost = hourlyRateDTO.getHourCost();
-		validFrom = hourlyRateDTO.getValidFrom();
-		
-		
+		validFrom = hourlyRateDTO.getValidFrom().toString().substring(0, 10);
+
 	}
 
 }
