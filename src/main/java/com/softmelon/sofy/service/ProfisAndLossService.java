@@ -73,13 +73,13 @@ public class ProfisAndLossService {
 		return response;
 	}
 
-	private String getPartyCosts(Long ProjectId) {
+	private Float getPartyCosts(Long ProjectId) {
 		thirdPartyCosts = 0F;
 
 		partyService.findAllByProjectId(ProjectId).forEach(party -> {
 			thirdPartyCosts += party.getCost();
 		});
-		return String.valueOf(thirdPartyCosts);
+		return (thirdPartyCosts);
 	}
 
 	private Float calculateTotalOfAproject(Long projectid, Boolean isPaid) {
