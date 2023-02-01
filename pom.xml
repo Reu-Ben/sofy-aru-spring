@@ -133,6 +133,7 @@
 				</configuration>
 			</plugin>
 		</plugins>
+		<finalName>sofy_docker</finalName>
 	</build>
 
 </project>
