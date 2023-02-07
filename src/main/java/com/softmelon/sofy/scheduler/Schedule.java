@@ -30,7 +30,7 @@ public class Schedule {
 
 	private String toSend;
 
-	@Scheduled(cron = "*/3 * * * * *")
+	@Scheduled(cron = "0 1 1 * * *")
 	public void cronJobSch() throws ParseException {
 		toSend = "";
 		String mailTo = birthDaySettingsService.read(1L).getMailTo();
@@ -38,7 +38,6 @@ public class Schedule {
 
 		if (mailTo != null) {
 			for (PersonDTO person : personService.getAllAproachingBirthdays()) {
-				System.out.println("FOUND  " + person.getName());
 
 				String composition = person.getName() + " " + person.getSurname() + " Date : " + person.getDateOfBirth()
 						+ "\n " + "Address :" + person.getGiftAddress() + " Phone :" + person.getPrivatePhoneNumber();

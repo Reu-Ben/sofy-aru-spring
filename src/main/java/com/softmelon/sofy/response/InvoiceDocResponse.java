@@ -38,16 +38,16 @@ public class InvoiceDocResponse {
 	private String terminePagamentoFattura; // 30 giorni netto
 
 	private String invoiceNumber;
-	
+
 	private Boolean isCompany;
 
 	public InvoiceDocResponse(InvoiceDTO invoice, CompanyDTO company, List<TeamMemberDTO> teamMembers) {
-		isCompany= true;
+		isCompany = true;
 		greeting = invoice.getProject().getRefereeSex().equals(SexEnum.MALE) ? "Egregio Signore" : "Gentile Signora";
 		invoiceReferee = invoice.getProject().getInvoiceReferee();
 		this.societa = company.getName();
 		cap = company.getNpa();
-		invoiceNumber= invoice.getUId();
+		invoiceNumber = invoice.getUId();
 		this.via = company.getAddress();
 		this.cita = company.getMunicipality();
 		docDate = invoice.getDocumentDate().toString().substring(0, 10);
@@ -73,7 +73,9 @@ public class InvoiceDocResponse {
 		cap = person.getNpa();
 		docDate = invoice.getDocumentDate().toString().substring(0, 10);
 		project_number = invoice.getProject().getProjectId();
-		aruReferee = "N/A";
+		if (person.getAruReferee() != null) {
+			aruReferee = person.getAruReferee().getInitials();
+		}
 		this.teamMembers = getTeamMembers(teamMembers);
 		greetings = "Lieti di contribuire al vostro successo";
 		if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
