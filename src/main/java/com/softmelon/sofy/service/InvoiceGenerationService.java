@@ -10,7 +10,7 @@ import java.nio.file.FileSystems;
 import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.Resource;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +26,16 @@ public class InvoiceGenerationService {
 	@Autowired
 	private FileZipper fileZipper;
 
-	private InputStream getInvoiceTemplate() throws IOException {
+	@Value("${wordDocumentOutputPath}")
+	private String outPutPath;
+
+	@Value("${directoryToZip}")
+	private String directoryToZip;
+
+	@Value("${xmlDocumentPath}")
+	private String xmlDocumentPath;
+
+	private InputStream getCompanyInvoiceTemplate() throws IOException {
 		return resourceLoader.getResource("classpath:invoice_template/document.xml").getInputStream();
 	}
 
@@ -34,8 +43,14 @@ public class InvoiceGenerationService {
 		return resourceLoader.getResource("classpath:private_invoice_template/document.xml").getInputStream();
 	}
 
-	private Resource getFilesForElaboration() throws IOException {
-		return resourceLoader.getResource("classpath:invoice_elaboration/word/document.xml");
+	private File copyStream(String data) throws IOException, URISyntaxException {
+
+		final String lineSeperator = FileSystems.getDefault().getSeparator();
+		FileWriter writerObj = new FileWriter(new File(this.xmlDocumentPath.trim()), false);
+		writerObj.write(data);
+		writerObj.close();
+		return createZip(this.directoryToZip.trim(),
+				this.outPutPath.trim() + lineSeperator + "file" + genRandomNumbver() + ".docx");
 	}
 
 	private String converDataOfInputStreamToString(InputStream stream) throws IOException {
@@ -59,7 +74,7 @@ public class InvoiceGenerationService {
 
 		String origionalFile;
 		if (response.getIsCompany()) {
-			origionalFile = converDataOfInputStreamToString(getInvoiceTemplate());
+			origionalFile = converDataOfInputStreamToString(getCompanyInvoiceTemplate());
 		} else {
 			origionalFile = converDataOfInputStreamToString(getPrivateInvoiceTemplate());
 		}
@@ -91,30 +106,6 @@ public class InvoiceGenerationService {
 			return null;
 		}
 
-	}
-
-	private File copyStream(String data) throws IOException, URISyntaxException {
-
-		final String lineSeperator = FileSystems.getDefault().getSeparator();
-
-		Resource xmlDocument = getFilesForElaboration();
-
-		String directoryToZip = resourceLoader.getResource("classpath:invoice_elaboration").getURL().toString()
-				.replaceAll("file:", "");
-
-		System.out.println("Directory to zip " + directoryToZip);
-
-		System.out.println("CURRENT PATH : " + xmlDocument.getURL().toString().replaceAll("file:", ""));
-
-		FileWriter writerObj = new FileWriter(xmlDocument.getURL().toString().replaceAll("file:", ""), false);
-
-		writerObj.write(data);
-		writerObj.close();
-
-		System.out.println("DIrectory to zip : " + directoryToZip);
-
-		return createZip(directoryToZip, System.getProperty("user.dir") + lineSeperator + "invoice_elaboration_files"
-				+ lineSeperator + "output" + lineSeperator + "file" + genRandomNumbver() + ".docx");
 	}
 
 	private int genRandomNumbver() {
