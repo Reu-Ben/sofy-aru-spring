@@ -59,6 +59,9 @@ public class CreatePersonRequest {
 	private Boolean birthDayReminder;
 
 	private String professionalExperiences;
+	
+	@Nullable
+	private Long aruRefereeId;
 
 	@Nullable
 	private List<PersonRefereeInformationRequest> refereeInformation;

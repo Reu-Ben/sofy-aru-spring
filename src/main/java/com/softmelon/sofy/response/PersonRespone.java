@@ -1,6 +1,7 @@
 package com.softmelon.sofy.response;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -74,6 +75,8 @@ public class PersonRespone {
 
 	private Boolean showBirthdayAddress;
 
+	private List<ProjectManageresResponse> aruRefereeId;
+
 	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails,
 			List<CandidatedProjectsDTO> candidatedProjects) {
 
@@ -99,7 +102,9 @@ public class PersonRespone {
 		mail = person.getMail();
 		privateMail = person.getPrivateMail();
 		notes = person.getNotes();
-
+		if (person.getAruReferee() != null) {
+			aruRefereeId = Arrays.asList(new ProjectManageresResponse(person.getAruReferee()));
+		}
 		if (person.getProfessionalSector() != null) {
 			professionalSectorId.add(new ListOfSectors(person.getProfessionalSector()));
 		}

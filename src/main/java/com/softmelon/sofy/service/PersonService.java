@@ -49,6 +49,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	private PersonRepository personRepository;
 
 	@Autowired
+	private UserService userService;
+
+	@Autowired
 	private CompanyRepository companyRepository;
 
 	@Autowired
@@ -158,7 +161,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		request.getPersonTypeIds().forEach(id -> {
 			type.add(personTypeService.read(id));
 		});
-
+		if (request.getAruRefereeId() != null) {
+			person.setAruReferee(userService.read(request.getAruRefereeId()));
+		}
 		person.setProfessionalExperiences(request.getProfessionalExperiences());
 		person.setType(type);
 		person.setTribute(request.getTribute());
@@ -225,7 +230,6 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	public void updatePerson(UpdatePersonRequest request, Long id) {
 
-		System.out.println("DATA : " + request.toString());
 		PersonDTO person = super.read(id);
 		cleanBeforeUpdate(person);
 		List<PersonBelonginListDTO> personBelongings = person.getBelongingList();
@@ -238,6 +242,10 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 		if (request.getCountryId() != null) {
 			person.setNation(countryService.read(request.getCountryId()));
+		}
+
+		if (request.getAruRefereeId() != null) {
+			person.setAruReferee(userService.read(request.getAruRefereeId()));
 		}
 		person.setDateOfBirth(request.getDateOfBirth());
 		person.setPrivateMail(request.getPrivateMail());

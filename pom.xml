@@ -132,8 +132,19 @@
 					</excludes>
 				</configuration>
 			</plugin>
+			
+			 <plugin>
+                <groupId>com.google.cloud.tools</groupId>
+                <artifactId>jib-maven-plugin</artifactId>
+                <version>3.0.0</version>
+                <configuration>
+                    <to>
+                        <image>sofy_docker</image>
+                    </to>
+                </configuration>
+            </plugin>
 		</plugins>
-		<finalName>sofy_docker</finalName>
+		<finalName>sofy</finalName>
 	</build>
 
 </project>

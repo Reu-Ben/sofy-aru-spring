@@ -11,6 +11,7 @@ import com.softmelon.sofy.dto.ClientTypesDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
+import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Company;
 import com.softmelon.sofy.repository.CompanyRepository;
@@ -195,6 +196,9 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	}
 
 	public void createClientType(CreateClientTypeRequest req) {
+		if (req.getReq() == null || req.getReq().length() == 0) {
+			throw new ResourceNotFoundException("Please specify a name");
+		}
 		ClientTypesDTO type = new ClientTypesDTO();
 		type.setType(req.getReq());
 		clientTypeService.create(type);

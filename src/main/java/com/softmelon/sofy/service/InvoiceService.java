@@ -51,10 +51,15 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 
 	public void save(CreateInvoiceRequest req) {
 
+		String size = String.valueOf(super.findAll().size());
+		String ret = "";
+		if (size.length() == 1) {
+			ret = "000" + size;
+		}
+
 		Date date = new Date();
 		SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yy");
-		String uId = formatter.format(date).split("/")[2] + formatter.format(date).split("/")[1] + "-"
-				+ super.findAll().size();
+		String uId = formatter.format(date).split("/")[2] + formatter.format(date).split("/")[1] + "-" + ret;
 
 		final InvoiceDTO invoice = new InvoiceDTO();
 		invoice.setDiscountType(req.getDiscountType());

@@ -272,7 +272,7 @@
 					<w:szCs w:val="16"/>
 					<w:lang w:eastAsia="fr-FR"/>
 				</w:rPr>
-				<w:t xml:space="preserve">/Lr </w:t>
+				<w:t xml:space="preserve"> </w:t>
 			</w:r>
 			<w:r>
 				<w:rPr>
@@ -282,7 +282,7 @@
 					<w:szCs w:val="16"/>
 					<w:lang w:eastAsia="fr-FR"/>
 				</w:rPr>
-				<w:t>(acquisitore+PM+Team)</w:t>
+				<w:t></w:t>
 			</w:r>
 			<w:r>
 				<w:rPr>
@@ -413,7 +413,7 @@
 					<w:sz w:val="28"/>
 					<w:szCs w:val="28"/>
 				</w:rPr>
-				<w:t xml:space="preserve">FATTURA N </w:t>
+				<w:t xml:space="preserve">FATTURA N. </w:t>
 			</w:r>
 			<w:r>
 				<w:rPr>

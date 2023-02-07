@@ -290,7 +290,7 @@
 					<w:szCs w:val="16"/>
 					<w:lang w:eastAsia="fr-FR"/>
 				</w:rPr>
-				<w:t xml:space="preserve">/Lr </w:t>
+				<w:t xml:space="preserve"> </w:t>
 			</w:r>
 			<w:r>
 				<w:rPr>

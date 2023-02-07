@@ -71,4 +71,6 @@ public class PersonDTO extends AuditDTO {
 
 	private Boolean birthDayReminder;
 
+	private UserDTO aruReferee;
+
 }

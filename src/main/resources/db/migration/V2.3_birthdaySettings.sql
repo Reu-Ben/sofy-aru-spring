@@ -1,1 +1,1 @@
-INSERT IGNORE INTO  `sofy`.`birthdaysettings` (`id`, `days`) VALUES (1,'3');
+INSERT IGNORE INTO  `sofy`.`BirthdaySettings` (`id`, `days`) VALUES (1,'3');

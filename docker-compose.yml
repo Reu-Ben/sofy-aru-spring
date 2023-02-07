@@ -1,0 +1,40 @@
+version: "3.3"
+
+services:
+  reuben-back:
+    command: ["/bin/bash"]
+    image: NOME SOFY
+    restart: always
+    networks:
+      - reuben-network
+    ports:
+      - "8080:8080"
+    depends_on:
+      - reubendb
+    environment: 
+      SPRING_DATASOURCE_URL: jdbc:mysql://reubendb:3306/reuben?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: reuben
+      SPRING_DATASOURCE_PASSWORD: reuben
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+  # Database Service (Mysql)
+  reubendb:
+    image: mysql:8.0.28
+    networks:
+      - reuben-network
+    ports:
+      - "3306:3306"
+    restart: always
+    environment:
+     - MYSQL_DATABASE=reuben
+     - MYSQL_ROOT_PASSWORD=reuben
+    command: mysqld --lower_case_table_names=1 --skip-ssl --character_set_server=utf8mb4 --explicit_defaults_for_timestamp
+    volumes:
+      - reubendb-data:/var/lib/mysql
+volumes:
+  reubendb-data: {}
+networks:
+  reuben-network:
+     driver: bridge

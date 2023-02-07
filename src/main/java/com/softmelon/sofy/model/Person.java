@@ -86,4 +86,7 @@ public class Person extends AuditModel {
 
 	private Boolean birthDayReminder;
 
+	@OneToOne
+	private User aruReferee;
+
 }
