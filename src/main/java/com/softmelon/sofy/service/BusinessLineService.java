@@ -21,15 +21,15 @@ public class BusinessLineService extends PublicService<BusinessLine, BusinessLin
 	private BusinessLineTypeService businessLineTypeService;
 
 	public List<BusinessLinesChildResponse> findBusinessLines() {
-		return super.findAll().stream().map(bLine -> new BusinessLinesChildResponse(bLine))
-				.collect(Collectors.toList());
+		return super.findAll().stream().sorted((obj1, obj2) -> obj1.getBusinessLine().compareTo(obj2.getBusinessLine()))
+				.map(bLine -> new BusinessLinesChildResponse(bLine)).collect(Collectors.toList());
 	}
 
 	public void createChild(CreateChildBusinessLine req) {
 		BusinessLineTypeDTO type = businessLineTypeService.read(req.getParentId());
 		BusinessLineDTO dto = new BusinessLineDTO();
 		dto.setBusinessLine(req.getType());
- 		type.setBusinessLine(Arrays.asList(dto));
+		type.setBusinessLine(Arrays.asList(dto));
 		businessLineTypeService.update(type);
 	}
 }
