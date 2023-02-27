@@ -22,20 +22,20 @@ public class HomeController {
 	public ResponseEntity<?> numerOfProjects() {
 		return ResponseEntity.status(HttpStatus.OK).body(homeService.numebrOfProjects());
 	}
-	
+
 	@GetMapping("/companies")
 	public ResponseEntity<?> companies() {
 		return ResponseEntity.status(HttpStatus.OK).body(homeService.numberOfCompanies());
 	}
-	
+
 	@GetMapping("/people")
 	public ResponseEntity<?> people() {
 		return ResponseEntity.status(HttpStatus.OK).body(homeService.numberOfPeople());
 	}
-	
+
 	@GetMapping("/users")
 	public ResponseEntity<?> users() {
-		return ResponseEntity.status(HttpStatus.OK).body(homeService.numberOfPeople());
+		return ResponseEntity.status(HttpStatus.OK).body(homeService.numberOfUsers());
 	}
 
 }
