@@ -14,6 +14,7 @@ import com.softmelon.sofy.response.ListOfCoutrieResponse;
 public class CountryService extends PublicService<Country, CountryDTO> {
 
 	public List<ListOfCoutrieResponse> findAllCountries() {
-		return super.findAll().stream().map(country -> new ListOfCoutrieResponse(country)).collect(Collectors.toList());
+		return super.findAll().stream().sorted((c1, c2) -> c1.getName().compareTo(c2.getName()))
+				.map(country -> new ListOfCoutrieResponse(country)).collect(Collectors.toList());
 	}
 }
