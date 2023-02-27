@@ -314,8 +314,8 @@
                            <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                               <tr>
                                  <td>
-                                    <p>Hi there !!first_name!!, </p>
-                                    <p>Please use the passowrd indicated below to access your account and make sure to change it after you login</p>
+                                    <p>Salve,  !!first_name!!, </p>
+                                    <p>Puo usare le credenziali indicate in questa mail per accedere a Sofy, la pregiamo di modificare la password una volta che effettua l'accesso</p>
                                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="btn btn-primary">
                                        <tbody>
                                           <tr>
