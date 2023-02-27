@@ -15,7 +15,8 @@ import com.softmelon.sofy.response.ListOfSectors;
 public class SectorService extends PublicService<Sector, SectorDTO> {
 
 	public List<ListOfSectors> getSectors() {
-		return super.findAll().stream().map(sector -> new ListOfSectors(sector)).collect(Collectors.toList());
+		return super.findAll().stream().sorted((val, val1) -> val.getName().compareTo(val1.getName()))
+				.map(sector -> new ListOfSectors(sector)).collect(Collectors.toList());
 	}
 
 	public void createSector(CreateSectorRequest req) {
