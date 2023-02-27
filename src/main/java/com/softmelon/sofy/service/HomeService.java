@@ -31,11 +31,11 @@ public class HomeService {
 		return Arrays.asList(new GenericIntegerResponse(companyService.findAll().size()));
 	}
 
-	public List<GenericIntegerResponse> numberOfPeople() {
+	public List<GenericIntegerResponse> numberOfUsers() {
 		return Arrays.asList(new GenericIntegerResponse(userService.findAll().size()));
 	}
 
-	public List<GenericIntegerResponse> users() {
+	public List<GenericIntegerResponse> numberOfPeople() {
 		return Arrays.asList(new GenericIntegerResponse(personService.findAll().size()));
 	}
 }
