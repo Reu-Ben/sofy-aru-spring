@@ -15,8 +15,8 @@ import com.softmelon.sofy.response.BusinessLinesResponse;
 public class BusinessLineTypeService extends PublicService<BusinessLineType, BusinessLineTypeDTO> {
 
 	public List<BusinessLinesResponse> findBusinessLines() {
-		return super.findAll().stream().map(business -> new BusinessLinesResponse(business))
-				.collect(Collectors.toList());
+		return super.findAll().stream().sorted((obj1, obj2) -> obj1.getType().compareTo(obj2.getType()))
+				.map(business -> new BusinessLinesResponse(business)).collect(Collectors.toList());
 	}
 
 	public void createParent(CreateBusinessLineParentRequest req) {
