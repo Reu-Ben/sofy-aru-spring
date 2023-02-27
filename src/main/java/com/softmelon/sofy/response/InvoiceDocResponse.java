@@ -51,8 +51,9 @@ public class InvoiceDocResponse {
 		this.via = company.getAddress();
 		this.cita = company.getMunicipality();
 		docDate = invoice.getDocumentDate().toString().substring(0, 10);
-		System.out.println("ARU REFEREE " + company.getAruReferee());
-		aruReferee = company.getAruReferee().getInitials();
+		if (company.getAruReferee() != null) {
+			aruReferee = company.getAruReferee().getInitials();
+		}
 		project_number = invoice.getProject().getProjectId();
 		this.teamMembers = getTeamMembers(teamMembers);
 		greetings = "Lieti di contribuire al successo della vostra azienda";
