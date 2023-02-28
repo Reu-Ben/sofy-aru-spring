@@ -98,8 +98,19 @@ public class UserService extends PublicService<User, UserDTO> {
 
 		if (((UserRepository) repository).findByEmail(createUserRequest.getEmail()).isEmpty()) {
 			if (!mailService.isValidEmailAddress(createUserRequest.getEmail())) {
-				throw new EmailInvalid("The specified Email is Invalid");
+				throw new EmailInvalid("La mail specificata non è corretta");
 			}
+
+			if (createUserRequest.getHourlyRateRequest().getHourCost() == null
+					|| createUserRequest.getHourlyRateRequest().getHourCost().isBlank()) {
+				throw new ResourceNotFoundException("Specificare Il costo orario Collaboratore");
+			}
+
+			if (createUserRequest.getHourlyRateRequest().getHourTarriff() == null
+					|| createUserRequest.getHourlyRateRequest().getHourTarriff().isBlank()) {
+				throw new ResourceNotFoundException("Specificare Il tariffa oraria Collaboratore");
+			}
+
 			Set<RoleDTO> auth = new HashSet<>();
 			UserDTO user = new UserDTO();
 			String randomPassword = passwordGenerator.getPassword(6);
@@ -120,6 +131,7 @@ public class UserService extends PublicService<User, UserDTO> {
 			user.setIsCredentialsNonExpired(true);
 			UserDTO created = super.create(user);
 			HourlyRateDTO rate = new HourlyRateDTO();
+
 			rate.setHourCost(createUserRequest.getHourlyRateRequest().getHourCost());
 			rate.setHourTarriff(createUserRequest.getHourlyRateRequest().getHourTarriff());
 			rate.setValidFrom(createUserRequest.getHourlyRateRequest().getValidFrom());
