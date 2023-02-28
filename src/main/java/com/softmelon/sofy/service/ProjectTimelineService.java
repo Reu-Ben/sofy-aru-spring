@@ -77,7 +77,10 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 	public void updateTimeLine(Long id, CreateProjectTimeLineRequest request) {
 		ProjectTimeLineDTO timeLine = super.read(id);
-		timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+
+		if (request.getBusinessLineId() != null) {
+			timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+		}
 
 		if (request.getCandidateId() != null) {
 			timeLine.setCandidate(personService.read(request.getCandidateId()));
