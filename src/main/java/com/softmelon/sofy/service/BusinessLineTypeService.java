@@ -9,6 +9,7 @@ import com.softmelon.sofy.dto.BusinessLineTypeDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.BusinessLineType;
 import com.softmelon.sofy.request.CreateBusinessLineParentRequest;
+import com.softmelon.sofy.response.BusinessLinesChildResponse;
 import com.softmelon.sofy.response.BusinessLinesResponse;
 
 @Service
@@ -17,6 +18,11 @@ public class BusinessLineTypeService extends PublicService<BusinessLineType, Bus
 	public List<BusinessLinesResponse> findBusinessLines() {
 		return super.findAll().stream().sorted((obj1, obj2) -> obj1.getType().compareTo(obj2.getType()))
 				.map(business -> new BusinessLinesResponse(business)).collect(Collectors.toList());
+	}
+
+	public List<BusinessLinesChildResponse> findBusinessLinesByParentId(Long id) {
+		return super.read(id).getBusinessLine().stream().map(bL -> new BusinessLinesChildResponse(bL))
+				.collect(Collectors.toList());
 	}
 
 	public void createParent(CreateBusinessLineParentRequest req) {

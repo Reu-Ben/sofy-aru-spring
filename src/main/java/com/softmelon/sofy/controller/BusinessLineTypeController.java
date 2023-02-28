@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,6 +26,11 @@ public class BusinessLineTypeController {
 	@GetMapping("/findAll")
 	public ResponseEntity<?> getAllBusinessLines() {
 		return ResponseEntity.status(HttpStatus.OK).body(businessLineTypeService.findBusinessLines());
+	}
+
+	@GetMapping("/find-By-parent-Id/{id}")
+	public ResponseEntity<?> findActivitiesOfABusinessLine(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(businessLineTypeService.findBusinessLinesByParentId(id));
 	}
 
 	@PostMapping("/create-parent")
