@@ -56,8 +56,21 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 			timeLine.setProject(projectService.read(request.getProjectId()));
 
 		}
-		timeLine.setHours(request.getHours());
-		timeLine.setMins(convertMinsToCents(request.getMins()));
+		if (request.getMins() != null) {
+			timeLine.setOrigionalMins(request.getMins());
+			timeLine.setMins(convertMinsToCents(request.getMins()));
+		} else {
+			timeLine.setOrigionalMins(0F);
+			timeLine.setMins(0F);
+
+		}
+		if (request.getHours() != null) {
+			timeLine.setHours(request.getHours());
+
+		} else {
+			timeLine.setHours(0F);
+		}
+
 		if (request.getCollaboratorId() != null) {
 			timeLine.setCollaborator(userService.read(request.getCollaboratorId()));
 
@@ -91,9 +104,22 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setDate(request.getDate());
 		timeLine.setDetails(request.getActivityDetails());
 		timeLine.setProject(projectService.read(request.getProjectId()));
-		timeLine.setHours(request.getHours());
+		if (request.getHours() != null) {
+			timeLine.setHours(request.getHours());
+
+		} else {
+			timeLine.setHours(0F);
+		}
+
 		timeLine.setInvoiced(false);
-		timeLine.setMins(convertMinsToCents(request.getMins()));
+		if (request.getMins() != null) {
+			timeLine.setOrigionalMins(request.getMins());
+			timeLine.setMins(convertMinsToCents(request.getMins()));
+		} else {
+			timeLine.setOrigionalMins(0F);
+			timeLine.setMins(0F);
+
+		}
 		super.update(timeLine);
 	}
 
@@ -109,8 +135,6 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 			if (!tL.getInvoiced()) {
 
 				Long memberId = tL.getCollaborator().getId();
-
-				System.out.println("MEMBER ID : " + memberId + " project Id : " + projectId);
 
 				TeamMemberDTO tMember = memberService.findByMemberIdAndProjectId(memberId, projectId);
 

@@ -33,4 +33,6 @@ public class ProjectTimeLineDTO extends AuditDTO {
 
 	private Boolean invoiced;
 
+	private Float origionalMins;
+
 }

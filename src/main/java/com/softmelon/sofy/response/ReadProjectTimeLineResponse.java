@@ -24,13 +24,13 @@ public class ReadProjectTimeLineResponse {
 
 	private String activityDetails;
 
-	private Long pId ;
-	
+	private Long pId;
+
 	private String collaborator;
 
 	public ReadProjectTimeLineResponse(ProjectTimeLineDTO dto) {
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
-		pId= dto.getProject().getId();
+		pId = dto.getProject().getId();
 		if (dto.getCandidate() != null) {
 			candidateId.add(new PersonNameResponse(dto.getCandidate()));
 		}
@@ -43,7 +43,7 @@ public class ReadProjectTimeLineResponse {
 
 		}
 		hours = dto.getHours();
-		mins = dto.getMins() * 60 / 100;
+		mins = dto.getOrigionalMins();
 		activityDetails = dto.getDetails();
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
 	}

@@ -33,6 +33,8 @@ public class ProjectTimeLine extends AuditModel {
 
 	private String details;
 
+	private Float origionalMins;
+	
 	@OneToOne
 	private User collaborator;
 
