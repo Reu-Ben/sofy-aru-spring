@@ -92,7 +92,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		List<PersonNameResponse> clients = new ArrayList<>();
 		for (PersonDTO p : super.findAll()) {
 			p.getType().forEach(t -> {
-				if (t.getType().equals("CLIENT")) {
+				if (t.getType().equals("CLIENTE")) {
 					clients.add(new PersonNameResponse(p));
 				}
 			});
