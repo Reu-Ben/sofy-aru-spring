@@ -78,7 +78,9 @@ public class PersonCardsResponse {
 		residenceAddress = dto.getResidenceAddress();
 		npa = dto.getNpa();
 		municipality = dto.getMunicipality();
-		country = dto.getNation().getName();
+		if (dto.getNation() != null) {
+			country = dto.getNation().getName();
+		}
 		mail = dto.getMail();
 		nationality = dto.getNationality();
 		belongingList = dto.getBelongingList().stream().map(l -> l.getType()).collect(Collectors.toList()).toString();
@@ -95,13 +97,13 @@ public class PersonCardsResponse {
 		String pTypeComposer = "";
 
 		for (PersonTypeDTO p : dto.getType()) {
-			if (p.getType().equals("POTENTIAL CANDIDATE")) {
+			if (p.getType().equals("POTENZIALE CANDIDATO")) {
 				pTypeComposer += "PC ";
 			}
-			if (p.getType().equals("REFEREE")) {
+			if (p.getType().equals("REFERENTE")) {
 				pTypeComposer += "REF ";
 			}
-			if (p.getType().equals("CLIENT")) {
+			if (p.getType().equals("CLIENTE")) {
 				pTypeComposer += "CL ";
 			}
 		}
