@@ -26,7 +26,7 @@ public class ControllerAdvice {
 	@ExceptionHandler(ResourceNotFoundException.class)
 	public ResponseEntity<?> resourceNotFoundExcepEntity(ResourceNotFoundException ex) {
 		Map<String, String> response = new HashMap<>();
-		response.put("mesasge :", ex.getMessage());
+		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
 

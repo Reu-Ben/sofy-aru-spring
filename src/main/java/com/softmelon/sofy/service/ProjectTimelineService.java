@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
+import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.ProjectTimeLine;
 import com.softmelon.sofy.repository.ProjectTimeLineRepository;
@@ -42,6 +43,8 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 		if (request.getBusinessLineId() != null) {
 			timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+		} else {
+			throw new ResourceNotFoundException("Specificare tipo di attività");
 		}
 
 		if (request.getCandidateId() != null) {
