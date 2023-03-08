@@ -41,7 +41,8 @@ public class HtmlCreationUtils {
 	public String parseHtmlWithUserDetails(UserDTO user, String password, String message) throws IOException {
 
 		return getUserCreatedHtmlPage().replaceAll("!!first_name!!", user.getName() + " " + user.getSurname())
-				.replaceAll("..password..", password).replaceAll("!!message!!", message);
+				.replaceAll("..password..", password).replaceAll("!!message!!", message)
+				.replaceAll("!!mail!!", user.getEmail());
 	}
 
 }

@@ -106,6 +106,16 @@ public class UserService extends PublicService<User, UserDTO> {
 				throw new ResourceNotFoundException("Specificare Il costo orario Collaboratore");
 			}
 
+			if (createUserRequest.getName() == null || createUserRequest.getName().isBlank()
+					|| createUserRequest.getHourlyRateRequest().getHourCost().isBlank()) {
+				throw new ResourceNotFoundException("Specificare Il nome  del Collaboratore");
+			}
+
+			if (createUserRequest.getSurname() == null || createUserRequest.getSurname().isBlank()
+					|| createUserRequest.getHourlyRateRequest().getHourCost().isBlank()) {
+				throw new ResourceNotFoundException("Specificare Il cognome del Collaboratore");
+			}
+
 			if (createUserRequest.getHourlyRateRequest().getHourTarriff() == null
 					|| createUserRequest.getHourlyRateRequest().getHourTarriff().isBlank()) {
 				throw new ResourceNotFoundException("Specificare Il tariffa oraria Collaboratore");

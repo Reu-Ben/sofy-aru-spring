@@ -331,7 +331,8 @@
                                           </tr>
                                        </tbody>
                                     </table>
-                            
+                            	    <p>Mail : !!mail!! </p>
+
                                     <p>!!message!!</p>
                                  </td>
                               </tr>
