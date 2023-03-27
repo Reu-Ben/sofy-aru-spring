@@ -23,7 +23,7 @@ public class CreatePersonRequest {
 	private List<Long> personTypeIds;
 
 	private String residenceAddress;
-
+ // CF
 	private String npa;
 
 	private String municipality;
@@ -59,7 +59,7 @@ public class CreatePersonRequest {
 	private Boolean birthDayReminder;
 
 	private String professionalExperiences;
-	
+
 	@Nullable
 	private Long aruRefereeId;
 
