@@ -1,6 +1,5 @@
 package com.softmelon.sofy.service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,9 +26,10 @@ public class BusinessLineService extends PublicService<BusinessLine, BusinessLin
 
 	public void createChild(CreateChildBusinessLine req) {
 		BusinessLineTypeDTO type = businessLineTypeService.read(req.getParentId());
+
 		BusinessLineDTO dto = new BusinessLineDTO();
 		dto.setBusinessLine(req.getType());
-		type.setBusinessLine(Arrays.asList(dto));
+		type.getBusinessLine().add(dto);
 		businessLineTypeService.update(type);
 	}
 }
