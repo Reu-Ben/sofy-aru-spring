@@ -12,6 +12,8 @@ public class PersonNameResponse {
 	private String fullName;
 
 	private String giftAddress;
+	
+	private String surname;
 
 	private String phone;
 
@@ -19,7 +21,8 @@ public class PersonNameResponse {
 
 	public PersonNameResponse(PersonDTO person) {
 		id = person.getId();
-		fullName = person.getName() + " " + person.getSurname();
+		surname = person.getSurname();
+		fullName = person.getSurname() + " " + person.getName();
 		giftAddress = person.getGiftAddress();
 		if (person.getDateOfBirth() != null) {
 			dob = person.getDateOfBirth().toString().substring(0, 10);

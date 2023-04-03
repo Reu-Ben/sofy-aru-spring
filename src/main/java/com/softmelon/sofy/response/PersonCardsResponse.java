@@ -61,18 +61,20 @@ public class PersonCardsResponse {
 
 	private String education;
 
+	private String surname;
+
 	private String workExperience;
 
 	public PersonCardsResponse(PersonDTO dto) {
 		id = dto.getId();
+		surname = dto.getSurname();
 		skills = dto.getEducation().getTechSkills();
 		education = dto.getEducation().getEducation();
 		workExperience = dto.getProfessionalExperiences();
 		sex = dto.getSex().toString();
-		fullName = dto.getName() + " " + dto.getSurname();
+		fullName = dto.getSurname() + "  " + dto.getName();
 		if (dto.getDateOfBirth() != null) {
 			dateOfBirth = dto.getDateOfBirth().toGMTString().substring(0, 11);
-
 		}
 		// state = dto.getState().toString();
 		residenceAddress = dto.getResidenceAddress();

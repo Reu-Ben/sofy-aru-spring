@@ -75,11 +75,14 @@ public class PersonRespone {
 
 	private Boolean showBirthdayAddress;
 
+	private String shippingAddress;
+
 	private List<ProjectManageresResponse> aruRefereeId;
 
 	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails,
 			List<CandidatedProjectsDTO> candidatedProjects) {
 
+		shippingAddress = person.getGiftAddress();
 		id = person.getId();
 		name = person.getName();
 		surname = person.getSurname();

@@ -9,13 +9,26 @@ public class ListOfProjectsResponse {
 
 	private Long id;
 
+	private String projectId;
+
 	private String name;
 
 	private Boolean isActive;
 
+	private String cost;
+
+	private String invoiceDate;
+
 	public ListOfProjectsResponse(ProjectDTO project) {
 		id = project.getId();
 		name = project.getName();
+		if (project.getPredictedInvoiceDate() != null) {
+			invoiceDate = project.getPredictedInvoiceDate().toString().substring(0, 10);
+		}
+		projectId = project.getProjectId();
+		project.getProjectId();
 		isActive = project.getIsActive();
+
+		cost = String.valueOf(project.getRate());
 	}
 }

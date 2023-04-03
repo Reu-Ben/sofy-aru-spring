@@ -23,6 +23,8 @@ public class ProjectCardsResponse {
 
 	private String projectManager;
 
+	private String paymentType;
+
 	private Boolean isActive;
 
 	private String state;
@@ -52,6 +54,7 @@ public class ProjectCardsResponse {
 			invoiceDueDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 11);
 
 		}
+		paymentType = project.getChargeType().toString().replace("_", " ");
 		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 		this.numberOfCandidates = numberOfCandidates;

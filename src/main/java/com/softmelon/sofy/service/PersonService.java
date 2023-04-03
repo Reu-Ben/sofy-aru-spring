@@ -85,7 +85,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	private BirthdaySettingsService birthdayService;
 
 	public List<PersonNameResponse> getAllPersonName() {
-		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
+		return super.findAll().stream().map(person -> new PersonNameResponse(person))
+				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
 	}
 
 	public List<PersonNameResponse> getAllClients() {
@@ -313,7 +314,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public List<PersonCardsResponse> findAllPeople() {
-		return super.findAll().stream().map(person -> new PersonCardsResponse(person)).collect(Collectors.toList());
+		return super.findAll().stream().map(person -> new PersonCardsResponse(person))
+				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.collect(Collectors.toList());
 	}
 
 	public List<PersonNameResponse> findAllBirthDayActivePeople() {

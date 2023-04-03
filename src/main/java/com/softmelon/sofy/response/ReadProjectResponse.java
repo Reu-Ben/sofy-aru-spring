@@ -134,6 +134,11 @@ public class ReadProjectResponse {
 			endDate = project.getEndDate().toString().substring(0, 10);
 
 		}
+
+		if (person != null) {
+			owner = person.getSurname() + " " + person.getName();
+		}
+
 		hourBudget = project.getHoursBudget();
 		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
 		notes = project.getNotes();
