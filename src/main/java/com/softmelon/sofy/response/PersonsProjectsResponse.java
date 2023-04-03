@@ -13,11 +13,15 @@ public class PersonsProjectsResponse {
 
 	private String description;
 
+	private String code;
+
 	private String startDate;
 
 	private String endDate;
 
 	private Boolean isActive;
+
+	private String businessLine;
 
 	private String projectManager;
 
@@ -42,6 +46,10 @@ public class PersonsProjectsResponse {
 		isActive = dto.getIsActive();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
 		referee = dto.getInvoiceReferee();
+		code = dto.getProjectId();
+		if (dto.getBusinessline() != null) {
+			businessLine = dto.getBusinessline().getType();
+		}
 	}
 
 	public PersonsProjectsResponse(ProjectDTO dto, String state, Long candidatedProjectsId, String date) {
@@ -60,5 +68,9 @@ public class PersonsProjectsResponse {
 		this.candidatedProjectsId = candidatedProjectsId;
 		this.state = state;
 		this.date = date.substring(0, 10);
+		code = dto.getProjectId();
+		if (dto.getBusinessline() != null) {
+			businessLine = dto.getBusinessline().getType();
+		}
 	}
 }
