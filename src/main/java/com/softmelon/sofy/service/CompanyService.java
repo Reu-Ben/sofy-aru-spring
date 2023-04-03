@@ -21,6 +21,7 @@ import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
 import com.softmelon.sofy.response.CompanyResponse;
 import com.softmelon.sofy.response.ListOfCompaniesResponse;
+import com.softmelon.sofy.response.ListOfSectors;
 import com.softmelon.sofy.response.NumberOfEmployeesResponse;
 import com.softmelon.sofy.response.PersonRefereeInformationResonse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
@@ -205,9 +206,13 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	}
 
 	public CompanyResponse findCompanyById(Long id) {
+
 		CompanyDTO company = super.read(id);
 		List<PersonRefereeInformationResonse> referee = detailsService.findAllByCompanyId(id).stream()
-				.map(d -> new PersonRefereeInformationResonse(d)).collect(Collectors.toList());
+				.map(d -> new PersonRefereeInformationResonse(d))
+				.sorted((val, val1) -> val.getRefereeFullName().compareTo(val1.getRefereeFullName()))
+				.collect(Collectors.toList());
+
 		return new CompanyResponse(company, referee);
 	}
 

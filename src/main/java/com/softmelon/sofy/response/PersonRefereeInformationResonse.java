@@ -19,8 +19,12 @@ public class PersonRefereeInformationResonse {
 	private String employmentEndDate;
 
 	private String role;
-
+	
 	private String refereeFullName;
+	
+	private String phone;
+	
+	private String email;
 
 	private Long refId;
 	
@@ -28,12 +32,14 @@ public class PersonRefereeInformationResonse {
 	public PersonRefereeInformationResonse(PersonRefereeDetailsDTO dto) {
 		id = dto.getId();
 		companyId = Arrays.asList(new CompanyListResponse(dto.getCompany()));
+		phone = dto.getPerson().getTelephoneNumber();
+		email = dto.getPerson().getMail();
 		employmentDate = dto.getDateStart().toString().substring(0, 10);
 		if (dto.getDateEnd() != null) {
 			employmentEndDate = dto.getDateEnd().toString().substring(0, 10);
 		}
 		role = dto.getRole();
-		refereeFullName = dto.getPerson().getName() + " " + dto.getPerson().getSurname();
+		refereeFullName =  dto.getPerson().getSurname() + " " +dto.getPerson().getName() ;
 		refId = dto.getPerson().getId();
 	}
 
