@@ -1,6 +1,7 @@
 package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,7 +22,6 @@ import com.softmelon.sofy.response.ClientTypeResponse;
 import com.softmelon.sofy.response.CompanyListResponse;
 import com.softmelon.sofy.response.CompanyResponse;
 import com.softmelon.sofy.response.ListOfCompaniesResponse;
-import com.softmelon.sofy.response.ListOfSectors;
 import com.softmelon.sofy.response.NumberOfEmployeesResponse;
 import com.softmelon.sofy.response.PersonRefereeInformationResonse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
@@ -211,6 +211,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		List<PersonRefereeInformationResonse> referee = detailsService.findAllByCompanyId(id).stream()
 				.map(d -> new PersonRefereeInformationResonse(d))
 				.sorted((val, val1) -> val.getRefereeFullName().compareTo(val1.getRefereeFullName()))
+				.sorted(Comparator.comparing(PersonRefereeInformationResonse::getIsWorking, Comparator.naturalOrder()))
 				.collect(Collectors.toList());
 
 		return new CompanyResponse(company, referee);
