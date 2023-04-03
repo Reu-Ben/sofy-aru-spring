@@ -3,6 +3,7 @@ package com.softmelon.sofy.response;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.softmelon.sofy.dto.ClientTypesDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
 
 import lombok.Data;
@@ -46,6 +47,8 @@ public class CompanyListResponse {
 
 	private Boolean isActive;
 
+	private String clientTypesV1;
+
 	private String web;
 
 	public CompanyListResponse(CompanyDTO company) {
@@ -58,6 +61,12 @@ public class CompanyListResponse {
 		officePhone = company.getOfficePhone();
 		if (company.getClientType() != null) {
 			clientType = company.getClientType().stream().map(type -> type.getType()).collect(Collectors.toList());
+			clientTypesV1 = "";
+			for (ClientTypesDTO type : company.getClientType()) {
+				clientTypesV1 += type.getType() + " ";
+
+			}
+
 		}
 		if (company.getSector() != null) {
 			sector = company.getSector().getName();
