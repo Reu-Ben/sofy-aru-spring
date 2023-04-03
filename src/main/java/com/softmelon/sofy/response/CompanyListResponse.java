@@ -70,6 +70,8 @@ public class CompanyListResponse {
 		}
 		if (company.getSector() != null) {
 			sector = company.getSector().getName();
+		}else {
+			sector = "N/A";
 		}
 		code = company.getCode();
 		if (company.getNumberOfEmployees() != null) {
