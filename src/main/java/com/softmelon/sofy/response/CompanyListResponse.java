@@ -70,7 +70,7 @@ public class CompanyListResponse {
 		}
 		if (company.getSector() != null) {
 			sector = company.getSector().getName();
-		}else {
+		} else {
 			sector = "N/A";
 		}
 		code = company.getCode();
@@ -85,7 +85,17 @@ public class CompanyListResponse {
 			country = company.getCountry().getName();
 		}
 
-		notes = company.getNotes();
+		if (company.getNotes() != null) {
+			if (company.getNotes().isBlank()) {
+				notes = "N/A";
+			}else {
+				notes = company.getNotes();
+			}
+
+		} else {
+			notes = "N/A";
+		}
+
 		noTouch = company.getNoTouch();
 		isActive = company.getIsActive();
 		this.web = company.getWeb();
