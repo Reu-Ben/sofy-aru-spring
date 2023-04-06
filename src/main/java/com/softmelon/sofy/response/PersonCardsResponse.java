@@ -94,6 +94,8 @@ public class PersonCardsResponse {
 		mobile = dto.getTelephoneNumber();
 		if (dto.getProfessionalSector() != null) {
 			professionalSector = dto.getProfessionalSector().getName();
+		} else {
+			professionalSector = "N/A";
 		}
 		notes = dto.getNotes();
 		String pTypeComposer = "";
