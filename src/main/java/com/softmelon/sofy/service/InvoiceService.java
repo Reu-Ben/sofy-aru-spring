@@ -102,12 +102,12 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setProject(projectService.read(req.getProjectId()));
 		invoice.setPaymentDate(req.getPaymentDate());
 		invoice.setIsPaid(req.getIsPaid());
-		invoice.setInternalNotes(req.getIntermediateClient());
 		invoice.setDiscountType(req.getDiscountType());
 		invoice.setDiscount(req.getDiscount());
 		invoice.setIva7_percent(req.getIva7_percent());
 		invoice.setIntermediateClient(req.getIntermediateClient());
 		invoice.setObject(req.getObject());
+		invoice.setInternalNotes(req.getInternalNotes());
 		super.update(invoice);
 
 	}
