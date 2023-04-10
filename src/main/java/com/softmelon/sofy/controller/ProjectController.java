@@ -118,6 +118,11 @@ public class ProjectController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
+	@GetMapping("/business-line-activities/{projectId}")
+	public ResponseEntity<?> getProjectBusinessLinesByActivitiyType(@PathVariable("projectId") Long projectId) {
+		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectActivities(projectId));
+	}
+
 	@GetMapping("/project-costs/{projectId}")
 	public ResponseEntity<?> getComplesiveProjectDetails(@PathVariable("projectId") Long projectId) {
 		return ResponseEntity.status(HttpStatus.OK).body(projectService.getProjectCost(projectId));

@@ -36,6 +36,7 @@ import com.softmelon.sofy.repository.ProjectRepository;
 import com.softmelon.sofy.repository.ProjectTimeLineRepository;
 import com.softmelon.sofy.request.CreateProjectRequest;
 import com.softmelon.sofy.request.CreateProjectTeamMembersRequest;
+import com.softmelon.sofy.response.BusinessLinesChildResponse;
 import com.softmelon.sofy.response.InvoiceCalculationResponse;
 import com.softmelon.sofy.response.InvoiceLineResponse;
 import com.softmelon.sofy.response.InvoiceResponse;
@@ -473,6 +474,15 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		});
 
 		return new ProjectCostDetailsResponse(dto, teams, invoiceDetails);
+	}
+
+	public List<BusinessLinesChildResponse> getProjectActivities(Long projectId) {
+
+		ProjectDTO project = super.read(projectId);
+
+		return project.getBusinessline().getBusinessLine().stream().map(p -> new BusinessLinesChildResponse(p))
+				.collect(Collectors.toList());
+
 	}
 
 }
