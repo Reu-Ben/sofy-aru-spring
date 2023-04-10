@@ -20,6 +20,10 @@ public class ProjectTimeLineResponse {
 	private String details;
 
 	public ProjectTimeLineResponse(ProjectTimeLineDTO timeLine) {
-		 
+		id = timeLine.getId();
+		date = timeLine.getDate();
+		hours = String.valueOf(timeLine.getHours());
+		mins = String.valueOf(timeLine.getMins());
+		details = timeLine.getDetails();
 	}
 }

@@ -23,6 +23,7 @@ import com.softmelon.sofy.response.InvoiceCardsResponse;
 import com.softmelon.sofy.response.InvoiceDocResponse;
 import com.softmelon.sofy.response.InvoiceLineResponse;
 import com.softmelon.sofy.response.InvoiceResponse;
+import com.softmelon.sofy.response.ReadProjectTimeLineResponse;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 
 @Service
@@ -116,8 +117,10 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t)).collect(Collectors.toList());
 	}
 
-	public InvoiceResponse getInvoiceById(Long id, List<InvoiceLineResponse> lines) {
-		return new InvoiceResponse(super.read(id), lines);
+	public InvoiceResponse getInvoiceById(Long id, List<InvoiceLineResponse> lines,
+			List<ReadProjectTimeLineResponse> timeLines) {
+
+		return new InvoiceResponse(super.read(id), lines, timeLines);
 	}
 
 	public File generateInvoiceDoc(Long id) throws IOException, URISyntaxException {

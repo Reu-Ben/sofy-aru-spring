@@ -45,15 +45,20 @@ public class InvoiceResponse {
 
 	private List<InvoiceLineResponse> lines;
 
+	private List<ReadProjectTimeLineResponse> timeLines;
+
 	private String invoiceUniqueId;
 
 	private Long id;
 
-	public InvoiceResponse(InvoiceDTO dto, List<InvoiceLineResponse> lines) {
+	public InvoiceResponse(InvoiceDTO dto, List<InvoiceLineResponse> lines,
+			List<ReadProjectTimeLineResponse> timeLines) {
 
 		id = dto.getId();
 		projectId = Arrays.asList(new ListOfProjectsResponse(dto.getProject()));
 		docTypeId = Arrays.asList(new DocumentTypeResponse(dto.getDocType()));
+
+		this.timeLines = timeLines;
 
 		if (dto.getPaymentTerms() != null) {
 			paymentTermsId = Arrays.asList(new PaymentTermsResponse(dto.getPaymentTerms()));
@@ -92,4 +97,5 @@ public class InvoiceResponse {
 		}
 		invoiceUniqueId = dto.getUId();
 	}
+
 }

@@ -6,6 +6,7 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -23,9 +24,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.softmelon.sofy.dto.InvoiceLinesDTO;
+import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.request.CreateInvoiceRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.response.InvoiceLineResponse;
+import com.softmelon.sofy.response.ReadProjectTimeLineResponse;
 import com.softmelon.sofy.service.InvoiceLinesService;
 import com.softmelon.sofy.service.InvoiceService;
 
@@ -58,9 +62,25 @@ public class InvoiceController {
 
 	@GetMapping("/{id}")
 	public ResponseEntity<?> read(@PathVariable("id") Long id) {
-		List<InvoiceLineResponse> lines = invoiceLinesService.findAllByInvoiceId(id).stream()
-				.map(i -> new InvoiceLineResponse(i)).collect(Collectors.toList());
-		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.getInvoiceById(id, lines));
+
+		List<InvoiceLinesDTO> iLines = invoiceLinesService.findAllByInvoiceId(id);
+
+		List<ProjectTimeLineDTO> timeLines = new ArrayList<>();
+
+		iLines.forEach(line -> {
+			if (line.getTimeLine() != null) {
+				if (!line.getTimeLine().isEmpty()) {
+					timeLines.addAll(line.getTimeLine());
+				}
+			}
+
+		});
+
+		List<InvoiceLineResponse> lines = iLines.stream().map(i -> new InvoiceLineResponse(i))
+				.collect(Collectors.toList());
+
+		return ResponseEntity.status(HttpStatus.OK).body(invoiceService.getInvoiceById(id, lines,
+				timeLines.stream().map(tL -> new ReadProjectTimeLineResponse(tL)).collect(Collectors.toList())));
 	}
 
 	@DeleteMapping("/{id}")

@@ -319,7 +319,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		List<TeamMemberDTO> team = teamMemberService.findAllByProjectId(id);
 		List<InvoiceResponse> invoices = this.invoiceRepository.findAllByProjectId(id).stream()
 				.map(invoice -> new InvoiceResponse(this.invoiceMapper.toDTO(invoice),
-						mapAllInvoiceLinesByInvoiceId(invoice.getId())))
+						mapAllInvoiceLinesByInvoiceId(invoice.getId()), null))
 				.collect(Collectors.toList());
 
 		if (project.getOwnerType().equals(ProjectOwnerTypeEnum.PRIVATE)) {
