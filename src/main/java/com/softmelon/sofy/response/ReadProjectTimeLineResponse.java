@@ -27,6 +27,8 @@ public class ReadProjectTimeLineResponse {
 	private Long pId;
 
 	private String collaborator;
+	
+	private Long activityId;
 
 	public ReadProjectTimeLineResponse(ProjectTimeLineDTO dto) {
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
@@ -36,7 +38,7 @@ public class ReadProjectTimeLineResponse {
 		}
 		if (dto.getActivityType() != null) {
 			businessLineId.add(new BusinessLinesChildResponse(dto.getActivityType()));
-
+			dto.getActivityType().getId();			
 		}
 		if (dto.getDate() != null) {
 			date = dto.getDate().toString().substring(0, 10);
