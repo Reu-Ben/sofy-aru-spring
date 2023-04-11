@@ -43,6 +43,8 @@ public class InvoiceDocResponse {
 
 	private String object;
 
+	private String aruRefAndPM;
+
 	public InvoiceDocResponse(InvoiceDTO invoice, CompanyDTO company, List<TeamMemberDTO> teamMembers) {
 		isCompany = true;
 		greeting = invoice.getProject().getRefereeSex().equals(SexEnum.MALE) ? "Egregio Signore" : "Gentile Signora";
@@ -55,9 +57,13 @@ public class InvoiceDocResponse {
 		docDate = invoice.getDocumentDate().toString().substring(0, 10);
 		if (company.getAruReferee() != null) {
 			aruReferee = company.getAruReferee().getInitials();
+			aruRefAndPM = company.getAruReferee().getInitials() + "/";
+			if (invoice.getProject().getProjectManager() != null) {
+				aruRefAndPM += invoice.getProject().getProjectManager().getInitials();
+			}
 		}
 		project_number = invoice.getProject().getProjectId();
-		this.teamMembers = getTeamMembers(teamMembers);
+		this.teamMembers = getTeamMembers(teamMembers, invoice.getProject().getProjectManager().getInitials());
 		greetings = "Lieti di contribuire al successo della vostra azienda";
 		if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
@@ -80,8 +86,12 @@ public class InvoiceDocResponse {
 		project_number = invoice.getProject().getProjectId();
 		if (person.getAruReferee() != null) {
 			aruReferee = person.getAruReferee().getInitials();
+			aruRefAndPM = person.getAruReferee().getInitials() + "/";
+			if (invoice.getProject().getProjectManager() != null) {
+				aruRefAndPM += invoice.getProject().getProjectManager().getInitials();
+			}
 		}
-		this.teamMembers = getTeamMembers(teamMembers);
+		this.teamMembers = getTeamMembers(teamMembers, invoice.getProject().getProjectManager().getInitials());
 		greetings = "Lieti di contribuire al vostro successo";
 		if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
@@ -93,7 +103,7 @@ public class InvoiceDocResponse {
 		object = invoice.getObject();
 	}
 
-	private String getTeamMembers(List<TeamMemberDTO> teamMembers) {
+	private String getTeamMembers(List<TeamMemberDTO> teamMembers, String pm) {
 		String toRet = "";
 		int i = 0;
 		for (TeamMemberDTO t : teamMembers) {
@@ -104,6 +114,7 @@ public class InvoiceDocResponse {
 			}
 			i++;
 		}
+		toRet += pm;
 		return toRet;
 	}
 }

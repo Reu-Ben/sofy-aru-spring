@@ -10,10 +10,10 @@ import java.nio.file.FileSystems;
 import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.invoice.IData;
 import com.softmelon.sofy.response.InvoiceDocResponse;
 import com.softmelon.sofy.security.utils.FileZipper;
 
@@ -26,17 +26,8 @@ public class InvoiceGenerationService {
 	@Autowired
 	private FileZipper fileZipper;
 
-	@Value("${wordDocumentOutputPath}")
-	// @Value("${LocalHostwordDocumentOutputPath}")
-	private String outPutPath;
-
-	@Value("${directoryToZip}")
-	// @Value("${LocalHostdirectoryToZip}")
-	private String directoryToZip;
-
-	@Value("${xmlDocumentPath}")
-	// @Value("${LocalHostxmlDocumentPath}")
-	private String xmlDocumentPath;
+	@Autowired
+	private IData iData;
 
 	private InputStream getCompanyInvoiceTemplate() throws IOException {
 		return resourceLoader.getResource("classpath:invoice_template/document.xml").getInputStream();
@@ -49,11 +40,11 @@ public class InvoiceGenerationService {
 	private File copyStream(String data) throws IOException, URISyntaxException {
 
 		final String lineSeperator = FileSystems.getDefault().getSeparator();
-		FileWriter writerObj = new FileWriter(new File(this.xmlDocumentPath.trim()), false);
+		FileWriter writerObj = new FileWriter(new File(iData.getXmlDocumentPath().trim()), false);
 		writerObj.write(data);
 		writerObj.close();
-		return createZip(this.directoryToZip.trim(),
-				this.outPutPath.trim() + lineSeperator + "file" + genRandomNumbver() + ".docx");
+		return createZip(iData.getDirectoryToZip().trim(),
+				iData.getOutPutPath().trim() + lineSeperator + "file" + genRandomNumbver() + ".docx");
 	}
 
 	private String converDataOfInputStreamToString(InputStream stream) throws IOException {
@@ -86,12 +77,15 @@ public class InvoiceGenerationService {
 	}
 
 	private String replaceFileContents(String content, InvoiceDocResponse response) {
+		if (response.getObject().equals("view_content")) {
+			return content;
+		}
 		return content.replaceAll("!!greeting!!", response.getGreeting())
 				.replaceAll("!!invoice_referee!!", response.getInvoiceReferee())
 				.replaceAll("!!address!!", response.getVia()).replaceAll("!!cap!!", response.getCap())
 				.replaceAll("!!city!!", response.getCita())
 				.replaceAll("!!document_date!!", parseDocDate(response.getDocDate()))
-				.replaceAll("!!aru_referee!!", response.getAruReferee())
+				.replaceAll("!!aru_referee!!", response.getAruRefAndPM())
 				.replaceAll("!!project_number!!", response.getProject_number())
 				.replaceAll("!!team_members!!", response.getTeamMembers())
 				.replaceAll("!!greetings!!", response.getGreetings())
