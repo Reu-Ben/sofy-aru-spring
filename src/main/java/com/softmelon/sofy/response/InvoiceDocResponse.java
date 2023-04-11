@@ -41,6 +41,8 @@ public class InvoiceDocResponse {
 
 	private Boolean isCompany;
 
+	private String object;
+
 	public InvoiceDocResponse(InvoiceDTO invoice, CompanyDTO company, List<TeamMemberDTO> teamMembers) {
 		isCompany = true;
 		greeting = invoice.getProject().getRefereeSex().equals(SexEnum.MALE) ? "Egregio Signore" : "Gentile Signora";
@@ -62,6 +64,8 @@ public class InvoiceDocResponse {
 		} else {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType();
 		}
+		object = invoice.getObject();
+
 	}
 
 	public InvoiceDocResponse(InvoiceDTO invoice, PersonDTO person, List<TeamMemberDTO> teamMembers) {
@@ -85,6 +89,8 @@ public class InvoiceDocResponse {
 			terminePagamentoFattura = invoice.getPaymentTerms().getType();
 		}
 		invoiceNumber = invoice.getUId();
+
+		object = invoice.getObject();
 	}
 
 	private String getTeamMembers(List<TeamMemberDTO> teamMembers) {

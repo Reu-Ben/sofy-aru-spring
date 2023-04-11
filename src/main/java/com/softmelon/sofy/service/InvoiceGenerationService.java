@@ -27,12 +27,15 @@ public class InvoiceGenerationService {
 	private FileZipper fileZipper;
 
 	@Value("${wordDocumentOutputPath}")
+	// @Value("${LocalHostwordDocumentOutputPath}")
 	private String outPutPath;
 
 	@Value("${directoryToZip}")
+	// @Value("${LocalHostdirectoryToZip}")
 	private String directoryToZip;
 
 	@Value("${xmlDocumentPath}")
+	// @Value("${LocalHostxmlDocumentPath}")
 	private String xmlDocumentPath;
 
 	private InputStream getCompanyInvoiceTemplate() throws IOException {
@@ -94,7 +97,7 @@ public class InvoiceGenerationService {
 				.replaceAll("!!greetings!!", response.getGreetings())
 				.replaceAll("!!payment_terms!!", response.getTerminePagamentoFattura())
 				.replaceAll("!!invoice_number!!", response.getInvoiceNumber())
-				.replaceAll("__azienda__", response.getSocieta());
+				.replaceAll("__azienda__", response.getSocieta()).replaceAll("!!OBJECT!!", response.getObject());
 
 	}
 
