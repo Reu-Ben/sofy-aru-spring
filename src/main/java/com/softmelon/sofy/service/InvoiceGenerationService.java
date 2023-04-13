@@ -77,6 +77,7 @@ public class InvoiceGenerationService {
 	}
 
 	private String replaceFileContents(String content, InvoiceDocResponse response) {
+		String accentedA = "\u00E0";
 		if (response.getObject().equals("view_content")) {
 			return content;
 		}
@@ -84,14 +85,16 @@ public class InvoiceGenerationService {
 				.replaceAll("!!invoice_referee!!", response.getInvoiceReferee())
 				.replaceAll("!!address!!", response.getVia()).replaceAll("!!cap!!", response.getCap())
 				.replaceAll("!!city!!", response.getCita())
-				.replaceAll("!!document_date!!", parseDocDate(response.getDocDate()))
+				.replaceAll("!!document_date!!", swissDate(parseDocDate(response.getDocDate())))
 				.replaceAll("!!aru_referee!!", response.getAruRefAndPM())
 				.replaceAll("!!project_number!!", response.getProject_number())
 				.replaceAll("!!team_members!!", response.getTeamMembers())
 				.replaceAll("!!greetings!!", response.getGreetings())
 				.replaceAll("!!payment_terms!!", response.getTerminePagamentoFattura())
 				.replaceAll("!!invoice_number!!", response.getInvoiceNumber())
-				.replaceAll("__azienda__", response.getSocieta()).replaceAll("!!OBJECT!!", response.getObject());
+				.replaceAll("__azienda__", response.getSocieta()).replaceAll("!!OBJECT!!", response.getObject())
+				.replace("!!!sostenibilita!!!", "sostenibilita") // add accented A
+				.replace("!!quotidianita!!", "quotidianita"); // add accented A
 
 	}
 
@@ -103,6 +106,10 @@ public class InvoiceGenerationService {
 			return null;
 		}
 
+	}
+
+	private String swissDate(String date) {
+		return date.replace("-", ".");
 	}
 
 	private int genRandomNumbver() {
