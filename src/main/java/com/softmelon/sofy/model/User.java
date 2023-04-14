@@ -61,6 +61,10 @@ public class User extends AuditModel {
 
 	private String avatar;
 
+	private String otp;
+
 	private String contact;
+
+	private Long expiresIn;
 
 }

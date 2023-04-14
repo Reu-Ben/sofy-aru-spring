@@ -323,4 +323,13 @@ public class UserService extends PublicService<User, UserDTO> {
 			throw new ResourceNotFoundException("User Is not present ");
 		}
 	}
+
+	public UserDTO findByOtp(String otp) {
+		Optional<User> user = ((UserRepository) repository).findByOtp(otp);
+		if (user.isPresent()) {
+			return super.mapper.toDTO(user.get());
+		} else {
+			throw new ResourceNotFoundException("OTP IS WRONG");
+		}
+	}
 }

@@ -70,4 +70,8 @@ public class UserDetailsImplementatation implements UserDetails {
 		return user.getEmail();
 	}
 
+	public String getOtp() {
+		return user.getOtp();
+	}
+
 }

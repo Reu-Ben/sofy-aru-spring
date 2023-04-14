@@ -44,6 +44,11 @@ public class UserDTO extends AbstractDTO {
 	private String avatar;
 
 	private String initials;
-	
+
 	private String contact;
+
+	private String otp;
+
+	private Long expiresIn;
+
 }

@@ -19,4 +19,7 @@ public interface UserRepository extends GenericRepository<User> {
 
 	@Query("SELECT u FROM User u WHERE CONCAT(u.name, ' ',u.surname , ' ', u.email, ' ') LIKE %?1%")
 	Page<User> findUserQuery(String query, Pageable pageable);
+
+	Optional<User> findByOtp(String otp);
+
 }
