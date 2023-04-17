@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.softmelon.sofy.exceptions.CandidateExistsException;
 import com.softmelon.sofy.exceptions.CountryNotFoundException;
+import com.softmelon.sofy.exceptions.EmailFailureException;
 import com.softmelon.sofy.exceptions.EmailInvalid;
 import com.softmelon.sofy.exceptions.FileUploadFailedException;
 import com.softmelon.sofy.exceptions.MethodNotAvailableException;
@@ -95,6 +96,13 @@ public class ControllerAdvice {
 
 	@ExceptionHandler(CandidateExistsException.class)
 	public ResponseEntity<?> handleCandidateExistsException(CandidateExistsException ex) {
+		Map<String, String> response = new HashMap<>();
+		response.put("message", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+	}
+
+	@ExceptionHandler(EmailFailureException.class)
+	public ResponseEntity<?> handleEmailFailureException(EmailFailureException ex) {
 		Map<String, String> response = new HashMap<>();
 		response.put("message", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);

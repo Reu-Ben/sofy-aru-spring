@@ -14,10 +14,12 @@ import javax.mail.internet.MimeMessage;
 
 import org.springframework.stereotype.Service;
 
-@Service
-public class MailServiceV2  {
+import com.softmelon.sofy.exceptions.EmailFailureException;
 
-	private void sendEmail(Session session, String toEmail, String subject, String body) {
+@Service
+public class MailServiceV2 {
+
+	private void sendEmail(Session session, String toEmail, String subject, String body) throws EmailFailureException {
 		try {
 			MimeMessage msg = new MimeMessage(session);
 			msg.addHeader("Content-type", "text/HTML; charset=UTF-8");
@@ -28,14 +30,14 @@ public class MailServiceV2  {
 			msg.setReplyTo(InternetAddress.parse("no_reply@example.com", false));
 			msg.setSubject(subject, "UTF-8");
 			msg.setContent(body, "text/html");
-			//msg.setText(body, "UTF-8");
+			// msg.setText(body, "UTF-8");
 			msg.setSentDate(new Date());
 			msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
 			Transport.send(msg);
 			System.out.println("TLSEmail sent");
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			throw new EmailFailureException(e.getMessage());
 		}
 	}
 
