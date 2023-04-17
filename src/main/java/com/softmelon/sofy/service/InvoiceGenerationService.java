@@ -78,9 +78,18 @@ public class InvoiceGenerationService {
 
 	private String replaceFileContents(String content, InvoiceDocResponse response) {
 		String accentedA = "\u00E0";
-		if (response.getObject().equals("view_content")) {
-			return content;
+		String obj = "";
+		String paymentTerms = "";
+		if (response.getObject() != null) {
+			if (response.getObject().equals("view_content")) {
+				return content;
+			}
+			obj = response.getObject();
 		}
+		if (response.getTerminePagamentoFattura() != null) {
+			paymentTerms = response.getTerminePagamentoFattura();
+		}
+
 		return content.replaceAll("!!greeting!!", response.getGreeting())
 				.replaceAll("!!invoice_referee!!", response.getInvoiceReferee())
 				.replaceAll("!!address!!", response.getVia()).replaceAll("!!cap!!", response.getCap())
@@ -89,10 +98,9 @@ public class InvoiceGenerationService {
 				.replaceAll("!!aru_referee!!", response.getAruRefAndPM())
 				.replaceAll("!!project_number!!", response.getProject_number())
 				.replaceAll("!!team_members!!", response.getTeamMembers())
-				.replaceAll("!!greetings!!", response.getGreetings())
-				.replaceAll("!!payment_terms!!", response.getTerminePagamentoFattura())
+				.replaceAll("!!greetings!!", response.getGreetings()).replaceAll("!!payment_terms!!", paymentTerms)
 				.replaceAll("!!invoice_number!!", response.getInvoiceNumber())
-				.replaceAll("__azienda__", response.getSocieta()).replaceAll("!!OBJECT!!", response.getObject())
+				.replaceAll("__azienda__", response.getSocieta()).replaceAll("!!OBJECT!!", obj)
 				.replace("!!!sostenibilita!!!", "sostenibilita") // add accented A
 				.replace("!!quotidianita!!", "quotidianita"); // add accented A
 

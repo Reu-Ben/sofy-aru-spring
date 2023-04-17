@@ -65,11 +65,14 @@ public class InvoiceDocResponse {
 		project_number = invoice.getProject().getProjectId();
 		this.teamMembers = getTeamMembers(teamMembers, invoice.getProject().getProjectManager().getInitials());
 		greetings = "Lieti di contribuire al successo della vostra azienda";
-		if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
-			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
-		} else {
-			terminePagamentoFattura = invoice.getPaymentTerms().getType();
+		if (invoice.getPaymentTerms() != null) {
+			if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
+				terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
+			} else {
+				terminePagamentoFattura = invoice.getPaymentTerms().getType();
+			}
 		}
+
 		object = invoice.getObject();
 
 	}
