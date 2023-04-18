@@ -52,7 +52,7 @@ public class ProfisAndLossService {
 
 		personService.findAll().forEach(p -> {
 			p.getProjects().forEach(project -> {
-				response.add(new ProfitAndLossResponse(project, p.getName(),
+				response.add(new ProfitAndLossResponse(project, p.getSurname() + p.getName(),
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
 						calculateTotalOfAproject(project.getId(), false), this.getPartyCosts(project.getId()),
