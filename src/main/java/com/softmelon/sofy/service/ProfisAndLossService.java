@@ -110,14 +110,16 @@ public class ProfisAndLossService {
 
 			if (dto != null) {
 				hourCost = Float.parseFloat(dto.getHourCost());
-
 			}
+			
 			projectTimelineService
 					.findAllByCollaboratorIdAndProjetId(teamMember.getMember().getId(), teamMember.getProject().getId())
 					.forEach(timeLine -> {
 						System.out.println("HOUR COST  : " + hourCost);
 						System.out.println("\n \n TIMELINE S: " + (hourCost * timeLine.getHours())
 								+ (hourCost * (timeLine.getMins() / 100)));
+						
+						
 						totalOfCollaborators += (hourCost * timeLine.getHours())
 								+ (hourCost * (timeLine.getMins() / 100));
 					});

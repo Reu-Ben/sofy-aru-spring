@@ -31,7 +31,7 @@ public class UserResponse {
 		surname = user.getSurname();
 		role = user.getAuthority().stream().map(role -> new RolesResponse(role)).collect(Collectors.toList());
 		email = user.getEmail();
-		name = user.getSurname();
+		name = user.getName();
 		initials = user.getInitials();
 		contact = user.getContact();
 		if (hourlyRateDTO != null) {
@@ -40,10 +40,10 @@ public class UserResponse {
 	}
 
 	// Overloading the constructor for task lists
-	public UserResponse(UserDTO user){
+	public UserResponse(UserDTO user) {
 		userId = user.getId();
 		surname = user.getSurname();
-		name = user.getSurname();
+		name = user.getName();
 		role = user.getAuthority().stream().map(role -> new RolesResponse(role)).collect(Collectors.toList());
 		email = user.getEmail();
 		initials = user.getInitials();
