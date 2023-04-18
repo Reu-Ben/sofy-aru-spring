@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
@@ -15,6 +16,8 @@ public class HtmlCreationUtils {
 
 	@Autowired
 	private ResourceLoader resourceLoader;
+
+	private String sofyUrl;
 
 	private String getUserCreatedHtmlPage() throws IOException {
 		InputStream stream = resourceLoader.getResource("classpath:templates/userCreated.txt").getInputStream();
@@ -41,8 +44,8 @@ public class HtmlCreationUtils {
 	public String parseHtmlWithUserDetails(UserDTO user, String password, String message) throws IOException {
 
 		return getUserCreatedHtmlPage().replaceAll("!!first_name!!", user.getName() + " " + user.getSurname())
-				.replaceAll("..password..", password).replaceAll("!!message!!", message)
-				.replaceAll("!!mail!!", user.getEmail());
+				.replaceAll("!!sofy_url!!", "https://test.aru-sa.ch/").replaceAll("..password..", password)
+				.replaceAll("!!message!!", message).replaceAll("!!mail!!", user.getEmail());
 	}
 
 }
