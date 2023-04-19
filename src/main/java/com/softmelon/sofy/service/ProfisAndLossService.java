@@ -52,7 +52,7 @@ public class ProfisAndLossService {
 
 		personService.findAll().forEach(p -> {
 			p.getProjects().forEach(project -> {
-				response.add(new ProfitAndLossResponse(project, p.getSurname()+ " " + p.getName(),
+				response.add(new ProfitAndLossResponse(project, p.getSurname() + " " + p.getName(),
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
 						calculateTotalOfAproject(project.getId(), false), this.getPartyCosts(project.getId()),
@@ -108,22 +108,22 @@ public class ProfisAndLossService {
 		member.forEach(teamMember -> {
 			HourlyRateDTO dto = hourlyRateService.findByUserId(teamMember.getMember().getId());
 
+			System.out.println("FInding total of " + dto.getUser().getName() + " " + dto.getHourTarriff());
+
 			if (dto != null) {
-				hourCost = Float.parseFloat(dto.getHourCost());
+				hourCost = Float.parseFloat(dto.getHourTarriff());
 			}
-			
+
 			projectTimelineService
 					.findAllByCollaboratorIdAndProjetId(teamMember.getMember().getId(), teamMember.getProject().getId())
 					.forEach(timeLine -> {
-						System.out.println("HOUR COST  : " + hourCost);
-						System.out.println("\n \n TIMELINE S: " + (hourCost * timeLine.getHours())
-								+ (hourCost * (timeLine.getMins() / 100)));
-						
-						
+
 						totalOfCollaborators += (hourCost * timeLine.getHours())
 								+ (hourCost * (timeLine.getMins() / 100));
 					});
 		});
+
+		System.out.println("TOTAL COLLABORATOR COST : " + totalOfCollaborators);
 		return totalOfCollaborators;
 	}
 

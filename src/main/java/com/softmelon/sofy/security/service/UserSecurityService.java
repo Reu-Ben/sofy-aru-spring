@@ -64,14 +64,15 @@ public class UserSecurityService {
 
 		final Long expiresIn5 = System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(5);
 		final String otp = passswordGenerator.getRandomNumberString();
-
+		System.out.println("OTP : " + otp);
 		user.setOtp(otp);
 		user.setExpiresIn(expiresIn5);
 		userService.update(user);
 
-		mailService.sendEMailWithAuthentication(user.getEmail(),
-				this.htmlCreationUtils.parseHtmlWithUserDetails(user, otp, "Non Condividere il codice con nessuno"),
-				"OTP Communication");
+//		mailService.sendEMailWithAuthentication(user.getEmail(),
+		// this.htmlCreationUtils.parseHtmlWithUserDetails(user, otp, "Non Condividere
+		// il codice con nessuno"),
+		// "OTP Communication");
 
 	}
 
