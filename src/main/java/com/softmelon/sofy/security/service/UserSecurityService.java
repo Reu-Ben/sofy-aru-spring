@@ -69,10 +69,9 @@ public class UserSecurityService {
 		user.setExpiresIn(expiresIn5);
 		userService.update(user);
 
-//		mailService.sendEMailWithAuthentication(user.getEmail(),
-		// this.htmlCreationUtils.parseHtmlWithUserDetails(user, otp, "Non Condividere
-		// il codice con nessuno"),
-		// "OTP Communication");
+		mailService.sendEMailWithAuthentication(user.getEmail(),
+				this.htmlCreationUtils.parseHtmlWithUserDetails(user, otp, "Non Condividere il codice con nessuno"),
+				"OTP Communication");
 
 	}
 

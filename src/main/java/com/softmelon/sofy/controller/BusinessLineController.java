@@ -32,5 +32,13 @@ public class BusinessLineController {
 		businessLineService.createChild(req);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+	
+	@PostMapping("/update-child/{id}")
+	public ResponseEntity<?> updateChildBusinessLine(@RequestBody CreateChildBusinessLine req, Long id) {
+		businessLineService.createChild(req);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+	
+	
 
 }
