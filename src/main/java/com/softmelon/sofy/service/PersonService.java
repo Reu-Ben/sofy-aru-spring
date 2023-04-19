@@ -315,8 +315,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	public List<PersonCardsResponse> findAllPeople() {
 		return super.findAll().stream().map(person -> new PersonCardsResponse(person))
-				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
-				.collect(Collectors.toList());
+				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
 	}
 
 	public List<PersonNameResponse> findAllBirthDayActivePeople() {
@@ -371,6 +370,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	public void createPersonType(CreatePersonTypeRequest req) {
 		PersonTypeDTO personType = new PersonTypeDTO();
+		personType.setType(req.getType());
+		personTypeService.create(personType);
+	}
+
+	public void updatePersonType(CreatePersonTypeRequest req, Long id) {
+		PersonTypeDTO personType = personTypeService.read(id);
 		personType.setType(req.getType());
 		personTypeService.create(personType);
 	}

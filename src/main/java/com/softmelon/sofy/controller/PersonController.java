@@ -101,6 +101,12 @@ public class PersonController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
+	@PostMapping("/update-person-type/{id}")
+	public ResponseEntity<?> updatePersonType(@RequestBody CreatePersonTypeRequest req, @PathVariable("id") Long id) {
+		personService.updatePersonType(req, id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
 	@GetMapping("/birthday-reminders")
 	public ResponseEntity<?> birthDayReminders() {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllBirthDayActivePeople());
