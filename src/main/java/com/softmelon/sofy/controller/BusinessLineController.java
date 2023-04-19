@@ -32,4 +32,5 @@ public class BusinessLineController {
 		businessLineService.createChild(req);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
+
 }

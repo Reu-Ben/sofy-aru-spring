@@ -24,4 +24,10 @@ public class SectorService extends PublicService<Sector, SectorDTO> {
 		sector.setName(req.getSector());
 		super.create(sector);
 	}
+
+	public void update(CreateSectorRequest req, Long id) {
+		SectorDTO sector = super.read(id);
+		sector.setName(req.getSector());
+		super.update(sector);
+	}
 }
