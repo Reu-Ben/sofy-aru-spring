@@ -84,6 +84,12 @@ public class CompanyController {
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
+	@PostMapping("/update-client-type/{id}")
+	public ResponseEntity<?> updateClientType(@RequestBody CreateClientTypeRequest req, @PathVariable("id") Long id) {
+		companyService.updateClientType(req, id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
 	@GetMapping("/belonging-list/{id}")
 	public ResponseEntity<?> findAllCompaniesByBelongingListId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.findAllByBelongingListId(id));

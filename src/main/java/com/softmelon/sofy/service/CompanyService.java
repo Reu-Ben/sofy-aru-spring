@@ -205,6 +205,15 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		clientTypeService.create(type);
 	}
 
+	public void updateClientType(CreateClientTypeRequest req, Long id) {
+		if (req.getReq() == null || req.getReq().length() == 0) {
+			throw new ResourceNotFoundException("Please specify a name");
+		}
+		ClientTypesDTO type = clientTypeService.read(id);
+		type.setType(req.getReq());
+		clientTypeService.create(type);
+	}
+
 	public CompanyResponse findCompanyById(Long id) {
 
 		CompanyDTO company = super.read(id);
