@@ -17,6 +17,7 @@ public class HtmlCreationUtils {
 	@Autowired
 	private ResourceLoader resourceLoader;
 
+	@Value("${sofyUrl}")
 	private String sofyUrl;
 
 	private String getUserCreatedHtmlPage() throws IOException {
@@ -44,7 +45,7 @@ public class HtmlCreationUtils {
 	public String parseHtmlWithUserDetails(UserDTO user, String password, String message) throws IOException {
 
 		return getUserCreatedHtmlPage().replaceAll("!!first_name!!", user.getName() + " " + user.getSurname())
-				.replaceAll("!!sofy_url!!", "https://test.aru-sa.ch/").replaceAll("..password..", password)
+				.replaceAll("!!sofy_url!!", this.sofyUrl).replaceAll("..password..", password)
 				.replaceAll("!!message!!", message).replaceAll("!!mail!!", user.getEmail());
 	}
 
