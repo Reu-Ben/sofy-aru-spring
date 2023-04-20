@@ -38,13 +38,13 @@ public class ProfisAndLossService {
 	@Autowired
 	private InvoiceService invoiceService;
 
-	private Float tot = 0f;
+	private Float tot;
 
-	private Float thirdPartyCosts = 0f;
+	private Float thirdPartyCosts;
 
 	private Float totalOfCollaborators;
 
-	private Float hourCost = 0F;
+	private Float hourCost;
 
 	public List<ProfitAndLossResponse> findAll() {
 
@@ -104,16 +104,12 @@ public class ProfisAndLossService {
 
 		totalOfCollaborators = 0F;
 		this.hourCost = 0F;
-
 		member.forEach(teamMember -> {
 			HourlyRateDTO dto = hourlyRateService.findByUserId(teamMember.getMember().getId());
 
-			System.out.println("FInding total of " + dto.getUser().getName() + " " + dto.getHourTarriff());
-
 			if (dto != null) {
-				hourCost = Float.parseFloat(dto.getHourTarriff());
+				hourCost = Float.parseFloat(dto.getHourCost());
 			}
-
 			projectTimelineService
 					.findAllByCollaboratorIdAndProjetId(teamMember.getMember().getId(), teamMember.getProject().getId())
 					.forEach(timeLine -> {
@@ -122,8 +118,6 @@ public class ProfisAndLossService {
 								+ (hourCost * (timeLine.getMins() / 100));
 					});
 		});
-
-		System.out.println("TOTAL COLLABORATOR COST : " + totalOfCollaborators);
 		return totalOfCollaborators;
 	}
 
