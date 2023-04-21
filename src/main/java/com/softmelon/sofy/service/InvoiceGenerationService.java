@@ -29,6 +29,18 @@ public class InvoiceGenerationService {
 	@Autowired
 	private IData iData;
 
+	public File getInvoice(InvoiceDocResponse response) throws IOException, URISyntaxException {
+
+		String origionalFile;
+		if (response.getIsCompany()) {
+			origionalFile = converDataOfInputStreamToString(getCompanyInvoiceTemplate());
+		} else {
+			origionalFile = converDataOfInputStreamToString(getPrivateInvoiceTemplate());
+		}
+
+		return copyStream(replaceFileContents(origionalFile, response));
+	}
+
 	private InputStream getCompanyInvoiceTemplate() throws IOException {
 		return resourceLoader.getResource("classpath:invoice_template/document.xml").getInputStream();
 	}
@@ -40,6 +52,7 @@ public class InvoiceGenerationService {
 	private File copyStream(String data) throws IOException, URISyntaxException {
 
 		final String lineSeperator = FileSystems.getDefault().getSeparator();
+
 		FileWriter writerObj = new FileWriter(new File(iData.getXmlDocumentPath().trim()), false);
 		writerObj.write(data);
 		writerObj.close();
@@ -62,18 +75,6 @@ public class InvoiceGenerationService {
 			outPut += (char) by;
 		}
 		return outPut;
-	}
-
-	public File getInvoice(InvoiceDocResponse response) throws IOException, URISyntaxException {
-
-		String origionalFile;
-		if (response.getIsCompany()) {
-			origionalFile = converDataOfInputStreamToString(getCompanyInvoiceTemplate());
-		} else {
-			origionalFile = converDataOfInputStreamToString(getPrivateInvoiceTemplate());
-		}
-
-		return copyStream(replaceFileContents(origionalFile, response));
 	}
 
 	private String replaceFileContents(String content, InvoiceDocResponse response) {
@@ -101,8 +102,8 @@ public class InvoiceGenerationService {
 				.replaceAll("!!greetings!!", response.getGreetings()).replaceAll("!!payment_terms!!", paymentTerms)
 				.replaceAll("!!invoice_number!!", response.getInvoiceNumber())
 				.replaceAll("__azienda__", response.getSocieta()).replaceAll("!!OBJECT!!", obj)
-				.replace("!!!sostenibilita!!!", "sostenibilita") // add accented A
-				.replace("!!quotidianita!!", "quotidianita"); // add accented A
+				.replace("!!!sostenibilita!!!", iData.getSostenibilita()) // add accented A
+				.replace("!!quotidianita!!", iData.getQuotidianieta()); // add accented A
 
 	}
 

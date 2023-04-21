@@ -10,4 +10,8 @@ public interface IData {
 	public String getDirectoryToZip();
 
 	public String getXmlDocumentPath();
+
+	public String getQuotidianieta();
+
+	public String getSostenibilita();
 }

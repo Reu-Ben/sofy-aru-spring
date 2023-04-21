@@ -15,4 +15,13 @@ public class LocalHostConfiguration implements IData {
 
 	@Value("${LocalHostxmlDocumentPath}")
 	private String xmlDocumentPath;
+
+	private final String quotidianieta;
+
+	private final String sostenibilita;
+
+	public LocalHostConfiguration() {
+		this.sostenibilita = "sostenibilita";
+		this.quotidianieta = "quotidianita";
+	}
 }

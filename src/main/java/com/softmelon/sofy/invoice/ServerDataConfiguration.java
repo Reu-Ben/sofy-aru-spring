@@ -16,4 +16,13 @@ public class ServerDataConfiguration implements IData {
 	@Value("${xmlDocumentPath}")
 	private String xmlDocumentPath;
 
+	private final String sostenibilita;
+
+	private final String quotidianieta;
+
+	public ServerDataConfiguration() {
+		this.sostenibilita = "sostenibilità";
+		this.quotidianieta = "quotidianità";
+
+	}
 }
