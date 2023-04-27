@@ -23,6 +23,5 @@ public class ServerDataConfiguration implements IData {
 	public ServerDataConfiguration() {
 		this.sostenibilita = "sostenibilità";
 		this.quotidianieta = "quotidianità";
-
 	}
 }

@@ -23,5 +23,6 @@ public class LocalHostConfiguration implements IData {
 	public LocalHostConfiguration() {
 		this.sostenibilita = "sostenibilita";
 		this.quotidianieta = "quotidianita";
+
 	}
 }
