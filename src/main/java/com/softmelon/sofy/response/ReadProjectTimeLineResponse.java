@@ -27,10 +27,15 @@ public class ReadProjectTimeLineResponse {
 	private Long pId;
 
 	private String collaborator;
-	
+
 	private Long activityId;
 
+	private String centMins;
+
+	private String time;
+
 	public ReadProjectTimeLineResponse(ProjectTimeLineDTO dto) {
+
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
 		pId = dto.getProject().getId();
 		if (dto.getCandidate() != null) {
@@ -38,16 +43,24 @@ public class ReadProjectTimeLineResponse {
 		}
 		if (dto.getActivityType() != null) {
 			businessLineId.add(new BusinessLinesChildResponse(dto.getActivityType()));
-			dto.getActivityType().getId();			
+			dto.getActivityType().getId();
 		}
 		if (dto.getDate() != null) {
 			date = dto.getDate().toString().substring(0, 10);
-
+		}
+		if (dto.getOrigionalMins() != null) {
+			centMins = dto.getOrigionalMins().toString();
 		}
 		hours = dto.getHours();
 		mins = dto.getOrigionalMins();
 		activityDetails = dto.getDetails();
 		collaborator = dto.getCollaborator().getName() + " " + dto.getCollaborator().getSurname();
+
+		if (dto.getHours() != null && dto.getMins() != null) {
+			time = dto.getHours() + "H" + dto.getMins() + "MINS";
+
+		}
+
 	}
 
 }
