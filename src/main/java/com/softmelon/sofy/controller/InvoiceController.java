@@ -73,7 +73,6 @@ public class InvoiceController {
 					timeLines.addAll(line.getTimeLine());
 				}
 			}
-
 		});
 
 		List<InvoiceLineResponse> lines = iLines.stream().map(i -> new InvoiceLineResponse(i))
@@ -91,17 +90,14 @@ public class InvoiceController {
 
 	@GetMapping("/word/{id}")
 	public ResponseEntity<?> downloadWord(@PathVariable("id") Long id) throws IOException, URISyntaxException {
-
 		File file = invoiceService.generateInvoiceDoc(id);
 		Path path = Paths.get(file.getAbsolutePath());
 		ByteArrayResource resource = new ByteArrayResource(Files.readAllBytes(path));
-
 		return ResponseEntity.ok().headers(this.headers(file.getName())).contentLength(file.length())
 				.contentType(MediaType.parseMediaType("application/octet-stream")).body(resource);
 	}
 
 	private HttpHeaders headers(String name) {
-
 		HttpHeaders header = new HttpHeaders();
 		header.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + name);
 		header.add("Cache-Control", "no-cache, no-store, must-revalidate");

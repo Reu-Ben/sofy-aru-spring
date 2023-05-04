@@ -30,4 +30,8 @@ public class BusinessLineTypeService extends PublicService<BusinessLineType, Bus
 		dto.setType(req.getType());
 		super.create(dto);
 	}
+
+	public void deleteResource(Long id) {
+		super.delete(id);
+	}
 }

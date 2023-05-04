@@ -81,6 +81,9 @@ public class PersonRespone {
 
 	public PersonRespone(PersonDTO person, List<PersonRefereeInformationResonse> refereeDetails,
 			List<CandidatedProjectsDTO> candidatedProjects) {
+		String dateS = person.getDateOfBirth().toString().substring(0, 10).replaceAll("-", ",");
+
+		System.out.println(" swiss version of  Person date of birth : " + dateS);
 
 		shippingAddress = person.getGiftAddress();
 		id = person.getId();

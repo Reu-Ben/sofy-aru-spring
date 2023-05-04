@@ -118,6 +118,8 @@ public class InvoiceGenerationService {
 	}
 
 	private String swissDate(String date) {
+		if (date == null)
+			return null;
 		return date.replace("-", ".");
 	}
 
