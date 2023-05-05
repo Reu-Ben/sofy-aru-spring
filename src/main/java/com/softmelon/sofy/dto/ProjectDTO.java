@@ -42,6 +42,8 @@ public class ProjectDTO extends AuditDTO {
 
 	private SexEnum refereeSex;
 
+	private String ownerName;
+
 	private List<Long> refreeProjectIds;
 
 	private String invoiceReferee;

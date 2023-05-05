@@ -108,6 +108,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
 			ProjectDTO project = this.setProjectDetails(request, ProjectOwnerTypeEnum.COMPANY);
+			project.setOwnerName(company.getName());
+
 			company.getProjects().add(project);
 			company = companyService.update(company);
 			return company.getProjects().get(company.getProjects().size() - 1).getId();
@@ -115,6 +117,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
 			ProjectDTO project = setProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE);
+			project.setOwnerName(person.getName() + " " + person.getSurname());
+
 			person.getProjects().add(project);
 			person = personService.update(person);
 			return person.getProjects().get(person.getProjects().size() - 1).getId();
@@ -132,10 +136,15 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.COMPANY.toString())) {
 			CompanyDTO company = companyService.read(request.getCompanyId());
+			project.setOwnerName(company.getName());
 			company.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, project));
+			project.setOwnerName(company.getName());
+
 			companyService.update(company);
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
+			project.setOwnerName(person.getName() + " " + person.getSurname());
+
 			person.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, project));
 			personService.update(person);
 		}

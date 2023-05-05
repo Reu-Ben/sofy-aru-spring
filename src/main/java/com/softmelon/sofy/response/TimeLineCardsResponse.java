@@ -32,6 +32,8 @@ public class TimeLineCardsResponse {
 
 	private String details;
 
+	private String projectOwner;
+
 	public TimeLineCardsResponse(ProjectTimeLineDTO dto, TeamMemberDTO teamMember) {
 		id = dto.getId();
 		project = new ListOfProjectsResponse(dto.getProject());
@@ -68,5 +70,6 @@ public class TimeLineCardsResponse {
 			activityType = "N/A";
 		}
 		invoiced = dto.getInvoiced();
+		projectOwner = dto.getProject().getOwnerName();
 	}
 }
