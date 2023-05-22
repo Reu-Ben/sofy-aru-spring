@@ -1,6 +1,12 @@
 package com.softmelon.sofy.response;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import com.softmelon.sofy.dto.InvoiceDTO;
+import com.softmelon.sofy.dto.InvoiceLinesDTO;
+import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 
 import lombok.Data;
 
@@ -33,11 +39,15 @@ public class InvoiceCardsResponse {
 
 	private Boolean isPaid;
 
+	private String projectCode;
+
 	private String footerNotes;
 
 	private Long projectId;
 
 	private String internalNotes;
+
+	private List<InvoiceLineResponse> lines;
 
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
@@ -66,7 +76,20 @@ public class InvoiceCardsResponse {
 		clientReferee = dto.getClientReferee();
 		intermediateClient = dto.getIntermediateClient();
 		isPaid = dto.getIsPaid();
+		projectCode = dto.getProject().getProjectId();
 		footerNotes = dto.getFooterNotes();
 		internalNotes = dto.getInternalNotes();
+	}
+
+	private List<InvoiceLineResponse> mapLines(List<InvoiceLinesDTO> iLines) {
+		List<ProjectTimeLineDTO> timeLines = new ArrayList<>();
+		iLines.forEach(line -> {
+			if (line.getTimeLine() != null) {
+				if (!line.getTimeLine().isEmpty()) {
+					timeLines.addAll(line.getTimeLine());
+				}
+			}
+		});
+		return iLines.stream().map(i -> new InvoiceLineResponse(i)).collect(Collectors.toList());
 	}
 }
