@@ -51,6 +51,8 @@ public class CompanyListResponse {
 
 	private String web;
 
+	private String belongingList;
+
 	public CompanyListResponse(CompanyDTO company) {
 		id = company.getId();
 		name = company.getName();
@@ -88,7 +90,7 @@ public class CompanyListResponse {
 		if (company.getNotes() != null) {
 			if (company.getNotes().isBlank()) {
 				notes = "N/A";
-			}else {
+			} else {
 				notes = company.getNotes();
 			}
 
@@ -100,7 +102,10 @@ public class CompanyListResponse {
 		isActive = company.getIsActive();
 		this.web = company.getWeb();
 		clientTypes = company.getClientType().stream().map(t -> new ClientTypeResponse(t)).collect(Collectors.toList());
-
+		belongingList = company.getBelongingList().stream().map(bl -> bl.getType() + " ").collect(Collectors.toList())
+				.toString();
+		
+		System.out.println("Bl : " + belongingList);
 	}
 
 }
