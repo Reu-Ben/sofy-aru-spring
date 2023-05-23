@@ -70,7 +70,7 @@ public class UserSecurityService {
 		userService.update(user);
 
 		mailService.sendEMailWithAuthentication(user.getEmail(),
-				this.htmlCreationUtils.parseHtmlWithUserDetails(user, otp, "Non Condividere il codice con nessuno"),
+				this.htmlCreationUtils.sendOTP(user, otp, "Non Condividere il codice con nessuno"),
 				"OTP Communication");
 
 	}

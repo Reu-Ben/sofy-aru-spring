@@ -110,7 +110,6 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		invoice.setObject(req.getObject());
 		invoice.setInternalNotes(req.getInternalNotes());
 		super.update(invoice);
-
 	}
 
 	public List<InvoiceCardsResponse> findAllCards() {

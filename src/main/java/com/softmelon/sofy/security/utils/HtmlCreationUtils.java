@@ -25,6 +25,11 @@ public class HtmlCreationUtils {
 		return converDataOfInputStreamToString(stream);
 	}
 
+	private String getOTPMailer() throws IOException {
+		InputStream stream = resourceLoader.getResource("classpath:templates/UserOTP.txt").getInputStream();
+		return converDataOfInputStreamToString(stream);
+	}
+
 	private String converDataOfInputStreamToString(InputStream stream) throws IOException {
 		String outPut = "";
 
@@ -44,6 +49,12 @@ public class HtmlCreationUtils {
 
 	public String parseHtmlWithUserDetails(UserDTO user, String password, String message) throws IOException {
 		return getUserCreatedHtmlPage().replaceAll("!!first_name!!", user.getName() + " " + user.getSurname())
+				.replaceAll("!!sofy_url!!", this.sofyUrl).replaceAll("..password..", password)
+				.replaceAll("!!message!!", message).replaceAll("!!mail!!", user.getEmail());
+	}
+
+	public String sendOTP(UserDTO user, String password, String message) throws IOException {
+		return getOTPMailer().replaceAll("!!first_name!!", user.getName() + " " + user.getSurname())
 				.replaceAll("!!sofy_url!!", this.sofyUrl).replaceAll("..password..", password)
 				.replaceAll("!!message!!", message).replaceAll("!!mail!!", user.getEmail());
 	}
