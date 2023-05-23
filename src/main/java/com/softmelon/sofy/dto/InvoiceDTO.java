@@ -42,4 +42,7 @@ public class InvoiceDTO extends AuditDTO {
 	private String footerNotes;
 
 	private String internalNotes;
+
+	private Float totalInvoiced;
+
 }

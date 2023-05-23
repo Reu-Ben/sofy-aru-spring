@@ -47,13 +47,15 @@ public class InvoiceCardsResponse {
 
 	private String internalNotes;
 
-	private List<InvoiceLineResponse> lines;
+	private String projectOwner;
+
+	private Float totalInvoiced;
 
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
 		projectName = dto.getProject().getName();
 		projectId = dto.getProject().getId();
-
+		projectOwner = dto.getProject().getOwnerName();
 		docType = dto.getDocType().getType();
 
 		if (dto.getPaymentTerms() != null) {
@@ -70,6 +72,8 @@ public class InvoiceCardsResponse {
 			paymentDate = dto.getPaymentDate().toString().substring(0, 10);
 
 		}
+		totalInvoiced = dto.getTotalInvoiced();
+
 		object = dto.getObject();
 		uniqueId = dto.getUId();
 		iva7_percent = dto.getIva7_percent();
@@ -81,15 +85,4 @@ public class InvoiceCardsResponse {
 		internalNotes = dto.getInternalNotes();
 	}
 
-	private List<InvoiceLineResponse> mapLines(List<InvoiceLinesDTO> iLines) {
-		List<ProjectTimeLineDTO> timeLines = new ArrayList<>();
-		iLines.forEach(line -> {
-			if (line.getTimeLine() != null) {
-				if (!line.getTimeLine().isEmpty()) {
-					timeLines.addAll(line.getTimeLine());
-				}
-			}
-		});
-		return iLines.stream().map(i -> new InvoiceLineResponse(i)).collect(Collectors.toList());
-	}
 }

@@ -54,6 +54,8 @@ public class Invoice extends AuditModel {
 
 	private String footerNotes;
 
+	private Float totalInvoiced;
+
 	private String internalNotes;
 
 }

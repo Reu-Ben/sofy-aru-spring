@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.dto.InvoiceDTO;
 import com.softmelon.sofy.dto.InvoiceLinesDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.generics.service.PublicService;
@@ -26,23 +27,43 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 
 	public void createInvoiceLine(CreateInvoiceLineRequest request) {
 		InvoiceLinesDTO dto = new InvoiceLinesDTO();
+		InvoiceDTO invoice = invoiceService.read(request.getInvoiceId());
 		dto.setCost(request.getCost());
 		dto.setInfo(request.getInfo());
 		dto.setTimeLine(getAllByIds(request.getTimeLineIds()));
-		dto.setInvoice(invoiceService.read(request.getInvoiceId()));
+		dto.setInvoice(invoice);
 		super.create(dto);
+		updateInvoiceCurrentValue(invoice);
+	}
+
+	private Float calculateInvoiceLines(List<InvoiceLinesDTO> lines) {
+		Float total = 0F;
+		for (InvoiceLinesDTO line : lines) {
+			total += line.getCost();
+		}
+		return total;
+	}
+
+	private void updateInvoiceCurrentValue(InvoiceDTO invoice) {
+		Optional<List<InvoiceLines>> lines = ((InvoiceLinesRepository) repository).findAllByInvoiceId(invoice.getId());
+		if (!lines.isEmpty()) {
+			invoice.setTotalInvoiced(calculateInvoiceLines(super.mapper.toDTO(lines.get())));
+			invoiceService.update(invoice);
+		}
 	}
 
 	public void updateInvoiceLine(CreateInvoiceLineRequest request, Long id) {
 		InvoiceLinesDTO dto = super.read(id);
+		InvoiceDTO invoice = invoiceService.read(request.getInvoiceId());
 		setAllInvoicedDatatOfALSE(dto.getTimeLine());
 		dto.setTimeLine(null);
 		super.update(dto);
 		dto.setCost(request.getCost());
 		dto.setInfo(request.getInfo());
 		dto.setTimeLine(getAllByIds(request.getTimeLineIds()));
-		dto.setInvoice(invoiceService.read(request.getInvoiceId()));
+		dto.setInvoice(invoice);
 		super.update(dto);
+		updateInvoiceCurrentValue(invoice);
 	}
 
 	private void setAllInvoicedDatatOfALSE(List<ProjectTimeLineDTO> timeLine) {
