@@ -60,14 +60,14 @@ public class InvoiceCardsResponse {
 			paymentTerms = dto.getPaymentTerms().getType();
 		}
 		if (dto.getDocumentDate() != null) {
-			documentDate = dto.getDocumentDate().toGMTString().substring(0, 10);
+			documentDate = dto.getDocumentDate().toString().substring(0, 10);
 
 		}
 		if (dto.getExpiryDate() != null) {
-			expiryDate = dto.getExpiryDate().toGMTString().substring(0, 10);
+			expiryDate = dto.getExpiryDate().toString().substring(0, 10);
 		}
 		if (dto.getPaymentDate() != null) {
-			paymentDate = dto.getPaymentDate().toGMTString().substring(0, 10);
+			paymentDate = dto.getPaymentDate().toString().substring(0, 10);
 
 		}
 		object = dto.getObject();

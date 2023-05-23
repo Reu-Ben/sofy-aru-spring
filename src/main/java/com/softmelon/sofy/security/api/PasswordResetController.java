@@ -32,7 +32,6 @@ public class PasswordResetController {
 
 	@PostMapping("/reset_password")
 	public ResponseEntity<?> getResetPassword(@RequestBody ResetPasswordRequestV2 req) {
-		System.out.println("I'v been called");
 		userService.changeUserPassword(req.getToken(), req.getNewPassword(), req.getEmail());
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}

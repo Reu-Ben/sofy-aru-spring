@@ -43,7 +43,7 @@ public class ProjectCardsResponse {
 		id = project.getId();
 		projectId = project.getProjectId();
 		if (project.getStartDate() != null) {
-			startDate = project.getStartDate().toGMTString().substring(0, 11);
+			startDate = project.getStartDate().toString().substring(0, 11);
 		}
 		projectType = project.getBusinessline().getType();
 		this.ownerName = ownerName;
@@ -51,7 +51,7 @@ public class ProjectCardsResponse {
 		isActive = project.getIsActive();
 		ammount = project.getRate().toString();
 		if (project.getPredictedInvoiceDate() != null) {
-			invoiceDueDate = project.getPredictedInvoiceDate().toGMTString().substring(0, 11);
+			invoiceDueDate = project.getPredictedInvoiceDate().toString().substring(0, 11);
 
 		}
 		paymentType = project.getChargeType().toString().replace("_", " ");
