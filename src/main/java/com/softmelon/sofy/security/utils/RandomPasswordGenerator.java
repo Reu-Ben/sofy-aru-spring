@@ -8,12 +8,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class RandomPasswordGenerator {
 
-	private char[] SYMBOLS = "$.[]{}()?-!@#%,><:;".toCharArray();
+	private char[] SYMBOLS = "]{}!@#%".toCharArray();
 	private char[] LOWERCASE = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private char[] UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
 	private char[] NUMBERS = "0123456789".toCharArray();
-	private char[] ALL_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$*.[]{}()?!@#%&,><:;|"
-			.toCharArray();
+	private char[] ALL_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789?!@#><".toCharArray();
 	private Random rand = new SecureRandom();
 
 	public String getPassword(int length) {
