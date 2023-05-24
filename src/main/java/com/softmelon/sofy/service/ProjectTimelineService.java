@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.softmelon.sofy.dto.BusinessLineDTO;
+import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
@@ -18,6 +20,7 @@ import com.softmelon.sofy.repository.ProjectTimeLineRepository;
 import com.softmelon.sofy.request.CreateProjectTimeLineRequest;
 import com.softmelon.sofy.response.ReadProjectTimeLineResponse;
 import com.softmelon.sofy.response.TimeLineCardsResponse;
+import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
 @Service
 public class ProjectTimelineService extends PublicService<ProjectTimeLine, ProjectTimeLineDTO> {
@@ -37,12 +40,39 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	@Autowired
 	private UserService userService;
 
+	private ProjectStateEnum updateProjectState(String activity) {
+		System.out.println("ACTIVITY  : " + activity);
+
+		if (activity.toLowerCase().contains("definizione")) {
+			return ProjectStateEnum.DEFINIZIONE;
+		}
+
+		if (activity.toLowerCase().contains("erogazione")) {
+			return ProjectStateEnum.EROGAZIONE;
+		}
+		if (activity.toLowerCase().contains("follow up")) {
+			return ProjectStateEnum.FOLLOW_UP;
+		}
+		if (activity.toLowerCase().contains("riunioni") || activity.toLowerCase().contains("formazione")
+				|| activity.toLowerCase().contains("nuovi prodotti")
+				|| activity.toLowerCase().contains("analisi concorrenza") || activity.toLowerCase().contains("altro")) {
+			return ProjectStateEnum.EROGAZIONE;
+		}
+		return ProjectStateEnum.NON_DEFINITO;
+
+	}
+
 	@Transactional(propagation = Propagation.REQUIRED)
 	public void createTimeLine(CreateProjectTimeLineRequest request) {
 		ProjectTimeLineDTO timeLine = new ProjectTimeLineDTO();
 
+		ProjectDTO project = null;
+		BusinessLineDTO businessLine = null;
+
 		if (request.getBusinessLineId() != null) {
-			timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+			businessLine = businessLineService.read(request.getBusinessLineId());
+			timeLine.setActivityType(businessLine);
+
 		} else {
 			throw new ResourceNotFoundException("Specificare tipo di attività");
 		}
@@ -56,7 +86,8 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		timeLine.setDate(request.getDate());
 		timeLine.setDetails(request.getActivityDetails());
 		if (request.getProjectId() != null) {
-			timeLine.setProject(projectService.read(request.getProjectId()));
+			project = projectService.read(request.getProjectId());
+			timeLine.setProject(project);
 
 		}
 		if (request.getMins() != null) {
@@ -80,6 +111,8 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		}
 		timeLine.setInvoiced(false);
 		super.create(timeLine);
+		project.setState(updateProjectState(businessLine.getBusinessLine()));
+		projectService.update(project);
 	}
 
 	private Float convertMinsToCents(Float mins) {
@@ -93,9 +126,11 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 	public void updateTimeLine(Long id, CreateProjectTimeLineRequest request) {
 		ProjectTimeLineDTO timeLine = super.read(id);
-
+		BusinessLineDTO activity = null;
+		ProjectDTO project = projectService.read(request.getProjectId());
 		if (request.getBusinessLineId() != null) {
-			timeLine.setActivityType(businessLineService.read(request.getBusinessLineId()));
+			activity = businessLineService.read(request.getBusinessLineId());
+			timeLine.setActivityType(activity);
 		} else {
 			throw new ResourceNotFoundException("Specificare tipo di attività");
 		}
@@ -108,7 +143,8 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 		timeLine.setDate(request.getDate());
 		timeLine.setDetails(request.getActivityDetails());
-		timeLine.setProject(projectService.read(request.getProjectId()));
+
+		timeLine.setProject(project);
 		if (request.getHours() != null) {
 			timeLine.setHours(request.getHours());
 
@@ -126,6 +162,8 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 
 		}
 		super.update(timeLine);
+		project.setState(updateProjectState(activity.getBusinessLine()));
+		projectService.update(project);
 	}
 
 	public ReadProjectTimeLineResponse getById(Long id) {
