@@ -11,6 +11,7 @@ import com.softmelon.sofy.dto.BusinessLineTypeDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.BusinessLine;
 import com.softmelon.sofy.request.CreateChildBusinessLine;
+import com.softmelon.sofy.request.UpdateBusinessLineParentRequest;
 import com.softmelon.sofy.response.BusinessLinesChildResponse;
 
 @Service
@@ -31,5 +32,11 @@ public class BusinessLineService extends PublicService<BusinessLine, BusinessLin
 		dto.setBusinessLine(req.getType());
 		type.getBusinessLine().add(dto);
 		businessLineTypeService.update(type);
+	}
+
+	public void update(UpdateBusinessLineParentRequest req) {
+		BusinessLineDTO type = super.read(req.getId());
+		type.setBusinessLine(req.getName());
+		super.update(type);
 	}
 }

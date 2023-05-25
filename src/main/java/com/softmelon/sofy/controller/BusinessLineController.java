@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreateChildBusinessLine;
+import com.softmelon.sofy.request.UpdateBusinessLineParentRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
 import com.softmelon.sofy.service.BusinessLineService;
 
@@ -32,13 +33,11 @@ public class BusinessLineController {
 		businessLineService.createChild(req);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
-	
-	@PostMapping("/update-child/{id}")
-	public ResponseEntity<?> updateChildBusinessLine(@RequestBody CreateChildBusinessLine req, Long id) {
-		businessLineService.createChild(req);
+
+	@PostMapping("/update-child")
+	public ResponseEntity<?> updateChildBusinessLine(@RequestBody UpdateBusinessLineParentRequest req) {
+		businessLineService.update(req);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
-	
-	
 
 }
