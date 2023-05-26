@@ -67,4 +67,6 @@ public class User extends AuditModel {
 
 	private Long expiresIn;
 
+	private String userImageUrl;
+
 }

@@ -117,7 +117,6 @@ public class InvoiceDocResponse {
 			}
 			i++;
 		}
-		toRet += pm;
 		return toRet;
 	}
 }
