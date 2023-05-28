@@ -54,7 +54,7 @@ public class ProjectCostDetailsResponse {
 			return String.valueOf(p.getRate() - this.getTotalOfInvoice(alreadyInvoiced));
 		}
 
-		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_COLLABORARORE) {
+		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_COLLABORATORE) {
 			return "N/A"; // p.getRate() - this.getTotalOfInvoice(alreadyInvoiced);
 		}
 		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_DI_PROGETTO) {
