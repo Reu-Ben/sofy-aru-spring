@@ -102,7 +102,9 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public List<PersonNameResponse> getAll() {
-		return super.findAll().stream().map(person -> new PersonNameResponse(person)).collect(Collectors.toList());
+		return super.findAll().stream().map(person -> new PersonNameResponse(person))
+				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
+
 	}
 
 	public PersonDTO findByProjectId(Long id) {
