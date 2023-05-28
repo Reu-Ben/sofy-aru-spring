@@ -72,6 +72,8 @@ public class Person extends AuditModel {
 
 	private String giftAddress;
 
+	private String mobile;
+
 	@OneToOne
 	private Sector professionalSector;
 

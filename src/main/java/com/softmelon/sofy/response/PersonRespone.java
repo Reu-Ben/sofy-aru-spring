@@ -101,7 +101,7 @@ public class PersonRespone {
 		tribute = person.getTribute();
 		telephoneNumber = person.getTelephoneNumber();
 		privatePhoneNumber = person.getPrivatePhoneNumber();
-		mobile = person.getTelephoneNumber();
+		mobile = person.getMobile();
 		mail = person.getMail();
 		privateMail = person.getPrivateMail();
 		notes = person.getNotes();

@@ -55,6 +55,8 @@ public class PersonDTO extends AuditDTO {
 
 	private String privatePhoneNumber;
 
+	private String mobile;
+
 	private String mail;
 
 	private String privateMail;
