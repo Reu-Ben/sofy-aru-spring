@@ -156,6 +156,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setMail(request.getMail());
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
+		person.setMobile(request.getMobile());
 		person.setMunicipality(request.getMunicipality());
 		person.setGiftAddress(request.getGiftAddress());
 
@@ -254,6 +255,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		person.setMail(request.getMail());
 		person.setNoTouch(request.getNoTouch());
 		person.setTelephoneNumber(request.getTelephoneNumber());
+		person.setMobile(request.getMobile());
 		person.setMunicipality(request.getMunicipality());
 		person.setProfessionalExperiences(request.getProfessionalExperiences());
 		person.setGiftAddress(request.getGiftAddress());
