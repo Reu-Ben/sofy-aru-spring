@@ -152,7 +152,6 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 			timeLine.setHours(0F);
 		}
 
-		timeLine.setInvoiced(false);
 		if (request.getMins() != null) {
 			timeLine.setOrigionalMins(request.getMins());
 			timeLine.setMins(convertMinsToCents(request.getMins()));

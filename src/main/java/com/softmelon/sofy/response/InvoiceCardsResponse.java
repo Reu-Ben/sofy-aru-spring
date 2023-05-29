@@ -50,6 +50,8 @@ public class InvoiceCardsResponse {
 	private String projectOwner;
 
 	private Float totalInvoiced;
+	
+	private String invoiceOwner;
 
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
