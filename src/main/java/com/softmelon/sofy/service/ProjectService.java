@@ -138,13 +138,11 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			CompanyDTO company = companyService.read(request.getCompanyId());
 			project.setOwnerName(company.getName());
 			company.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, project));
-			project.setOwnerName(company.getName());
-
 			companyService.update(company);
+
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
 			project.setOwnerName(person.getName() + " " + person.getSurname());
-
 			person.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, project));
 			personService.update(person);
 		}
