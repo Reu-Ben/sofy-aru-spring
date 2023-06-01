@@ -5,14 +5,13 @@ import lombok.Data;
 
 @Data
 public class PaymentTermsResponse {
-    
-    private Long id;
 
-    String type;
-    
+	private Long id;
 
-    public PaymentTermsResponse(PaymentTermsDTO paymentterms){
-        id = paymentterms.getId();
-        type = paymentterms.getType();
-    }
+	String type;
+
+	public PaymentTermsResponse(PaymentTermsDTO paymentterms) {
+		id = paymentterms.getId();
+		type = paymentterms.getType();
+	}
 }

@@ -22,40 +22,40 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 @CrossOrigin("*")
 @RequestMapping("/api/v1/payment-terms")
 public class PaymentTermsController {
-    
-    @Autowired
-    private PaymentTermsService paymenttermsservice ;
 
-    // GET all - Read all
-    @GetMapping("/findAll")
-    public ResponseEntity<?> getAll(){
-        return ResponseEntity.status(HttpStatus.OK).body(paymenttermsservice.findAllPaymentTermss());
-    }
+	@Autowired
+	private PaymentTermsService paymenttermsservice;
 
-    // GET one - Read one
-    @GetMapping("/findById/{id}")
-    public ResponseEntity<?> findById(@PathVariable("id") Long id){
-        return ResponseEntity.status(HttpStatus.OK).body(paymenttermsservice.findPaymentTermsById(id));
-    }
+	// GET all - Read all
+	@GetMapping("/findAll")
+	public ResponseEntity<?> getAll() {
+		return ResponseEntity.status(HttpStatus.OK).body(paymenttermsservice.findAllPaymentTermss());
+	}
 
-    // POST - Create
-    @PostMapping("/create")
-    public ResponseEntity<?> create(@RequestBody CreatePaymentTermsRequest request){
-        return ResponseEntity.status(HttpStatus.OK).body(paymenttermsservice.createPaymentTerms(request));
-    }
+	// GET one - Read one
+	@GetMapping("/findById/{id}")
+	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(paymenttermsservice.findPaymentTermsById(id));
+	}
 
-    // PUT - Update
-    @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable("id") Long id, @RequestBody CreatePaymentTermsRequest request){
-        paymenttermsservice.updatePaymentTerms(id, request);
-        return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));   
-    }
+	// POST - Create
+	@PostMapping("/create")
+	public ResponseEntity<?> create(@RequestBody CreatePaymentTermsRequest request) {
+		paymenttermsservice.createPaymentTerms(request);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
 
-    // DELETE - Delete
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> delete(@PathVariable("id") Long id){
-        paymenttermsservice.deletePaymentTerms(id);
-        return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
-    }
+	// PUT - Update
+	@PutMapping("/{id}")
+	public ResponseEntity<?> update(@PathVariable("id") Long id, @RequestBody CreatePaymentTermsRequest request) {
+		paymenttermsservice.updatePaymentTerms(id, request);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
+
+	// DELETE - Delete
+	@DeleteMapping("/{id}")
+	public ResponseEntity<?> delete(@PathVariable("id") Long id) {
+		paymenttermsservice.deletePaymentTerms(id);
+		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
+	}
 }
-
