@@ -5,6 +5,6 @@ import lombok.Data;
 @Data
 public class CreatePaymentTermsRequest {
 
-	String type;
+	private String type;
 
 }

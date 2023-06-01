@@ -1,16 +1,21 @@
 package com.softmelon.sofy.dto;
 
-import java.util.*;
-
 import com.softmelon.sofy.domain.dto.AuditDTO;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Data
+@EqualsAndHashCode(callSuper = false)
 public class PaymentTermsDTO extends AuditDTO {
 
-    private Long id;
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
-    String type;
-        
+	private Long id;
+
+	private String type;
+
 }

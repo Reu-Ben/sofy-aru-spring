@@ -2,11 +2,12 @@ package com.softmelon.sofy.service;
 
 import java.util.List;
 import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
 
-import com.softmelon.sofy.model.PaymentTerms;
-import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.dto.PaymentTermsDTO;
+import com.softmelon.sofy.generics.service.PublicService;
+import com.softmelon.sofy.model.PaymentTerms;
 import com.softmelon.sofy.request.CreatePaymentTermsRequest;
 import com.softmelon.sofy.response.PaymentTermsResponse;
 
@@ -14,12 +15,10 @@ import com.softmelon.sofy.response.PaymentTermsResponse;
 public class PaymentTermsService extends PublicService<PaymentTerms, PaymentTermsDTO> {
 
 	// Create PaymentTerms
-	public PaymentTermsResponse createPaymentTerms(CreatePaymentTermsRequest request) {
-		PaymentTermsDTO entityDTO = new PaymentTermsDTO();
-		entityDTO.setType(request.getType());
-		super.create(entityDTO);
-		return new PaymentTermsResponse(entityDTO);
-
+	public void createPaymentTerms(CreatePaymentTermsRequest request) {
+		PaymentTermsDTO dto = new PaymentTermsDTO();
+		dto.setType(request.getType());
+		super.create(dto);
 	}
 
 	// Get all PaymentTerms
@@ -35,9 +34,9 @@ public class PaymentTermsService extends PublicService<PaymentTerms, PaymentTerm
 
 	// Update
 	public void updatePaymentTerms(Long id, CreatePaymentTermsRequest request) {
-		PaymentTermsDTO holder = super.read(id);
-		holder.setType(request.getType());
-		super.update(holder);
+		PaymentTermsDTO dto = super.read(id);
+		dto.setType(request.getType());
+		super.update(dto);
 	}
 
 	// Delete
