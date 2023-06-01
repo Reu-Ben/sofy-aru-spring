@@ -147,20 +147,12 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			CompanyDTO company = companyService.read(request.getCompanyId());
 			project.setOwnerName(company.getName());
 
-			System.out.println("COMPANY NAM E : " + company.getName());
-
-			System.out.println("PROJECT OWNER : " + project.getOwnerName());
-
 			company.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.COMPANY, project));
 			companyService.update(company);
 
 		} else if (request.getOwnerType().toString().equals(ProjectOwnerTypeEnum.PRIVATE.toString())) {
 			PersonDTO person = personService.read(request.getPersonId());
 			project.setOwnerName(person.getName() + " " + person.getSurname());
-
-			System.out.println("Persone NAM E : " + person.getName() + " " + person.getSurname());
-
-			System.out.println("PROJECT OWNER : " + project.getOwnerName());
 			person.getProjects().add(this.updateProjectDetails(request, ProjectOwnerTypeEnum.PRIVATE, project));
 			personService.update(person);
 		}
@@ -195,7 +187,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setRefereeSex(request.getRefereeSex());
 		project.setIsActive(true);
 		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
-		project.setProjectId(generateProjectName());
 		project.setState(ProjectStateEnum.NON_DEFINITO);
 		project.setBusinessline(businessLineTypeService.read(request.getBusinessLineId()));
 		project.setRefreeProjectIds(projectReferees);

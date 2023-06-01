@@ -111,6 +111,9 @@ public class InvoiceDocResponse {
 		for (TeamMemberDTO t : teamMembers) {
 			toRet += t.getMember().getInitials() + ",";
 		}
-		return toRet.substring(0, toRet.length() - 1);
+
+		if (!toRet.isEmpty())
+			return toRet.substring(0, toRet.length() - 1);
+		return toRet;
 	}
 }
