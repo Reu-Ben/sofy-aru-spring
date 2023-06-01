@@ -303,8 +303,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 						personService.findNumberOfPeopleOnAProject(project.getId())));
 			});
 		});
-
-		return projects;
+		return projects.stream().sorted((val, val1) -> val.getProjectName().compareTo(val1.getProjectName()))
+				.collect(Collectors.toList());
 
 	}
 
