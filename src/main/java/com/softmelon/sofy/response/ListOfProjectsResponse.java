@@ -18,6 +18,8 @@ public class ListOfProjectsResponse {
 	private String cost;
 
 	private String invoiceDate;
+	
+	private String ownerName;
 
 	public ListOfProjectsResponse(ProjectDTO project) {
 		id = project.getId();
@@ -28,7 +30,7 @@ public class ListOfProjectsResponse {
 		projectId = project.getProjectId();
 		project.getProjectId();
 		isActive = project.getIsActive();
-
+		ownerName = project.getOwnerName();
 		cost = String.valueOf(project.getRate());
 	}
 }
