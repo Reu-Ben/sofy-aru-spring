@@ -40,14 +40,16 @@ public class PaymentTermsController {
 
 	// POST - Create
 	@PostMapping("/create")
-	public ResponseEntity<?> create(@RequestBody CreatePaymentTermsRequest request) {
+	public ResponseEntity<?> create(
+			@org.springframework.web.bind.annotation.RequestBody CreatePaymentTermsRequest request) {
 		paymenttermsservice.createPaymentTerms(request);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}
 
 	// PUT - Update
 	@PutMapping("/{id}")
-	public ResponseEntity<?> update(@PathVariable("id") Long id, @RequestBody CreatePaymentTermsRequest request) {
+	public ResponseEntity<?> update(@PathVariable("id") Long id,
+			@org.springframework.web.bind.annotation.RequestBody CreatePaymentTermsRequest request) {
 		paymenttermsservice.updatePaymentTerms(id, request);
 		return ResponseEntity.status(HttpStatus.OK).body(CustomResponseBuilder.build("status", true));
 	}

@@ -16,9 +16,12 @@ public class PaymentTermsService extends PublicService<PaymentTerms, PaymentTerm
 
 	// Create PaymentTerms
 	public void createPaymentTerms(CreatePaymentTermsRequest request) {
+
 		PaymentTermsDTO dto = new PaymentTermsDTO();
 		dto.setType(request.getType());
-		super.create(dto);
+
+		PaymentTermsDTO created = super.create(dto);
+
 	}
 
 	// Get all PaymentTerms

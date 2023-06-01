@@ -17,5 +17,4 @@ public class PaymentTermsDTO extends AuditDTO {
 	private Long id;
 
 	private String type;
-
 }
