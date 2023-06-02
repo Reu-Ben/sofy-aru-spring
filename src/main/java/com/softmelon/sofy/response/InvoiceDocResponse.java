@@ -108,8 +108,11 @@ public class InvoiceDocResponse {
 
 	private String getTeamMembers(List<TeamMemberDTO> teamMembers, String pm) {
 		String toRet = "";
+		System.out.println("PROJECT MANAGERS : " + pm);
+
 		for (TeamMemberDTO t : teamMembers) {
-			if (t.getMember().getInitials() != pm) {
+			System.out.println("TEAM MEMBERS  :" + t.getMember().getInitials());
+			if (!t.getMember().getInitials().trim().toLowerCase().equals(pm.trim().toLowerCase())) {
 				toRet += t.getMember().getInitials() + ",";
 			}
 		}
