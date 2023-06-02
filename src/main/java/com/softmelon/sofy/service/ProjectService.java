@@ -294,7 +294,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 						personService.findNumberOfPeopleOnAProject(project.getId())));
 			});
 		});
-		return projects.stream().sorted((val, val1) -> val.getProjectName().compareTo(val1.getProjectName()))
+		return projects.stream().sorted((val, val1) -> val.getProjectId().compareTo(val1.getProjectId()))
 				.collect(Collectors.toList());
 
 	}
