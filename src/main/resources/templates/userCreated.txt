@@ -339,8 +339,7 @@
                         <p>Mail : !!mail!!</p>
                         <p>Password : ..password..</p>
                         <p>
-                          La invitiamo a modificare la password una volta
-                          effettuato il primo accesso.
+                          La invitiamo a modificare le credenziali una volta effettuato il primo accesso.
                         </p>
                         <p>!!message!!</p>
                       </td>
