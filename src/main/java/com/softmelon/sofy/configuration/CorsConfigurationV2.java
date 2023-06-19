@@ -7,14 +7,20 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import com.softmelon.sofy.security.utils.JwtUtil;
+
 @Configuration
 @EnableWebMvc
 public class CorsConfigurationV2 implements Filter, WebMvcConfigurer {
+
+	@Autowired
+	private JwtUtil jwtUtils;
 
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
@@ -35,7 +41,18 @@ public class CorsConfigurationV2 implements Filter, WebMvcConfigurer {
 		response.setHeader("Access-Control-Expose-Headers", "Authorization");
 		response.addHeader("Access-Control-Expose-Headers", "responseType");
 		response.addHeader("Access-Control-Expose-Headers", "observe");
-		System.out.println("Request Method: " + request.getMethod());
+
+		final String authHeader = request.getHeader("Authorization");
+		String username = null;
+		String jwt = null;
+
+		if (authHeader != null && authHeader.startsWith("Bearer ")) {
+			jwt = authHeader.substring(7);
+			username = jwtUtils.extractUsername(jwt);
+			System.out.println("User :" + username + "\n API : " + request.getMethod());
+
+		}
+
 		if (!(request.getMethod().equalsIgnoreCase("OPTIONS"))) {
 			try {
 				chain.doFilter(req, res);
