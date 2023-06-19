@@ -315,7 +315,8 @@
                               <tr>
                                  <td>
                                     <p>Salve,  !!first_name!!, </p>
-                                    <p>Usi le credenziali indicate per accedere a Sofy, la pregiamo di modificare il codice segreto una volta che effettua l'accesso</p>
+                                    <p>Usi le credenziali indicate per accedere a Sofy, il gestionale di ARU. la pregiamo di modificare il codice segreto una volta che effettua l'accesso</p>
+
                                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="btn btn-primary">
                                        <tbody>
                                           <tr>
@@ -323,7 +324,7 @@
                                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                                                    <tbody>
                                                       <tr>
-                                                         <td> <a href="!!sofy_url!!" target="_blank">..password..</a> </td>
+                                                         <td> <a href="!!sofy_url!!" target="_blank">Sofy</a> </td>
                                                       </tr>
                                                    </tbody>
                                                 </table>
@@ -331,8 +332,9 @@
                                           </tr>
                                        </tbody>
                                     </table>
-                            	    <p>Mail : !!mail!! </p>
-
+                                    <p>Link : !!sofy_url!!</p>
+                            	    <p>Mail : !!mail!!</p>
+                                   <p>Password : ..password..</p>
                                     <p>!!message!!</p>
                                  </td>
                               </tr>
