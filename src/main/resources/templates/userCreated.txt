@@ -328,7 +328,7 @@
                   >
                     <tr>
                       <td>
-                        <p>Salve, !!first_name!!,</p>
+                        <p>Salve !!first_name!!,</p>
                         <p>
                           di seguito le credenziali per accedere a Sofy, il
                           gestionale di ARU.
