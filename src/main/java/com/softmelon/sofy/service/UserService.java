@@ -251,8 +251,14 @@ public class UserService extends PublicService<User, UserDTO> {
 	public List<ListOfUsersResponse> getAllUsers(int pageNo, int pageSize) throws PagableException {
 		validatePageNumber(pageNo, pageSize);
 		Pageable paging = PageRequest.of(pageNo - 1, pageSize);
-		return repository.findAll(paging).map(user -> mapper.toDTO(user)).map(user -> new ListOfUsersResponse(user,
-				getUsersProjects(user.getId()), getUsersClosedProjects(user.getId()))).toList();
+
+		return repository.findAll(paging).map(user -> mapper.toDTO(user))
+				.map(user -> new ListOfUsersResponse(user, getUsersProjects(user.getId()),
+						getUsersClosedProjects(user.getId())))
+
+				.toList().stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.collect(Collectors.toList());
+
 	}
 
 	private void validatePageNumber(int pageNumber, int pageSize) throws PagableException {
