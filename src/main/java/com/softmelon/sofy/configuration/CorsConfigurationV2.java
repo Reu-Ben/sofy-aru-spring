@@ -49,8 +49,9 @@ public class CorsConfigurationV2 implements Filter, WebMvcConfigurer {
 		if (authHeader != null && authHeader.startsWith("Bearer ")) {
 			jwt = authHeader.substring(7);
 			username = jwtUtils.extractUsername(jwt);
-			System.out.println("User :" + username + "\n API : " + request.getMethod());
-
+			System.out.println("User :" + username + " API : " + request.getMethod() + " " + request.getRequestURL());
+			System.out.println(
+					"------------------------------------------------------------------------------------ \n ");
 		}
 
 		if (!(request.getMethod().equalsIgnoreCase("OPTIONS"))) {
