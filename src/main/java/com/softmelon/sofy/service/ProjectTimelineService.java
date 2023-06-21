@@ -44,20 +44,26 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		System.out.println("ACTIVITY  : " + activity);
 
 		if (activity.toLowerCase().contains("definizione")) {
+
+			System.out.println(" STATE : DEFINIZIONE");
 			return ProjectStateEnum.DEFINIZIONE;
-		}
+		} else
 
 		if (activity.toLowerCase().contains("erogazione")) {
+			System.out.println(" STATE : EROGAZIONE");
+
 			return ProjectStateEnum.EROGAZIONE;
-		}
-		if (activity.toLowerCase().contains("follow up")) {
+		} else if (activity.toLowerCase().contains("follow up")) {
+			System.out.println(" STATE : FOLLOW UP");
+
 			return ProjectStateEnum.FOLLOW_UP;
-		}
-		if (activity.toLowerCase().contains("riunioni") || activity.toLowerCase().contains("formazione")
+		} else if (activity.toLowerCase().contains("riunioni") || activity.toLowerCase().contains("formazione")
 				|| activity.toLowerCase().contains("nuovi prodotti")
 				|| activity.toLowerCase().contains("analisi concorrenza") || activity.toLowerCase().contains("altro")) {
 			return ProjectStateEnum.EROGAZIONE;
-		}
+		} else
+			System.out.println(" STATE :NON DEFINITO ");
+
 		return ProjectStateEnum.NON_DEFINITO;
 
 	}
