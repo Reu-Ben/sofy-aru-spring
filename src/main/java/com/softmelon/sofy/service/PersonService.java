@@ -98,7 +98,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 				}
 			});
 		}
-		return clients;
+		return clients.stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.collect(Collectors.toList());
 	}
 
 	public List<PersonNameResponse> getAll() {
