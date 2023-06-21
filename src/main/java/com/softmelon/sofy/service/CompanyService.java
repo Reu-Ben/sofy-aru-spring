@@ -58,7 +58,8 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	private NumberOfEmployeesService numberOfEmployeesService;
 
 	public List<CompanyListResponse> getAllCompanies() {
-		return super.findAll().stream().map(company -> new CompanyListResponse(company)).collect(Collectors.toList());
+		return super.findAll().stream().map(company -> new CompanyListResponse(company))
+				.sorted((val, val1) -> val.getName().compareTo(val1.getName())).collect(Collectors.toList());
 	}
 
 	public List<CompanyListResponse> findAllByBelongingListId(Long id) {
@@ -228,6 +229,6 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	public List<ListOfCompaniesResponse> getAllActiveCompaniesDropDown() {
 		return super.findAll().stream().filter(c -> c.getIsActive()).map(c -> new ListOfCompaniesResponse(c))
-				.collect(Collectors.toList());
+				.sorted((val, val1) -> val.getName().compareTo(val1.getName())).collect(Collectors.toList());
 	}
 }
