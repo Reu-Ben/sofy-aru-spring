@@ -3,9 +3,9 @@ package com.softmelon.sofy.service;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,17 +50,12 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 	@Autowired
 	private InvoiceGenerationService invoiceDoc;
 
+	private String generateInvoiceId() {
+		String year = String.valueOf(Calendar.getInstance().get(Calendar.YEAR)).split("0")[1];
+		return String.format(Locale.getDefault(), year + "-" + "%04d", super.findAll().size() + 1);
+	}
+
 	public void save(CreateInvoiceRequest req) {
-
-		String size = String.valueOf(super.findAll().size());
-		String ret = "";
-		if (size.length() == 1) {
-			ret = "000" + size;
-		}
-
-		Date date = new Date();
-		SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yy");
-		String uId = formatter.format(date).split("/")[2] + formatter.format(date).split("/")[1] + "-" + ret;
 
 		final InvoiceDTO invoice = new InvoiceDTO();
 		invoice.setDiscountType(req.getDiscountType());
@@ -81,7 +76,7 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 			invoice.setProject(projectService.read(req.getProjectId()));
 		}
 
-		invoice.setUId(uId);
+		invoice.setUId(this.generateInvoiceId());
 		invoice.setPaymentDate(req.getPaymentDate());
 		invoice.setIsPaid(req.getIsPaid());
 		invoice.setInternalNotes(req.getIntermediateClient());
