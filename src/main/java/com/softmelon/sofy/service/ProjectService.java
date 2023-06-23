@@ -207,6 +207,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	private ProjectDTO setProjectDetails(CreateProjectRequest request, ProjectOwnerTypeEnum owner, String ownerName) {
+
 		ProjectDTO project = new ProjectDTO();
 		List<Long> projectReferees = new ArrayList<>();
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
@@ -343,7 +344,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	private String generateProjectName() {
 		String year = String.valueOf(Calendar.getInstance().get(Calendar.YEAR)).split("0")[1];
-		return String.format(Locale.getDefault(), year + "-" + "000%d", super.findAll().size() + 1);
+
+		return String.format(Locale.getDefault(), year + "-" + "%04d", super.findAll().size() + 1);
 	}
 
 	public void updateProjectState(Long projectId) {
