@@ -108,7 +108,8 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 	}
 
 	public List<InvoiceCardsResponse> findAllCards() {
-		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t)).collect(Collectors.toList());
+		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t))
+				.sorted((val, val1) -> val.getUniqueId().compareTo(val1.getUniqueId())).collect(Collectors.toList());
 	}
 
 	public InvoiceResponse getInvoiceById(Long id, List<InvoiceLineResponse> lines,
