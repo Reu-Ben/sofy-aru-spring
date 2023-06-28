@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import javax.persistence.Column;
 import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -51,6 +52,7 @@ public class Project extends AuditModel {
 	private User projectManager;
 
 	@Lob
+	@Column(columnDefinition = "LONGTEXT")
 	private String notes;
 
 	private Float rate;
