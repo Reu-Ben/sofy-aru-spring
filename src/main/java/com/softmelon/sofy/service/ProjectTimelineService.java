@@ -41,20 +41,16 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	private UserService userService;
 
 	private ProjectStateEnum updateProjectState(String activity) {
-		System.out.println("ACTIVITY  : " + activity);
 
 		if (activity.toLowerCase().contains("definizione")) {
 
-			System.out.println(" STATE : DEFINIZIONE");
 			return ProjectStateEnum.DEFINIZIONE;
 		} else
 
 		if (activity.toLowerCase().contains("erogazione")) {
-			System.out.println(" STATE : EROGAZIONE");
 
 			return ProjectStateEnum.EROGAZIONE;
 		} else if (activity.toLowerCase().contains("follow up")) {
-			System.out.println(" STATE : FOLLOW UP");
 
 			return ProjectStateEnum.FOLLOW_UP;
 		} else if (activity.toLowerCase().contains("riunioni") || activity.toLowerCase().contains("formazione")
@@ -62,9 +58,8 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 				|| activity.toLowerCase().contains("analisi concorrenza") || activity.toLowerCase().contains("altro")) {
 			return ProjectStateEnum.EROGAZIONE;
 		} else
-			System.out.println(" STATE :NON DEFINITO ");
 
-		return ProjectStateEnum.NON_DEFINITO;
+			return ProjectStateEnum.NON_DEFINITO;
 
 	}
 
@@ -202,4 +197,7 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 		return super.mapper.toDTO(((ProjectTimeLineRepository) repository).findAllByCollaboratorId(id));
 	}
 
+	public List<ProjectTimeLineDTO> findAllByProjectId(Long projectId) {
+		return super.mapper.toDTO(((ProjectTimeLineRepository) repository).findAllByProjectId(projectId));
+	}
 }
