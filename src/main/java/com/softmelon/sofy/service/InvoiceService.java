@@ -3,7 +3,9 @@ package com.softmelon.sofy.service;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -51,8 +53,10 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 	private InvoiceGenerationService invoiceDoc;
 
 	private String generateInvoiceId() {
-		String year = String.valueOf(Calendar.getInstance().get(Calendar.YEAR)).split("0")[1];
-		return String.format(Locale.getDefault(), year + "-" + "%04d", super.findAll().size() + 1);
+		Date date = new Date();
+		SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yy");
+		String uId = formatter.format(date).split("/")[2] + formatter.format(date).split("/")[1];
+		return String.format(Locale.getDefault(), uId + "-" + "%04d", super.findAll().size() + 1);
 	}
 
 	public void save(CreateInvoiceRequest req) {
