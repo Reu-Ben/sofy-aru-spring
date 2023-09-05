@@ -373,6 +373,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public void createProjectCandidates(Long projectId, CreateProjectTeamMembersRequest request) {
 
 		request.getUserIds().forEach(id -> {
+
 			if (candidatedProjectService.findByProjectIdAndCandidateId(projectId, id) != null) {
 				throw new CandidateExistsException(personService.read(id).getName() + "is alrady a candidate!");
 			} else {
@@ -380,7 +381,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				cProject.setProject(super.read(projectId));
 				cProject.setCandidate(personService.read(id));
 				cProject.setDate(request.getDate());
-				cProject.setState(candidationStateService.read(request.getStateId()));
+				if (request.getStateId() != null) {
+					cProject.setState(candidationStateService.read(request.getStateId()));
+				}
 				cProject = candidatedProjectService.create(cProject);
 				CandidationStateHistoryDTO snapshot = new CandidationStateHistoryDTO();
 				snapshot.setCandidation(cProject);
