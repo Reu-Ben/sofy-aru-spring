@@ -112,9 +112,12 @@ public class InvoiceDocResponse {
 
 		for (TeamMemberDTO t : teamMembers) {
 			System.out.println("TEAM MEMBERS  :" + t.getMember().getInitials());
-			if (!t.getMember().getInitials().trim().toLowerCase().equals(pm.trim().toLowerCase())) {
-				toRet += t.getMember().getInitials() + ",";
+			if(t.getMember().getInitials() != null) {
+				if (!t.getMember().getInitials().trim().toLowerCase().equals(pm.trim().toLowerCase())) {
+					toRet += t.getMember().getInitials() + ",";
+				}
 			}
+		
 		}
 
 		if (!toRet.isEmpty())
