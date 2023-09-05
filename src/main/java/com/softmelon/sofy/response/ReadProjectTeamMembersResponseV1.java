@@ -18,6 +18,6 @@ public class ReadProjectTeamMembersResponseV1 {
 	public ReadProjectTeamMembersResponseV1(TeamMemberDTO dto) {
 		userId = dto.getMember().getId();
 		cost = dto.getCost();
-		memberName = dto.getMember().getName() + " " + dto.getMember().getSurname();
+		memberName = dto.getMember().getSurname() + " " + dto.getMember().getName();
 	}
 }
