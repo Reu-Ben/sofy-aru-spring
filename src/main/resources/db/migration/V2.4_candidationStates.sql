@@ -7,5 +7,5 @@ INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (6, 'INCONTR
 INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (7, 'ASSESSMENT')
 INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (8, 'ASSUNTO')
 INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (9, 'FOLLOW UP')
-INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (9, 'Assicurato')
-INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (9, 'Coachee')
+INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (10, 'Assicurato')
+INSERT IGNORE INTO `sofy`.`CandidationState` (`id`, `state`) VALUES (11, 'Coachee')
