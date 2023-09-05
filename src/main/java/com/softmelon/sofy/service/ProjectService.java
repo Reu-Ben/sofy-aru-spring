@@ -388,7 +388,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				CandidationStateHistoryDTO snapshot = new CandidationStateHistoryDTO();
 				snapshot.setCandidation(cProject);
 				snapshot.setDate(cProject.getDate().toString().substring(0, 10));
-				snapshot.setState(cProject.getState().getState());
+				if (cProject.getState() != null) {
+					snapshot.setState(cProject.getState().getState());
+				}
 				candidationStateHistoryService.create(snapshot);
 			}
 
