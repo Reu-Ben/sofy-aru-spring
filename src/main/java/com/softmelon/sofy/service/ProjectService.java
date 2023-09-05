@@ -324,7 +324,10 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		});
 		PersonDTO person = null;
 		CompanyDTO company = null;
-		List<TeamMemberDTO> team = teamMemberService.findAllByProjectId(id);
+		List<TeamMemberDTO> team = teamMemberService.findAllByProjectId(id).stream()
+				.sorted((val, val1) -> val.getMember().getSurname().compareTo(val1.getMember().getSurname()))
+				.collect(Collectors.toList());
+
 		List<InvoiceResponse> invoices = this.invoiceRepository.findAllByProjectId(id).stream()
 				.map(invoice -> new InvoiceResponse(this.invoiceMapper.toDTO(invoice),
 						mapAllInvoiceLinesByInvoiceId(invoice.getId()), null))
