@@ -15,7 +15,6 @@ import com.softmelon.sofy.model.InvoiceLines;
 import com.softmelon.sofy.repository.InvoiceLinesRepository;
 import com.softmelon.sofy.request.CreateInvoiceLineRequest;
 import com.softmelon.sofy.response.ReadInvoiceLineResponse;
-import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 
 @Service
 public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLinesDTO> {
@@ -36,12 +35,11 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 		super.create(dto);
 
 		/*
-		if (invoice.getProject().getChargeType().equals(ProjectChargeTypeEnum.FORFAIT_PROGETTO)) {
-			List<ProjectTimeLineDTO> lines = projectTimelineService.findAllByProjectId(invoice.getProject().getId());
-			for (ProjectTimeLineDTO line : lines) {
-				line.setInvoiced(true);
-			}
-		} */
+		 * if (invoice.getProject().getChargeType().equals(ProjectChargeTypeEnum.
+		 * FORFAIT_PROGETTO)) { List<ProjectTimeLineDTO> lines =
+		 * projectTimelineService.findAllByProjectId(invoice.getProject().getId()); for
+		 * (ProjectTimeLineDTO line : lines) { line.setInvoiced(true); } }
+		 */
 
 		updateInvoiceCurrentValue(invoice);
 	}
@@ -90,9 +88,12 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 	public void delete(Long id) {
 		InvoiceLinesDTO dto = super.read(id);
 		setAllInvoicedDatatOfALSE(dto.getTimeLine());
+		InvoiceDTO invoice = dto.getInvoice();
 		dto.setTimeLine(null);
 		super.update(dto);
 		super.delete(dto);
+		updateInvoiceCurrentValue(invoice);
+
 	}
 
 	private List<ProjectTimeLineDTO> getAllByIds(List<Long> ids) {
