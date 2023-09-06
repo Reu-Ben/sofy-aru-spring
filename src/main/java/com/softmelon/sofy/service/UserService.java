@@ -286,7 +286,8 @@ public class UserService extends PublicService<User, UserDTO> {
 	}
 
 	public List<ProjectManageresResponse> getProjectManagers() {
-		return super.findAll().stream().map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
+		return super.findAll().stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
 	}
 
 	public UserResponse userRead(Long id) {
