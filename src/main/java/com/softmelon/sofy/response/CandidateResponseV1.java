@@ -22,7 +22,9 @@ public class CandidateResponseV1 {
 		fullName = dto.getCandidate().getName() + " " + dto.getCandidate().getSurname();
 		candidateId = dto.getCandidate().getId();
 		date = dto.getDate().toString().substring(0, 10);
-		state = dto.getState().getState();
+		if (dto.getState() != null) {
+			state = dto.getState().getState();
+		}
 	}
 
 }
