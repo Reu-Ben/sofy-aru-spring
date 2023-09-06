@@ -2,6 +2,7 @@ package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -70,7 +71,9 @@ public class ProfisAndLossService {
 
 			});
 		});
-		return response;
+		return response.stream().sorted((val, val1) -> val1.getProjectId().compareTo(val.getProjectId()))
+				.collect(Collectors.toList());
+
 	}
 
 	private Float getPartyCosts(Long ProjectId) {
