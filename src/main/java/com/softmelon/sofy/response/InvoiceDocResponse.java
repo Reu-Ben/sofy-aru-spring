@@ -96,11 +96,14 @@ public class InvoiceDocResponse {
 		}
 		this.teamMembers = getTeamMembers(teamMembers, invoice.getProject().getProjectManager().getInitials());
 		greetings = "Lieti di contribuire al vostro successo";
-		if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
-			terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
-		} else {
-			terminePagamentoFattura = invoice.getPaymentTerms().getType();
+		if (invoice.getPaymentTerms() != null) {
+			if (!invoice.getPaymentTerms().getType().contains("Ricezione Fattura")) {
+				terminePagamentoFattura = invoice.getPaymentTerms().getType() + " giorni netto";
+			} else {
+				terminePagamentoFattura = invoice.getPaymentTerms().getType();
+			}
 		}
+
 		invoiceNumber = invoice.getUId();
 
 		object = invoice.getObject();
@@ -112,12 +115,12 @@ public class InvoiceDocResponse {
 
 		for (TeamMemberDTO t : teamMembers) {
 			System.out.println("TEAM MEMBERS  :" + t.getMember().getInitials());
-			if(t.getMember().getInitials() != null) {
+			if (t.getMember().getInitials() != null) {
 				if (!t.getMember().getInitials().trim().toLowerCase().equals(pm.trim().toLowerCase())) {
 					toRet += t.getMember().getInitials() + ",";
 				}
 			}
-		
+
 		}
 
 		if (!toRet.isEmpty())
