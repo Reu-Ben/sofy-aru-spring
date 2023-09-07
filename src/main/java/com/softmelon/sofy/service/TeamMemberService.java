@@ -19,30 +19,24 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 	@Autowired
 	private UserService userService;
 
-	private Boolean isCarlottaPresent;
-
 	public void createProjectTeam(List<CreateProjectTeamMembersRequestV1> req, ProjectDTO projectDTO) {
+		boolean isCarlottaPresent = req.stream().anyMatch(
+				r -> userService.read(r.getUserId()).getEmail().trim().equalsIgnoreCase("carlotta.torino@aru-sa.com"));
 
-		isCarlottaPresent = false;
-		if (!req.isEmpty()) {
-			req.forEach(r -> {
-				UserDTO teamMember = userService.read(r.getUserId());
+		req.forEach(r -> {
+			UserDTO teamMember = userService.read(r.getUserId());
+			TeamMemberDTO dto = new TeamMemberDTO();
+			dto.setCost(r.getCost());
+			dto.setMember(teamMember);
+			dto.setProject(projectDTO);
+			super.create(dto);
+		});
 
-				if (teamMember.getEmail().trim().toLowerCase().contains("carlotta.torino@aru-sa.com")) {
-					isCarlottaPresent = true;
-				}
-
-				TeamMemberDTO dto = new TeamMemberDTO();
-				dto.setCost(r.getCost());
-				dto.setMember(teamMember);
-				dto.setProject(projectDTO);
-				super.create(dto);
-			});
-		}
 		if (!isCarlottaPresent) {
+			UserDTO carlottaUser = userService.findByEmail("carlotta.torino@aru-sa.com");
 			TeamMemberDTO dto = new TeamMemberDTO();
 			dto.setCost("0");
-			dto.setMember(userService.findByEmail("carlotta.torino@aru-sa.com"));
+			dto.setMember(carlottaUser);
 			dto.setProject(projectDTO);
 			super.create(dto);
 		}
