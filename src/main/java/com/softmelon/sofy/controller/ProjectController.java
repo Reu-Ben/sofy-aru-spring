@@ -34,6 +34,9 @@ public class ProjectController {
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) throws Exception {
+
+		System.out.println("MIUNS : " + request.getMinsBudget());
+
 		return ResponseEntity.status(HttpStatus.CREATED)
 				.body(new ProjectCreatedResponse(projectService.createProject(request)));
 	}
@@ -41,6 +44,9 @@ public class ProjectController {
 	@PutMapping("/update/{id}")
 	public ResponseEntity<?> updateProject(@RequestBody CreateProjectRequest request, @PathVariable("id") Long id)
 			throws Exception {
+
+		System.out.println("MIUNS : " + request.getMinsBudget());
+
 		projectService.updateProject(request, id);
 		return ResponseEntity.status(HttpStatus.CREATED).body(CustomResponseBuilder.build("status", true));
 	}
