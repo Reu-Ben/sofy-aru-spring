@@ -92,7 +92,7 @@ public class ReadProjectResponse {
 		}
 		name = project.getName();
 		hourBudget = project.getHoursBudget();
-		minsBudget = project.getMinsBudget();	
+		minsBudget = project.getMinsBudget();
 		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
 		notes = project.getNotes();
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
@@ -148,6 +148,8 @@ public class ReadProjectResponse {
 		rate = project.getRate();
 		invoiceReferee = project.getInvoiceReferee();
 		chargeType = project.getChargeType();
+		minsBudget = project.getMinsBudget();
+
 		personId = new PersonNameResponse(person);
 		businessLineId.add(new BusinessLinesResponse(project.getBusinessline()));
 		ownerType = "PRIVATE";
