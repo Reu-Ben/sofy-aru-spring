@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
+import com.softmelon.sofy.dto.UserDTO;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.TeamMember;
 import com.softmelon.sofy.repository.TeamMemberRepository;
@@ -18,15 +19,32 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 	@Autowired
 	private UserService userService;
 
+	private Boolean isCarlottaPresent;
+
 	public void createProjectTeam(List<CreateProjectTeamMembersRequestV1> req, ProjectDTO projectDTO) {
+
+		isCarlottaPresent = false;
 		if (!req.isEmpty()) {
 			req.forEach(r -> {
+				UserDTO teamMember = userService.read(r.getUserId());
+
+				if (teamMember.getEmail().trim().toLowerCase().contains("carlotta.torino@aru-sa.com")) {
+					isCarlottaPresent = true;
+				}
+
 				TeamMemberDTO dto = new TeamMemberDTO();
 				dto.setCost(r.getCost());
-				dto.setMember(userService.read(r.getUserId()));
+				dto.setMember(teamMember);
 				dto.setProject(projectDTO);
 				super.create(dto);
 			});
+		}
+		if (!isCarlottaPresent) {
+			TeamMemberDTO dto = new TeamMemberDTO();
+			dto.setCost("0");
+			dto.setMember(userService.findByEmail("carlotta.torino@aru-sa.com"));
+			dto.setProject(projectDTO);
+			super.create(dto);
 		}
 	}
 
