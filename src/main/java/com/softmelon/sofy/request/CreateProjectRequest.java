@@ -30,7 +30,7 @@ public class CreateProjectRequest {
 
 	private Integer hourBudget;
 
-	private Integer hourMinuti;
+	private Integer minsBudget;
 
 	private Long projectManagerId;
 

@@ -182,7 +182,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
-		project.setMinsBudget(request.getHourMinuti());
+		project.setMinsBudget(request.getMinsBudget());
 		project.setOwnerType(owner);
 		project.setName(request.getName());
 		ProjectDTO saved = super.create(project);
@@ -222,7 +222,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		});
 		project.setRefereeSex(request.getRefereeSex());
 		project.setIsActive(true);
-		project.setMinsBudget(request.getHourMinuti());
+		project.setMinsBudget(request.getMinsBudget());
 		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
 		project.setProjectId(generateProjectName());
 		project.setState(ProjectStateEnum.NON_DEFINITO);

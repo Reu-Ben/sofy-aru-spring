@@ -30,6 +30,8 @@ public class ReadProjectResponse {
 
 	private Integer hourBudget;
 
+	private Integer hourMinuti;
+
 	private String owner;
 
 	private String notes;
@@ -90,6 +92,7 @@ public class ReadProjectResponse {
 		}
 		name = project.getName();
 		hourBudget = project.getHoursBudget();
+		hourMinuti = project.getMinsBudget();	
 		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
 		notes = project.getNotes();
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
