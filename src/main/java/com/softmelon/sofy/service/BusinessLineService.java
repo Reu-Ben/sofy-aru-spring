@@ -1,5 +1,6 @@
 package com.softmelon.sofy.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,6 +14,7 @@ import com.softmelon.sofy.model.BusinessLine;
 import com.softmelon.sofy.request.CreateChildBusinessLine;
 import com.softmelon.sofy.request.UpdateBusinessLineParentRequest;
 import com.softmelon.sofy.response.BusinessLinesChildResponse;
+import com.softmelon.sofy.response.BusinessLinesChildResponseV2;
 
 @Service
 public class BusinessLineService extends PublicService<BusinessLine, BusinessLineDTO> {
@@ -20,9 +22,23 @@ public class BusinessLineService extends PublicService<BusinessLine, BusinessLin
 	@Autowired
 	private BusinessLineTypeService businessLineTypeService;
 
-	public List<BusinessLinesChildResponse> findBusinessLines() {
+	public List<BusinessLinesChildResponse> findBusinessLinesV1() {
 		return super.findAll().stream().sorted((obj1, obj2) -> obj1.getBusinessLine().compareTo(obj2.getBusinessLine()))
 				.map(bLine -> new BusinessLinesChildResponse(bLine)).collect(Collectors.toList());
+	}
+
+	public List<BusinessLinesChildResponseV2> findBusinessLines() {
+		List<BusinessLinesChildResponseV2> lines = new ArrayList<>();
+
+		for (BusinessLineTypeDTO type : businessLineTypeService.findAll()) {
+
+			for (BusinessLineDTO bl : type.getBusinessLine()) {
+				lines.add(new BusinessLinesChildResponseV2(bl, type.getType()));
+			}
+
+		}
+
+		return lines;
 	}
 
 	public void createChild(CreateChildBusinessLine req) {
