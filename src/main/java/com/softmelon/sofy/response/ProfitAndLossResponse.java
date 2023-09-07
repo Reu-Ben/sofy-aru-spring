@@ -58,7 +58,7 @@ public class ProfitAndLossResponse {
 		this.thirdPartyCosts = thirdPartyCosts.toString();
 		collaboratorCost = totalCollaboratorsCost.toString();
 		if ((thirdPartyCosts != 0 || totalCollaboratorsCost != 0) && total != 0) {
-			cp = (float) Math.round(((thirdPartyCosts + totalCollaboratorsCost) * 100) / total);
+			cp = (float) Math.round((profit * 100) / Float.parseFloat(this.total));
 		} else {
 			cp = 0F;
 		}
