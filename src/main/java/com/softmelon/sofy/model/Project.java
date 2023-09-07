@@ -45,6 +45,8 @@ public class Project extends AuditModel {
 	private Date predictedInvoiceDate;
 
 	private Integer hoursBudget;
+	
+	private Integer minsBudget;
 
 	private SexEnum refereeSex;
 

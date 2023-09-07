@@ -30,6 +30,8 @@ public class CreateProjectRequest {
 
 	private Integer hourBudget;
 
+	private Integer hourMinuti;
+
 	private Long projectManagerId;
 
 	private String notes;
@@ -39,7 +41,7 @@ public class CreateProjectRequest {
 	private Float tariff;
 
 	private SexEnum refereeSex;
-	
+
 	private List<Long> projectReferees;
 
 	private String invoiceReferee;

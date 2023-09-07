@@ -32,6 +32,8 @@ public class ProjectDTO extends AuditDTO {
 
 	private Integer hoursBudget;
 
+	private Integer minsBudget;
+
 	private UserDTO projectManager;
 
 	private ProjectChargeTypeEnum chargeType;
