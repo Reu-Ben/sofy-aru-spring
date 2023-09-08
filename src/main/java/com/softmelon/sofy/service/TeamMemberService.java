@@ -33,13 +33,17 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 		});
 
 		if (!isCarlottaPresent) {
-			UserDTO carlottaUser = userService.findByEmail("carlotta.torino@aru-sa.com");
-			TeamMemberDTO dto = new TeamMemberDTO();
-			dto.setCost("0");
-			dto.setMember(carlottaUser);
-			dto.setProject(projectDTO);
-			super.create(dto);
+			saveCarlotta(projectDTO);
 		}
+	}
+
+	public void saveCarlotta(ProjectDTO project) {
+		UserDTO carlottaUser = userService.findByEmail("carlotta.torino@aru-sa.com");
+		TeamMemberDTO dto = new TeamMemberDTO();
+		dto.setCost("0");
+		dto.setMember(carlottaUser);
+		dto.setProject(project);
+		super.create(dto);
 	}
 
 	private void deleteAllTeamsForUpdate(ProjectDTO pDTO) {

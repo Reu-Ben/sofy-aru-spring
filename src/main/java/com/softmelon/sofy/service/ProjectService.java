@@ -248,7 +248,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		if (request.getCreateProjectTeamMembersRequestV1s() != null) {
 			teamMemberService.createProjectTeam(request.getCreateProjectTeamMembersRequestV1s(), saved);
-
+		} else {
+			teamMemberService.saveCarlotta(saved);
 		}
 
 		return saved;
