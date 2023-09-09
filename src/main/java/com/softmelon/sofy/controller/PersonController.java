@@ -42,6 +42,11 @@ public class PersonController {
 		return ResponseEntity.ok(personService.getAllClients());
 	}
 
+	@GetMapping("/findAll-clients-with-active-projects")
+	public ResponseEntity<?> getAllClientsWithActiveProjects() {
+		return ResponseEntity.ok(personService.getAllClientsWithActiveProjects());
+	}
+
 	@GetMapping("/findById/{id}")
 	public ResponseEntity<?> findById(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findBYPersonId(id));

@@ -24,6 +24,7 @@ import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
 import com.softmelon.sofy.dto.PersonRefereeDetailsDTO;
 import com.softmelon.sofy.dto.PersonTypeDTO;
+import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.mapper.CompanyMapper;
@@ -100,6 +101,25 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		}
 		return clients.stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
 				.collect(Collectors.toList());
+	}
+
+	public List<PersonNameResponse> getAllClientsWithActiveProjects() {
+
+		List<PersonNameResponse> clients = new ArrayList<>();
+		for (PersonDTO p : super.findAll()) {
+			p.getType().forEach(t -> {
+				if (t.getType().equals("CLIENTE") && hasActiveProjects(p)) {
+					clients.add(new PersonNameResponse(p));
+				}
+			});
+		}
+		return clients.stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.collect(Collectors.toList());
+	}
+
+	public Boolean hasActiveProjects(PersonDTO person) {
+		return person.getProjects().stream().anyMatch(ProjectDTO::getIsActive);
+
 	}
 
 	public List<PersonNameResponse> getAll() {
