@@ -13,25 +13,34 @@ public class ProjectInvoiceAndLinesResponse {
 
 	private Long invoiceId;
 
+	private Boolean isPaid;
+
 	private String projectName;
 
 	private Long projectId;
 
 	private List<InvociceLineDetails> lines;
 
+	private Float totalInvoiced;
+
+	private Float totalInvoicedWithIva;
+
 	public ProjectInvoiceAndLinesResponse(InvoiceDTO invoice, List<InvoiceLinesDTO> lines) {
 
 		if (invoice != null) {
 			invoiceId = invoice.getId();
-
+			isPaid = invoice.getIsPaid();
 			projectName = invoice.getProject().getName();
 
 			projectId = invoice.getProject().getId();
 		}
 		if (lines != null) {
+			totalInvoiced = invoice.getTotalInvoiced();
+			if (invoice.getIva7_percent()) {
+				totalInvoicedWithIva = ((float) ((totalInvoiced) * 7.7) / 100);
+			}
 			this.lines = lines.stream().map(line -> new InvociceLineDetails(line)).collect(Collectors.toList());
 		}
-
 	}
 
 }
