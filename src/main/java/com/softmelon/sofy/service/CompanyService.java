@@ -12,6 +12,7 @@ import com.softmelon.sofy.dto.ClientTypesDTO;
 import com.softmelon.sofy.dto.CompanyDTO;
 import com.softmelon.sofy.dto.PersonBelonginListDTO;
 import com.softmelon.sofy.dto.PersonDTO;
+import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.exceptions.ResourceNotFoundException;
 import com.softmelon.sofy.generics.service.PublicService;
 import com.softmelon.sofy.model.Company;
@@ -60,6 +61,16 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	public List<CompanyListResponse> getAllCompanies() {
 		return super.findAll().stream().map(company -> new CompanyListResponse(company))
 				.sorted((val, val1) -> val.getName().compareTo(val1.getName())).collect(Collectors.toList());
+	}
+
+	public List<CompanyListResponse> getAllCompaniesWithActiveProjects() {
+		return super.findAll().stream().filter(company -> hasActiveProjects(company))
+				.map(company -> new CompanyListResponse(company))
+				.sorted((val, val1) -> val.getName().compareTo(val1.getName())).collect(Collectors.toList());
+	}
+
+	public Boolean hasActiveProjects(CompanyDTO company) {
+		return company.getProjects().stream().anyMatch(ProjectDTO::getIsActive);
 	}
 
 	public List<CompanyListResponse> findAllByBelongingListId(Long id) {
