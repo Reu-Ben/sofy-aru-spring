@@ -191,7 +191,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	public List<ProjectCardsResponse> findProjectsByCompanyId(Long id) {
 		CompanyDTO company = super.read(id);
 		return company.getProjects().stream().map(project -> new ProjectCardsResponse(project, company.getName(),
-				personService.findNumberOfPeopleOnAProject(project.getId()))).collect(Collectors.toList());
+				personService.findNumberOfPeopleOnAProject(project.getId()), null)).collect(Collectors.toList());
 	}
 
 	public List<SystemClientsResponseV1> findAllClientsInSystem() {

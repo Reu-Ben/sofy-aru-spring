@@ -352,7 +352,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		PersonDTO person = super.read(id);
 		return person
 				.getProjects().stream().map(p -> new ProjectCardsResponse(p,
-						person.getName() + " " + person.getSurname(), findNumberOfPeopleOnAProject(p.getId())))
+						person.getName() + " " + person.getSurname(), findNumberOfPeopleOnAProject(p.getId()), null))
 				.collect(Collectors.toList());
 	}
 

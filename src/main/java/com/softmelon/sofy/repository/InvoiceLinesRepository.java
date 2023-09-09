@@ -12,4 +12,7 @@ import com.softmelon.sofy.model.InvoiceLines;
 public interface InvoiceLinesRepository extends GenericRepository<InvoiceLines> {
 
 	Optional<List<InvoiceLines>> findAllByInvoiceId(Long id);
+
+	List<InvoiceLines> findAllByInvoiceIdIn(List<Long> id);
+
 }

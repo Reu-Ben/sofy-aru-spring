@@ -1,5 +1,7 @@
 package com.softmelon.sofy.response;
 
+import java.util.List;
+
 import com.softmelon.sofy.dto.ProjectDTO;
 
 import lombok.Data;
@@ -39,7 +41,10 @@ public class ProjectCardsResponse {
 
 	private String businessLine;
 
-	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates) {
+	private List<ProjectInvoiceAndLinesResponse> invoiceAndLines;
+
+	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
+			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
 		id = project.getId();
 		projectId = project.getProjectId();
 		if (project.getStartDate() != null) {
@@ -59,5 +64,6 @@ public class ProjectCardsResponse {
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
 		this.numberOfCandidates = numberOfCandidates;
 		businessLine = project.getBusinessline().getType();
+		this.invoiceAndLines = invoiceAndLines;
 	}
 }

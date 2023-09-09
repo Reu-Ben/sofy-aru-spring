@@ -28,6 +28,7 @@ import com.softmelon.sofy.mapper.InvoiceLinesMapper;
 import com.softmelon.sofy.mapper.InvoiceMapper;
 import com.softmelon.sofy.mapper.ProjectTimeLineMapper;
 import com.softmelon.sofy.model.CandidationStateHistoryDTO;
+import com.softmelon.sofy.model.Invoice;
 import com.softmelon.sofy.model.InvoiceLines;
 import com.softmelon.sofy.model.Project;
 import com.softmelon.sofy.repository.InvoiceLinesRepository;
@@ -44,7 +45,9 @@ import com.softmelon.sofy.response.ListOfProjectsResponse;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.ProjectCardsResponse;
 import com.softmelon.sofy.response.ProjectCostDetailsResponse;
+import com.softmelon.sofy.response.ProjectInvoiceAndLinesResponse;
 import com.softmelon.sofy.response.ReadProjectResponse;
+import com.softmelon.sofy.service.wrappers.InvoiceDetails;
 import com.softmelon.sofy.staticEnum.ProjectOwnerTypeEnum;
 import com.softmelon.sofy.staticEnum.ProjectStateEnum;
 
@@ -275,22 +278,50 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		List<ProjectCardsResponse> projects = new ArrayList<>();
 
+		List<Long> projectIds = new ArrayList<>();
+		List<Long> invoiceIds = new ArrayList<>();
+
+		List<InvoiceDetails> invoiceDetails = new ArrayList<>();
+
 		companyService.findAll().forEach(company -> {
 			company.getProjects().forEach(project -> {
+
 				projects.add(new ProjectCardsResponse(project, company.getName(),
-						personService.findNumberOfPeopleOnAProject(project.getId())));
+						personService.findNumberOfPeopleOnAProject(project.getId()), null));
+				projectIds.add(project.getId());
 			});
 		});
 
 		personService.findAll().forEach(person -> {
 			person.getProjects().forEach(project -> {
 				projects.add(new ProjectCardsResponse(project, person.getName() + " " + person.getSurname(),
-						personService.findNumberOfPeopleOnAProject(project.getId())));
+						personService.findNumberOfPeopleOnAProject(project.getId()), null));
+				projectIds.add(project.getId());
 			});
 		});
+
+		List<Invoice> projectInvoice = invoiceRepository.findAllByProjectIdIn(projectIds);
+		invoiceIds = projectInvoice.stream().map(i -> i.getId()).collect(Collectors.toList());
+		List<InvoiceLines> invoiceLines = invoiceLinesService.findAllByInvoiceIdIn(invoiceIds);
+
+		for (Invoice i : projectInvoice) {
+			invoiceDetails.add(new InvoiceDetails(i, filterInvoiceLinesByInvoiceId(i.getId(), invoiceLines)));
+		}
+
+		projects.forEach(projectCards -> {
+			projectCards.setInvoiceAndLines(invoiceDetails.stream()
+					.filter(iDetail -> iDetail.getInvoice().getProject().getId() == projectCards.getId())
+					.map(d -> new ProjectInvoiceAndLinesResponse(invoiceMapper.toDTO(d.getInvoice()),
+							invoiceLinesMapper.toDTO(d.getLines())))
+					.collect(Collectors.toList()));
+		});
+
 		return projects.stream().sorted((val, val1) -> val.getProjectId().compareTo(val1.getProjectId()))
 				.collect(Collectors.toList());
+	}
 
+	private List<InvoiceLines> filterInvoiceLinesByInvoiceId(Long invoiceId, List<InvoiceLines> lines) {
+		return lines.stream().filter(line -> line.getInvoice().getId() == invoiceId).collect(Collectors.toList());
 	}
 
 	private String getProjectOwnerName(ProjectDTO project) {
@@ -372,7 +403,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		return ((ProjectRepository) repository).findAllByIsActive(status).stream()
 				.map(project -> new ProjectCardsResponse(super.mapper.toDTO(project),
 						getProjectOwnerName(super.mapper.toDTO(project)),
-						personService.findNumberOfPeopleOnAProject(project.getId())))
+						personService.findNumberOfPeopleOnAProject(project.getId()), null))
 				.collect(Collectors.toList());
 	}
 
