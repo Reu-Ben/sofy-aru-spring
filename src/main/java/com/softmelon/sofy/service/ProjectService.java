@@ -8,6 +8,8 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -102,6 +104,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	@Autowired
 	private TeamMemberService teamMemberService;
 
+	@CacheEvict(value = "projectCardsCache", allEntries = true)
 	public Long createProject(CreateProjectRequest request) {
 
 		if (request.getCompanyId() == null && request.getPersonId() == null) {
@@ -128,6 +131,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	@Transactional(propagation = Propagation.REQUIRED)
+	@CacheEvict(value = "projectCardsCache", allEntries = true)
 	public void updateProject(CreateProjectRequest request, Long id) {
 		if (request.getPersonId() == null && request.getCompanyId() == null) {
 			throw new ResourceNotFoundException("Specify the owner");
@@ -278,6 +282,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 				.map(project -> new ListOfProjectsResponse(project)).collect(Collectors.toList());
 	}
 
+	@Cacheable(value = "projectCardsCache", key = "#root.methodName")
 	public List<ProjectCardsResponse> getProjectCards() {
 
 		List<ProjectCardsResponse> projects = new ArrayList<>();
@@ -389,6 +394,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		return String.format(Locale.getDefault(), year + "-" + "%04d", super.findAll().size() + 1);
 	}
 
+	@CacheEvict(value = "projectCardsCache", allEntries = true)
 	public void updateProjectState(Long projectId) {
 		ProjectDTO project = super.read(projectId);
 		if (project.getIsActive()) {
@@ -449,6 +455,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		candidatedProjectService.delete(candidation);
 	}
 
+	@CacheEvict(value = "projectCardsCache", allEntries = true)
 	public void deleteProject(Long projectId) {
 		ProjectDTO project = super.read(projectId);
 

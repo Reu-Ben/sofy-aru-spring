@@ -4,13 +4,13 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.CompanyDTO;
@@ -60,7 +60,6 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 	}
 
 	public void save(CreateInvoiceRequest req) {
-
 		final InvoiceDTO invoice = new InvoiceDTO();
 		invoice.setDiscountType(req.getDiscountType());
 		invoice.setDiscount(req.getDiscount());
