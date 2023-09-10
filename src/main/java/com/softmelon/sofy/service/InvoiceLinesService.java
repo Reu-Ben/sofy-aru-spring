@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.InvoiceDTO;
@@ -26,7 +25,7 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 	@Autowired
 	private InvoiceService invoiceService;
 
-	@CacheEvict(value = "projectCardsCache", allEntries = true)
+	//@CacheEvict(value = "projectCardsCache", allEntries = true)
 	public void createInvoiceLine(CreateInvoiceLineRequest request) {
 		InvoiceLinesDTO dto = new InvoiceLinesDTO();
 		InvoiceDTO invoice = invoiceService.read(request.getInvoiceId());
@@ -54,7 +53,7 @@ public class InvoiceLinesService extends PublicService<InvoiceLines, InvoiceLine
 		}
 	}
 
-	@CacheEvict(value = "projectCardsCache", allEntries = true)
+	//@CacheEvict(value = "projectCardsCache", allEntries = true)
 	public void updateInvoiceLine(CreateInvoiceLineRequest request, Long id) {
 		InvoiceLinesDTO dto = super.read(id);
 		InvoiceDTO invoice = invoiceService.read(request.getInvoiceId());
