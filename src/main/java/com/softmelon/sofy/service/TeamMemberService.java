@@ -1,6 +1,7 @@
 package com.softmelon.sofy.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -48,8 +49,14 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 
 	private void deleteAllTeamsForUpdate(ProjectDTO pDTO) {
 		List<TeamMember> teamMembers = ((TeamMemberRepository) repository).findAllByProjectId(pDTO.getId());
+		List<Long> ids = teamMembers.stream().map(t -> t.getId()).collect(Collectors.toList());
 		teamMembers.forEach(t -> {
-			super.delete(t.getId());
+			t.setProject(null);
+			t.setMember(null);
+		});
+		super.repository.saveAll(teamMembers);
+		ids.forEach(id -> {
+			super.delete(id);
 		});
 
 	}

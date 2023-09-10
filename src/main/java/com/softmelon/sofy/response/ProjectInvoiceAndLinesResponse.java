@@ -37,7 +37,9 @@ public class ProjectInvoiceAndLinesResponse {
 		if (lines != null) {
 			totalInvoiced = invoice.getTotalInvoiced();
 			if (invoice.getIva7_percent()) {
-				totalInvoicedWithIva = ((float) ((totalInvoiced) * 7.7) / 100);
+				if (totalInvoiced != null) {
+					totalInvoicedWithIva = ((float) ((totalInvoiced) * 7.7) / 100);
+				}
 			}
 			this.lines = lines.stream().map(line -> new InvociceLineDetails(line)).collect(Collectors.toList());
 		}

@@ -167,6 +167,9 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			ProjectDTO project) {
 
 		List<Long> projectReferees = new ArrayList<>();
+
+		project.setMinsBudget(request.getMinsBudget());
+		System.out.println("\n \n Setting minds : " + request.getMinsBudget());
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
 		project.setEndDate(request.getEndDate());
 		project.setStartDate(request.getStartDate());
@@ -185,9 +188,14 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
-		project.setMinsBudget(request.getMinsBudget());
+
+		// project.setMinsBudget(request.getMinsBudget());
+
 		project.setOwnerType(owner);
 		project.setName(request.getName());
+
+		System.out.println("\n \n project Details : " + project.toString());
+
 		ProjectDTO saved = super.create(project);
 
 		if (request.getThirdParties() != null) {
