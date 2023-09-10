@@ -47,7 +47,7 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 		super.create(dto);
 	}
 
-	private void deleteAllTeamsForUpdate(ProjectDTO pDTO) {
+	public void deleteAllTeamsForUpdate(ProjectDTO pDTO) {
 		List<TeamMember> teamMembers = ((TeamMemberRepository) repository).findAllByProjectId(pDTO.getId());
 		List<Long> ids = teamMembers.stream().map(t -> t.getId()).collect(Collectors.toList());
 		teamMembers.forEach(t -> {

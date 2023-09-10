@@ -170,6 +170,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		project.setMinsBudget(request.getMinsBudget());
 		System.out.println("\n \n Setting minds : " + request.getMinsBudget());
+
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
 		project.setEndDate(request.getEndDate());
 		project.setStartDate(request.getStartDate());
@@ -179,6 +180,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		request.getProjectReferees().forEach(id -> {
 			projectReferees.add(super.read(id).getId());
 		});
+
 		project.setRefereeSex(request.getRefereeSex());
 		project.setIsActive(true);
 		project.setPredictedInvoiceDate(request.getPredictedInvoiceDate());
@@ -188,14 +190,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		project.setChargeType(request.getChargeType());
 		project.setHoursBudget(request.getHourBudget());
 		project.setNotes(request.getNotes());
-
-		// project.setMinsBudget(request.getMinsBudget());
-
 		project.setOwnerType(owner);
 		project.setName(request.getName());
-
-		System.out.println("\n \n project Details : " + project.toString());
-
 		ProjectDTO saved = super.create(project);
 
 		if (request.getThirdParties() != null) {
@@ -455,12 +451,16 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 	public void deleteProject(Long projectId) {
 		ProjectDTO project = super.read(projectId);
+
 		if (project.getOwnerType().toString().equals("COMPANY")) {
 			CompanyDTO company = companyService.findByProjectId(projectId);
+
 			company.getProjects().removeIf(p -> p.getId().equals(projectId));
+
 			thirdPartyService.findAllByProjectId(projectId).forEach(party -> {
 				thirdPartyService.delete(party);
 			});
+
 			companyService.update(company);
 		} else if (project.getOwnerType().toString().equals("PRIVATE")) {
 			PersonDTO person = personService.findByProjectId(projectId);
@@ -479,6 +479,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			project.getRefreeProjectIds().clear();
 		}
 		super.update(project);
+		teamMemberService.deleteAllTeamsForUpdate(project);
 		super.delete(project);
 	}
 
