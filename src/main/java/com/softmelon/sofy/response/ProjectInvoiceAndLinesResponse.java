@@ -25,6 +25,8 @@ public class ProjectInvoiceAndLinesResponse {
 
 	private Float totalInvoicedWithIva;
 
+	private Float discount;
+
 	public ProjectInvoiceAndLinesResponse(InvoiceDTO invoice, List<InvoiceLinesDTO> lines) {
 
 		if (invoice != null) {
@@ -36,13 +38,18 @@ public class ProjectInvoiceAndLinesResponse {
 		}
 		if (lines != null) {
 			totalInvoiced = invoice.getTotalInvoiced();
+
 			if (invoice.getIva7_percent()) {
 				if (totalInvoiced != null) {
-					totalInvoicedWithIva = totalInvoiced +  ((float) ((totalInvoiced) * 7.7) / 100);
+					totalInvoicedWithIva = totalInvoiced + ((float) ((totalInvoiced) * 7.7) / 100);
 				}
+			} else {
+				totalInvoicedWithIva = totalInvoiced;
 			}
 			this.lines = lines.stream().map(line -> new InvociceLineDetails(line)).collect(Collectors.toList());
 		}
+
+		discount = invoice.getDiscount();
 	}
 
 }
