@@ -1,5 +1,6 @@
 package com.softmelon.sofy.response;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,6 +35,8 @@ public class ReadProjectTimeLineResponse {
 
 	private String time;
 
+	private String timeV2;
+
 	public ReadProjectTimeLineResponse(ProjectTimeLineDTO dto) {
 
 		projectId.add(new ListOfProjectsResponse(dto.getProject()));
@@ -58,7 +61,8 @@ public class ReadProjectTimeLineResponse {
 
 		if (dto.getHours() != null && dto.getMins() != null) {
 			time = dto.getHours() + "H" + dto.getMins() + "MINS";
-
+			DecimalFormat df = new DecimalFormat("0.00");
+			timeV2 = df.format(dto.getHours() + (dto.getOrigionalMins() / 60));
 		}
 
 	}
