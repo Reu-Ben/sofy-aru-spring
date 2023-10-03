@@ -1,5 +1,7 @@
 package com.softmelon.sofy.response;
 
+import java.text.DecimalFormat;
+
 import com.softmelon.sofy.dto.ProjectTimeLineDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
 
@@ -35,6 +37,8 @@ public class TimeLineCardsResponse {
 	private String projectOwner;
 
 	private String projectCode;
+	
+	private String timeV2;
 
 	public TimeLineCardsResponse(ProjectTimeLineDTO dto, TeamMemberDTO teamMember) {
 		id = dto.getId();
@@ -66,6 +70,11 @@ public class TimeLineCardsResponse {
 			details = "N/A";
 		}
 		time = dto.getHours() + "H" + dto.getMins() + "MINS";
+		
+		DecimalFormat df = new DecimalFormat("0.00");
+		timeV2 = df.format(dto.getHours() + (dto.getOrigionalMins() / 60));
+		
+		
 		if (dto.getActivityType() != null) {
 			activityType = dto.getActivityType().getBusinessLine();
 
