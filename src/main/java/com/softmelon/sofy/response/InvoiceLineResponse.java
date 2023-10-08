@@ -1,6 +1,7 @@
 package com.softmelon.sofy.response;
 
 import com.softmelon.sofy.dto.InvoiceLinesDTO;
+import com.softmelon.sofy.service.utils.GenericUtils;
 
 import lombok.Data;
 
@@ -13,7 +14,7 @@ public class InvoiceLineResponse {
 
 	private String discount;
 
-	private Float cost;
+	private String cost;
 
 	private String discountType;
 
@@ -33,6 +34,6 @@ public class InvoiceLineResponse {
 			discountType = dto.getInvoice().getDiscountType();
 		}
 		projectId = dto.getInvoice().getProject().getId();
-		cost = dto.getCost();
+		cost = GenericUtils.swissRound(dto.getCost());
 	}
 }
