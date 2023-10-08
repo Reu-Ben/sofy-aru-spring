@@ -112,7 +112,7 @@ public class ProjectCardsResponse {
 			totalInvoicedForThisInvoice = swissRound(roundNumber(calculateTotalInvoiced(this.invoiceAndLines)));
 			totalInvoicedWithIvaAndDiscountForThisProject = swissRound(
 					roundNumber((calculateTotalInvoicedWithDiscountAndIva(this.invoiceAndLines))));
-			totalInvoicedWithDiscount = calculateTotalInvoicedWithDiscount(this.invoiceAndLines);
+			// totalInvoicedWithDiscount = getDiscount(invoiceAndLines.get, null)
 		}
 
 	}
@@ -141,7 +141,13 @@ public class ProjectCardsResponse {
 		BigDecimal bd = BigDecimal.valueOf(number);
 		bd = bd.setScale(decimalPlaces, RoundingMode.HALF_EVEN);
 
-		return String.valueOf(bd.floatValue());
-	}
+		String roundedValueString = bd.toString();
 
+		// Append ".0" if the result has zero decimal places
+		if (!roundedValueString.contains(".")) {
+			roundedValueString += ".0";
+		}
+
+		return roundedValueString;
+	}
 }
