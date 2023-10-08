@@ -50,6 +50,8 @@ public class ProjectCardsResponse {
 
 	private String totalInvoicedWithIvaAndDiscountForThisProject;
 
+	private String totalInvoicedWithDiscount;
+
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
 			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
 		id = project.getId();
@@ -110,8 +112,17 @@ public class ProjectCardsResponse {
 			totalInvoicedForThisInvoice = swissRound(roundNumber(calculateTotalInvoiced(this.invoiceAndLines)));
 			totalInvoicedWithIvaAndDiscountForThisProject = swissRound(
 					roundNumber((calculateTotalInvoicedWithDiscountAndIva(this.invoiceAndLines))));
+			totalInvoicedWithDiscount = calculateTotalInvoicedWithDiscount(this.invoiceAndLines);
 		}
 
+	}
+
+	private String calculateTotalInvoicedWithDiscount(List<ProjectInvoiceAndLinesResponse> invoices) {
+		Float total = 0F;
+		for (ProjectInvoiceAndLinesResponse invoice : invoices) {
+			total += getDiscount(invoice.getDiscount(), invoice.getTotalInvoiced());
+		}
+		return swissRound(roundNumber(total));
 	}
 
 	private Float roundNumber(Float floatValue) {
