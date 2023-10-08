@@ -8,7 +8,7 @@ import java.util.Date;
 
 public class GenericUtils {
 
-	public static Float roundNumber(Float floatValue) {
+	private static Float roundNumber(Float floatValue) {
 
 		DecimalFormat df = new DecimalFormat("0.00"); // Pattern for two decimal places
 		String formattedValue = df.format(floatValue);
@@ -17,6 +17,7 @@ public class GenericUtils {
 	}
 
 	public static String swissRound(float number) {
+		number = roundNumber(number);
 		int decimalPlaces = 2; // Default to two decimal places
 
 		BigDecimal bd = BigDecimal.valueOf(number);

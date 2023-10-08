@@ -1,12 +1,7 @@
 package com.softmelon.sofy.response;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-
 import com.softmelon.sofy.dto.InvoiceDTO;
-import com.softmelon.sofy.dto.InvoiceLinesDTO;
-import com.softmelon.sofy.dto.ProjectTimeLineDTO;
+import com.softmelon.sofy.service.utils.GenericUtils;
 
 import lombok.Data;
 
@@ -50,7 +45,11 @@ public class InvoiceCardsResponse {
 	private String projectOwner;
 
 	private Float totalInvoiced;
-	
+
+	private String totalInvoicedV1;
+
+	private String totalInvoicedWithIva;
+
 	private String invoiceOwner;
 
 	public InvoiceCardsResponse(InvoiceDTO dto) {
@@ -74,8 +73,12 @@ public class InvoiceCardsResponse {
 			paymentDate = dto.getPaymentDate().toString().substring(0, 10);
 
 		}
+		totalInvoicedV1 = GenericUtils.swissRound(dto.getTotalInvoiced());
 		totalInvoiced = dto.getTotalInvoiced();
 
+		Float withIva = (float) ((dto.getTotalInvoiced() * 7.7) / 100);
+
+		totalInvoicedWithIva = GenericUtils.swissRound(withIva + dto.getTotalInvoiced());
 		object = dto.getObject();
 		uniqueId = dto.getUId();
 		iva7_percent = dto.getIva7_percent();
