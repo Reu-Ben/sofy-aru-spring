@@ -92,15 +92,21 @@ public class ProfisAndLossService {
 		inv.forEach(invoice -> {
 			if (isPaid == null) {
 				invoiceLinesService.findAllByInvoiceId(invoice.getId()).forEach(line -> {
-					tot += line.getCost();
+					tot += calculateByDiscount(line.getCost(), line.getInvoice().getDiscount());
 				});
 			} else if (invoice.getIsPaid() == isPaid) {
 				invoiceLinesService.findAllByInvoiceId(invoice.getId()).forEach(line -> {
-					tot += line.getCost();
+					tot += calculateByDiscount(line.getCost(), line.getInvoice().getDiscount());
 				});
 			}
 		});
 		return tot;
+	}
+
+	private Float calculateByDiscount(Float total, Float discount) {
+
+		return total - (total * discount / 100);
+
 	}
 
 	private Float calculateProjectCollaboratorsCost(List<TeamMemberDTO> member) {

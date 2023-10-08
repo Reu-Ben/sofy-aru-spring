@@ -1,5 +1,8 @@
 package com.softmelon.sofy.response;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.List;
 
 import com.softmelon.sofy.dto.ProjectDTO;
@@ -43,6 +46,10 @@ public class ProjectCardsResponse {
 
 	private List<ProjectInvoiceAndLinesResponse> invoiceAndLines;
 
+	private String totalInvoicedForThisInvoice;
+
+	private String totalInvoicedWithIvaAndDiscountForThisProject;
+
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
 			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
 		id = project.getId();
@@ -65,5 +72,63 @@ public class ProjectCardsResponse {
 		this.numberOfCandidates = numberOfCandidates;
 		businessLine = project.getBusinessline().getType();
 		this.invoiceAndLines = invoiceAndLines;
+
 	}
+
+	private Float calculateTotalInvoiced(List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
+		Float total = 0F;
+
+		for (ProjectInvoiceAndLinesResponse invoice : invoiceAndLines) {
+			if (invoice.getTotalInvoiced() != null) {
+				total += invoice.getTotalInvoiced();
+			}
+		}
+		return total;
+
+	}
+
+	private Float calculateTotalInvoicedWithDiscountAndIva(List<ProjectInvoiceAndLinesResponse> invoiceLines) {
+		Float tot = 0F;
+		for (ProjectInvoiceAndLinesResponse lines : invoiceLines) {
+
+			if (lines.getDiscount() != null && lines.getTotalInvoicedWithIva() != null) {
+				tot += getDiscount(lines.getDiscount(), lines.getTotalInvoicedWithIva());
+			}
+		}
+		return tot;
+	}
+
+	private Float getDiscount(Float discount, Float value) {
+		return (value - (value * discount / 100));
+	}
+
+	public void setInvoiceAndLines(List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
+
+		this.invoiceAndLines = invoiceAndLines;
+
+		if (invoiceAndLines != null) {
+			totalInvoicedForThisInvoice = swissRound(roundNumber(calculateTotalInvoiced(this.invoiceAndLines)));
+			totalInvoicedWithIvaAndDiscountForThisProject = swissRound(
+					roundNumber((calculateTotalInvoicedWithDiscountAndIva(this.invoiceAndLines))));
+		}
+
+	}
+
+	private Float roundNumber(Float floatValue) {
+
+		DecimalFormat df = new DecimalFormat("0.00"); // Pattern for two decimal places
+		String formattedValue = df.format(floatValue);
+		float roundedFloat = Float.parseFloat(formattedValue);
+		return roundedFloat;
+	}
+
+	public String swissRound(float number) {
+		int decimalPlaces = 2; // Default to two decimal places
+
+		BigDecimal bd = BigDecimal.valueOf(number);
+		bd = bd.setScale(decimalPlaces, RoundingMode.HALF_EVEN);
+
+		return String.valueOf(bd.floatValue());
+	}
+
 }

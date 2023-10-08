@@ -316,7 +316,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		}
 
 		projects.forEach(projectCards -> {
-			projectCards.setInvoiceAndLines(invoiceDetails.stream()
+ 			projectCards.setInvoiceAndLines(invoiceDetails.stream()
 					.filter(iDetail -> iDetail.getInvoice().getProject().getId() == projectCards.getId())
 					.map(d -> new ProjectInvoiceAndLinesResponse(invoiceMapper.toDTO(d.getInvoice()),
 							invoiceLinesMapper.toDTO(d.getLines())))
