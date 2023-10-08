@@ -1,6 +1,7 @@
 package com.softmelon.sofy.response;
 
 import com.softmelon.sofy.dto.ProjectDTO;
+import com.softmelon.sofy.service.utils.GenericUtils;
 
 import lombok.Data;
 
@@ -52,11 +53,11 @@ public class ProfitAndLossResponse {
 		projectName = dto.getName();
 		id = dto.getId();
 		this.total = total.toString();
-		profit = total - (totalCollaboratorsCost + thirdPartyCosts);
+		profit = Float.parseFloat(GenericUtils.swissRound(total - (totalCollaboratorsCost + thirdPartyCosts)));
 		this.paid = paid.toString();
 		this.notPaid = notPaid.toString();
-		this.thirdPartyCosts = thirdPartyCosts.toString();
-		collaboratorCost = totalCollaboratorsCost.toString();
+		this.thirdPartyCosts = GenericUtils.swissRound(thirdPartyCosts); // .toString();
+		collaboratorCost = GenericUtils.swissRound(totalCollaboratorsCost); // .toString();
 		if ((thirdPartyCosts != 0 || totalCollaboratorsCost != 0) && total != 0) {
 			cp = (float) Math.round((profit * 100) / Float.parseFloat(this.total));
 		} else {
