@@ -73,12 +73,20 @@ public class InvoiceCardsResponse {
 			paymentDate = dto.getPaymentDate().toString().substring(0, 10);
 
 		}
-		totalInvoicedV1 = GenericUtils.swissRound(dto.getTotalInvoiced());
-		totalInvoiced = dto.getTotalInvoiced();
+		if (dto.getTotalInvoiced() != null) {
+			if (dto.getIva7_percent()) {
+				Float withIva = (float) ((dto.getTotalInvoiced() * 7.7) / 100);
 
-		Float withIva = (float) ((dto.getTotalInvoiced() * 7.7) / 100);
+				totalInvoicedWithIva = GenericUtils.swissRound(withIva + dto.getTotalInvoiced());
+			} else {
+				totalInvoicedWithIva = GenericUtils.swissRound(dto.getTotalInvoiced());
 
-		totalInvoicedWithIva = GenericUtils.swissRound(withIva + dto.getTotalInvoiced());
+			}
+			totalInvoicedV1 = GenericUtils.swissRound(dto.getTotalInvoiced());
+			totalInvoiced = dto.getTotalInvoiced();
+
+		}
+
 		object = dto.getObject();
 		uniqueId = dto.getUId();
 		iva7_percent = dto.getIva7_percent();
