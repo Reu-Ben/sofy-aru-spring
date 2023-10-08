@@ -120,7 +120,9 @@ public class ProjectCardsResponse {
 	private String calculateTotalInvoicedWithDiscount(List<ProjectInvoiceAndLinesResponse> invoices) {
 		Float total = 0F;
 		for (ProjectInvoiceAndLinesResponse invoice : invoices) {
-			total += getDiscount(invoice.getDiscount(), invoice.getTotalInvoiced());
+			if (invoice.getDiscount() != null && invoice.getTotalInvoiced() != null) {
+				total += getDiscount(invoice.getDiscount(), invoice.getTotalInvoiced());
+			}
 		}
 		return swissRound(roundNumber(total));
 	}
