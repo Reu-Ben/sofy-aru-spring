@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
+import com.softmelon.sofy.service.utils.GenericUtils;
 import com.softmelon.sofy.staticEnum.ProjectChargeTypeEnum;
 
 import lombok.Data;
@@ -39,7 +40,7 @@ public class ProjectCostDetailsResponse {
 		this.projectType = pDTO.getBusinessline().getType();
 		this.paymentType = pDTO.getChargeType().name().toString();
 		this.hoursBudget = pDTO.getHoursBudget();
-		this.rate = pDTO.getRate();
+		this.rate = Float.parseFloat(GenericUtils.swissRound(pDTO.getRate()));
 		if (!team.isEmpty()) {
 			this.teamMembers = true;
 			this.member = team.stream().map(t -> new ProjectTeamMembersResponse(t)).collect(Collectors.toList());
@@ -51,7 +52,7 @@ public class ProjectCostDetailsResponse {
 	private String getDue(ProjectDTO p) {
 
 		if (p.getChargeType() == ProjectChargeTypeEnum.FORFAIT_PROGETTO) {
-			return String.valueOf(p.getRate() - this.getTotalOfInvoice(alreadyInvoiced));
+			return String.valueOf(GenericUtils.swissRound(p.getRate() - this.getTotalOfInvoice(alreadyInvoiced)));
 		}
 
 		if (p.getChargeType() == ProjectChargeTypeEnum.TARIFFA_ORARIA_COLLABORATORE) {

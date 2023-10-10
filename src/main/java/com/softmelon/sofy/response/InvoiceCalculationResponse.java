@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.softmelon.sofy.dto.InvoiceDTO;
 import com.softmelon.sofy.dto.InvoiceLinesDTO;
+import com.softmelon.sofy.service.utils.GenericUtils;
 
 import lombok.Data;
 
@@ -25,7 +26,7 @@ public class InvoiceCalculationResponse {
 			date = dto.getPaymentDate().toString().substring(0, 10);
 
 		}
-		sum = sumCalculator(lines);
+		sum = Float.parseFloat(GenericUtils.swissRound(sumCalculator(lines)));
 		paid = dto.getIsPaid();
 	}
 

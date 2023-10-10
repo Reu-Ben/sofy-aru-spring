@@ -49,7 +49,7 @@ public class TimeLineCardsResponse {
 		projectCode = dto.getProject().getProjectId();
 		project = new ListOfProjectsResponse(dto.getProject());
 		if (teamMember != null) {
-			collaboratorCost = teamMember.getCost();
+			collaboratorCost = GenericUtils.swissRound(Float.parseFloat(teamMember.getCost()));
 		}
 		if (dto.getCandidate() != null) {
 			candidateId = dto.getCandidate().getId();

@@ -34,6 +34,9 @@ public class GenericUtils {
 	}
 
 	public static String swissRound(Float numero) {
+		if (numero == null) {
+			return "0.00";
+		}
 		// Convert the number to centesimi (multiply by 100)
 		double numeroInCentesimi = numero * 100;
 

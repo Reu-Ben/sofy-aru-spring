@@ -2,6 +2,7 @@ package com.softmelon.sofy.response;
 
 import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.dto.UserDTO;
+import com.softmelon.sofy.service.utils.GenericUtils;
 
 import lombok.Data;
 
@@ -22,6 +23,6 @@ public class ProjectTeamMembersResponse {
 	public ProjectTeamMembersResponse(TeamMemberDTO dto) {
 		id = dto.getMember().getId();
 		fullName = dto.getMember().getName() + " " + dto.getMember().getSurname();
-		cost = dto.getCost();
+		cost = GenericUtils.swissRound(Float.parseFloat(dto.getCost()));
 	}
 }
