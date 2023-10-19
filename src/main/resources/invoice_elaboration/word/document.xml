@@ -107,7 +107,7 @@
 					<w:szCs w:val="22"/>
 					<w:lang w:val="en-US"/>
 				</w:rPr>
-				<w:t>Egregio Signore</w:t>
+				<w:t>Gentile Signora</w:t>
 			</w:r>
 		</w:p>
 		<w:p>
@@ -129,7 +129,7 @@
 					<w:szCs w:val="22"/>
 					<w:lang w:val="en-US"/>
 				</w:rPr>
-				<w:t>Some</w:t>
+				<w:t>Femminity Exc</w:t>
 			</w:r>
 		</w:p>
 		<w:p>
@@ -151,7 +151,7 @@
 					<w:szCs w:val="20"/>
 					<w:lang w:val="en-US"/>
 				</w:rPr>
-				<w:t>Private Addess</w:t>
+				<w:t></w:t>
 			</w:r>
 		</w:p>
 		<w:p>
@@ -171,7 +171,7 @@
 					<w:szCs w:val="20"/>
 					<w:lang w:val="en-US"/>
 				</w:rPr>
-				<w:t>Private Cap Private Muni</w:t>
+				<w:t> </w:t>
 			</w:r>
 		</w:p>
 		<w:p>
@@ -358,7 +358,7 @@
 					<w:szCs w:val="16"/>
 					<w:lang w:val="en-US"/>
 				</w:rPr>
-				<w:t>23-0002</w:t>
+				<w:t>23-0034</w:t>
 			</w:r>
 			<w:r>
 				<w:rPr>
@@ -617,7 +617,7 @@
 					<w:szCs w:val="18"/>
 					<w:lang w:val="en-US"/>
 				</w:rPr>
-				<w:t>Ricezzione Fattura giorni netto</w:t>
+				<w:t>30 giorni netto</w:t>
 			</w:r>
 		</w:p>
 		<w:p>
@@ -725,7 +725,7 @@
                                                                 <w:szCs w:val="18" />
                                                                 <w:lang w:val="en-US" />
                                                             </w:rPr>
-                                                            <w:t>Ricezzione Fattura giorni netto</w:t>
+                                                            <w:t>30 giorni netto</w:t>
                                                         </w:r>
                                                     </w:p>
                                                     <w:p>
@@ -893,7 +893,7 @@
                                                     <w:szCs w:val="18" />
                                                     <w:lang w:val="en-US" />
                                                 </w:rPr>
-                                                <w:t>Ricezzione Fattura giorni netto</w:t>
+                                                <w:t>30 giorni netto</w:t>
                                             </w:r>
                                         </w:p>
                                         <w:p>

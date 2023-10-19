@@ -1,654 +1,637 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document
-	xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas"
-	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-	xmlns:o="urn:schemas-microsoft-com:office:office"
-	xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-	xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
-	xmlns:v="urn:schemas-microsoft-com:vml"
-	xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing"
-	xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
-	xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-	xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"
-	xmlns:w10="urn:schemas-microsoft-com:office:word"
-	xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml"
-	xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup"
-	xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk"
-	xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml"
-	xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"
-	xmlns:wpsCustomData="http://www.wps.cn/officeDocument/2013/wpsCustomData" mc:Ignorable="w14 w15 wp14">
-	<w:body>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="6379"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-					<w:lang w:val="fr-CH"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="6379"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-					<w:lang w:val="fr-CH"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="18"/>
-					<w:szCs w:val="18"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="18"/>
-					<w:szCs w:val="18"/>
-				</w:rPr>
-				<w:t>N. IVA: CHE-106.779.747</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="567"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="6237"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-				<w:t>Personale/Confidenziale</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="6237"/>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:color w:val="000000"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:color w:val="000000"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!greeting!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="6237"/>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:color w:val="000000"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:color w:val="000000"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!invoice_referee!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="6237"/>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="20"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-			</w:pPr>
-			<w:bookmarkStart w:id="0" w:name="_GoBack"/>
-			<w:bookmarkEnd w:id="0"/>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="20"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!address!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="6237"/>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="20"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!cap!! !!city!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="3969"/>
-				</w:tabs>
-				<w:ind w:left="5529"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="3969"/>
-				</w:tabs>
-				<w:ind w:left="5529"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="3969"/>
-				</w:tabs>
-				<w:ind w:left="5529"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="142"/>
-					<w:tab w:val="left" w:pos="1276"/>
-					<w:tab w:val="left" w:pos="3969"/>
-					<w:tab w:val="left" w:pos="6237"/>
-				</w:tabs>
-				<w:ind w:left="5529" w:hanging="5387"/>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:val="en-US" w:eastAsia="fr-FR"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:t>N. rif.:</w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:val="en-US" w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:t xml:space="preserve"> !!aru_referee!!</w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:t>/</w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:val="en-US" w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:t>!!team_members!!</w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:t xml:space="preserve"> </w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:color w:val="0070C0"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:t></w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:tab/>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:tab/>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:eastAsia="fr-FR"/>
-				</w:rPr>
-				<w:tab/>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-				<w:t xml:space="preserve">Lugano, </w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!document_date!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="1276"/>
-					<w:tab w:val="left" w:pos="1418"/>
-					<w:tab w:val="left" w:pos="5954"/>
-				</w:tabs>
-				<w:ind w:left="5954" w:hanging="5812"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-				</w:rPr>
-				<w:t xml:space="preserve">N. prog: </w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!project_number!!</w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="16"/>
-					<w:szCs w:val="16"/>
-				</w:rPr>
-				<w:t xml:space="preserve"></w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="5954"/>
-				</w:tabs>
-				<w:ind w:left="5954" w:hanging="5812"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="567"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:pBdr>
-					<w:bottom w:val="single" w:color="auto" w:sz="4" w:space="1"/>
-				</w:pBdr>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="28"/>
-					<w:szCs w:val="28"/>
-				</w:rPr>
-				<w:t xml:space="preserve">FATTURA N. </w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="28"/>
-					<w:szCs w:val="28"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!invoice_number!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="142"/>
-				<w:jc w:val="both"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="142"/>
-				<w:jc w:val="both"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:ind w:left="567" w:hanging="425"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-					<w:u w:val="double"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="567" w:hanging="425"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="567" w:hanging="425"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="567" w:hanging="425"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:b/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="22"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="28"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!greetings!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:sz w:val="22"/>
-					<w:szCs w:val="28"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t xml:space="preserve"></w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="18"/>
-					<w:szCs w:val="18"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="18"/>
-					<w:szCs w:val="18"/>
-				</w:rPr>
-				<w:t xml:space="preserve">Termine pagamento fattura: </w:t>
-			</w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="18"/>
-					<w:szCs w:val="18"/>
-					<w:lang w:val="en-US"/>
-				</w:rPr>
-				<w:t>!!payment_terms!!</w:t>
-			</w:r>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="18"/>
-					<w:szCs w:val="18"/>
-				</w:rPr>
-			</w:pPr>
-		</w:p>
-		<w:p>
-			<w:pPr>
-				<w:tabs>
-					<w:tab w:val="left" w:pos="7230"/>
-					<w:tab w:val="right" w:pos="9071"/>
-				</w:tabs>
-				<w:ind w:left="142"/>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-				</w:rPr>
-			</w:pPr>
-			<w:r>
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:o="urn:schemas-microsoft-com:office:office"
+    xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
+    xmlns:v="urn:schemas-microsoft-com:vml"
+    xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing"
+    xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+    xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"
+    xmlns:w10="urn:schemas-microsoft-com:office:word"
+    xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml"
+    xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup"
+    xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk"
+    xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml"
+    xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"
+    xmlns:wpsCustomData="http://www.wps.cn/officeDocument/2013/wpsCustomData"
+    mc:Ignorable="w14 w15 wp14">
+    <w:body>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="6379" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                    <w:lang w:val="fr-CH" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="6379" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                    <w:lang w:val="fr-CH" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="18" />
+                    <w:szCs w:val="18" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="18" />
+                    <w:szCs w:val="18" />
+                </w:rPr>
+                <w:t>N. IVA: CHE-106.779.747</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="567" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="6237" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+                <w:t>Personale/Confidenziale</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="6237" />
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:color w:val="000000" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:color w:val="000000" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!greeting!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="6237" />
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:color w:val="000000" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:color w:val="000000" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!invoice_referee!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="6237" />
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="20" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="20" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!address!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="6237" />
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="20" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!cap!! !!city!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="3969" />
+                </w:tabs>
+                <w:ind w:left="5529" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="3969" />
+                </w:tabs>
+                <w:ind w:left="5529" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="3969" />
+                </w:tabs>
+                <w:ind w:left="5529" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="142" />
+                    <w:tab w:val="left" w:pos="1276" />
+                    <w:tab w:val="left" w:pos="3969" />
+                    <w:tab w:val="left" w:pos="6237" />
+                </w:tabs>
+                <w:ind w:left="5529" w:hanging="5387" />
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma"
+                        w:eastAsia="Times New Roman" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                    <w:lang w:val="en-US" w:eastAsia="fr-FR" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman"
+                        w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                    <w:lang w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:t>N. rif.:</w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma"
+                        w:eastAsia="Times New Roman" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                    <w:lang w:val="en-US" w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:t xml:space="preserve"> !!aru_referee!!</w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman"
+                        w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                    <w:lang w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:t>/</w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma"
+                        w:eastAsia="Times New Roman" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                    <w:lang w:val="en-US" w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:t>!!team_members!!</w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman"
+                        w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                    <w:lang w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:t xml:space="preserve"> </w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman"
+                        w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:tab />
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman"
+                        w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:tab />
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Times New Roman"
+                        w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:eastAsia="fr-FR" />
+                </w:rPr>
+                <w:tab />
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+                <w:t xml:space="preserve">Lugano, </w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!document_date!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="1276" />
+                    <w:tab w:val="left" w:pos="1418" />
+                    <w:tab w:val="left" w:pos="5954" />
+                </w:tabs>
+                <w:ind w:left="5954" w:hanging="5812" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+                <w:t xml:space="preserve">N. prog: </w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!project_number!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="5954" />
+                </w:tabs>
+                <w:ind w:left="5954" w:hanging="5812" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="567" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:pBdr>
+                    <w:bottom w:val="single" w:color="auto" w:sz="4" w:space="1" />
+                </w:pBdr>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="28" />
+                    <w:szCs w:val="28" />
+                </w:rPr>
+                <w:t xml:space="preserve">FATTURA N. </w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="28" />
+                    <w:szCs w:val="28" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!invoice_number!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="142" />
+                <w:jc w:val="both" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="142" />
+                <w:jc w:val="both" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="567" w:hanging="425" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                    <w:u w:val="double" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="567" w:hanging="425" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="567" w:hanging="425" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="567" w:hanging="425" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="28" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!!greetings!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="18" />
+                    <w:szCs w:val="18" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="18" />
+                    <w:szCs w:val="18" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>!</w:t>
+            </w:r>
+            <w:bookmarkStart w:id="0" w:name="_GoBack" />
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:hint="default" w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="18" />
+                    <w:szCs w:val="18" />
+                    <w:lang w:val="en-US" />
+                </w:rPr>
+                <w:t>Lieti di contribuire al successo della vostra azienda</w:t>
+            </w:r>
+            <w:bookmarkEnd w:id="0" />
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="18" />
+                    <w:szCs w:val="18" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
                 <w:rPr>
                     <w:color w:val="FF0000" />
                 </w:rPr>
@@ -1006,196 +989,200 @@
                     </mc:Fallback>
                 </mc:AlternateContent>
             </w:r>
-			<w:r>
-				<w:rPr>
-					<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-					<w:i/>
-					<w:sz w:val="20"/>
-					<w:szCs w:val="20"/>
-				</w:rPr>
-				<w:drawing>
-					<wp:inline distT="0" distB="0" distL="0" distR="0">
-						<wp:extent cx="1066800" cy="1076325"/>
-						<wp:effectExtent l="0" t="0" r="0" b="9525"/>
-						<wp:docPr id="2" name="Immagine 2"/>
-						<wp:cNvGraphicFramePr>
-							<a:graphicFrameLocks
-								xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
-							</wp:cNvGraphicFramePr>
-							<a:graphic
-								xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
-								<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
-									<pic:pic
-										xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-										<pic:nvPicPr>
-											<pic:cNvPr id="2" name="Immagine 2"/>
-											<pic:cNvPicPr>
-												<a:picLocks noChangeAspect="1" noChangeArrowheads="1"/>
-											</pic:cNvPicPr>
-										</pic:nvPicPr>
-										<pic:blipFill>
-											<a:blip r:embed="rId10">
-												<a:extLst>
-													<a:ext uri="{28A0092B-C50C-407E-A947-70E740481C1C}">
-														<a14:useLocalDpi
-															xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" val="0"/>
-														</a:ext>
-													</a:extLst>
-												</a:blip>
-												<a:srcRect/>
-												<a:stretch>
-													<a:fillRect/>
-												</a:stretch>
-											</pic:blipFill>
-											<pic:spPr>
-												<a:xfrm>
-													<a:off x="0" y="0"/>
-													<a:ext cx="1066800" cy="1076325"/>
-												</a:xfrm>
-												<a:prstGeom prst="rect">
-													<a:avLst/>
-												</a:prstGeom>
-												<a:noFill/>
-												<a:ln>
-													<a:noFill/>
-												</a:ln>
-											</pic:spPr>
-										</pic:pic>
-									</a:graphicData>
-								</a:graphic>
-							</wp:inline>
-						</w:drawing>
-					</w:r>
-				</w:p>
-				<w:p>
-					<w:pPr>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:b/>
-							<w:bCs/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-					</w:pPr>
-				</w:p>
-				<w:p>
-					<w:pPr>
-						<w:ind w:left="142"/>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:b/>
-							<w:bCs/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-					</w:pPr>
-					<w:r>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:b/>
-							<w:bCs/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-						<w:t>We are #Certified B Corporation.</w:t>
-					</w:r>
-				</w:p>
-				<w:p>
-					<w:pPr>
-						<w:ind w:left="142"/>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-					</w:pPr>
-					<w:r>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-						<w:t>Siamo un'azienda con valori forti e crediamo nella !!!sostenibilita!!! economica, sociale e ambientale.</w:t>
-					</w:r>
-				</w:p>
-				<w:p>
-					<w:pPr>
-						<w:ind w:left="142"/>
-					</w:pPr>
-					<w:r>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-						<w:t xml:space="preserve">Integriamo questo credo nel nostro </w:t>
-					</w:r>
-					<w:r>
-						<w:fldChar w:fldCharType="begin"/>
-					</w:r>
-					<w:r>
-						<w:instrText xml:space="preserve"> HYPERLINK &quot;https://www.aru-sa.com/wp-content/uploads/2022/12/ARU-Codice-etico-12.22.pdf&quot; </w:instrText>
-					</w:r>
-					<w:r>
-						<w:fldChar w:fldCharType="separate"/>
-					</w:r>
-					<w:r>
-						<w:rPr>
-							<w:rStyle w:val="10"/>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:b/>
-							<w:bCs/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-						<w:t>Codice Etico</w:t>
-					</w:r>
-					<w:r>
-						<w:rPr>
-							<w:rStyle w:val="10"/>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:b/>
-							<w:bCs/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-						<w:fldChar w:fldCharType="end"/>
-					</w:r>
-					<w:r>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma"/>
-							<w:sz w:val="16"/>
-							<w:szCs w:val="16"/>
-						</w:rPr>
-						<w:t xml:space="preserve"> che ispira la nostra !!quotidianita!!</w:t>
-					</w:r>
-				</w:p>
-				<w:p>
-					<w:pPr>
-						<w:tabs>
-							<w:tab w:val="left" w:pos="7230"/>
-							<w:tab w:val="right" w:pos="9071"/>
-						</w:tabs>
-						<w:ind w:left="567" w:hanging="425"/>
-						<w:rPr>
-							<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
-							<w:b/>
-							<w:sz w:val="22"/>
-							<w:szCs w:val="22"/>
-						</w:rPr>
-					</w:pPr>
-				</w:p>
-				<w:sectPr>
-					<w:headerReference r:id="rId5" w:type="first"/>
-					<w:footerReference r:id="rId8" w:type="first"/>
-					<w:headerReference r:id="rId3" w:type="default"/>
-					<w:footerReference r:id="rId6" w:type="default"/>
-					<w:headerReference r:id="rId4" w:type="even"/>
-					<w:footerReference r:id="rId7" w:type="even"/>
-					<w:pgSz w:w="11900" w:h="16840"/>
-					<w:pgMar w:top="668" w:right="1134" w:bottom="851" w:left="1134" w:header="568" w:footer="249" w:gutter="0"/>
-					<w:cols w:space="708" w:num="1"/>
-					<w:docGrid w:linePitch="360" w:charSpace="0"/>
-				</w:sectPr>
-			</w:body>
-		</w:document>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:i />
+                    <w:sz w:val="20" />
+                    <w:szCs w:val="20" />
+                </w:rPr>
+                <w:drawing>
+                    <wp:inline distT="0" distB="0" distL="0" distR="0">
+                        <wp:extent cx="1066800" cy="1076325" />
+                        <wp:effectExtent l="0" t="0" r="0" b="9525" />
+                        <wp:docPr id="2" name="Immagine 2" />
+                        <wp:cNvGraphicFramePr>
+                            <a:graphicFrameLocks
+                                xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+                                noChangeAspect="1" />
+                        </wp:cNvGraphicFramePr>
+                        <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                            <a:graphicData
+                                uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                                <pic:pic
+                                    xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                                    <pic:nvPicPr>
+                                        <pic:cNvPr id="2" name="Immagine 2" />
+                                        <pic:cNvPicPr>
+                                            <a:picLocks noChangeAspect="1" noChangeArrowheads="1" />
+                                        </pic:cNvPicPr>
+                                    </pic:nvPicPr>
+                                    <pic:blipFill>
+                                        <a:blip r:embed="rId10">
+                                            <a:extLst>
+                                                <a:ext uri="{28A0092B-C50C-407E-A947-70E740481C1C}">
+                                                    <a14:useLocalDpi
+                                                        xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main"
+                                                        val="0" />
+                                                </a:ext>
+                                            </a:extLst>
+                                        </a:blip>
+                                        <a:srcRect />
+                                        <a:stretch>
+                                            <a:fillRect />
+                                        </a:stretch>
+                                    </pic:blipFill>
+                                    <pic:spPr>
+                                        <a:xfrm>
+                                            <a:off x="0" y="0" />
+                                            <a:ext cx="1066800" cy="1076325" />
+                                        </a:xfrm>
+                                        <a:prstGeom prst="rect">
+                                            <a:avLst />
+                                        </a:prstGeom>
+                                        <a:noFill />
+                                        <a:ln>
+                                            <a:noFill />
+                                        </a:ln>
+                                    </pic:spPr>
+                                </pic:pic>
+                            </a:graphicData>
+                        </a:graphic>
+                    </wp:inline>
+                </w:drawing>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:b />
+                    <w:bCs />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:b />
+                    <w:bCs />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:b />
+                    <w:bCs />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+                <w:t>We are #Certified B Corporation.</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="142" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+                <w:t>Siamo un'azienda con valori forti e crediamo nella !!!sostenibilita!!!
+                    economica, sociale e ambientale.</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:ind w:left="142" />
+            </w:pPr>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+                <w:t xml:space="preserve">Integriamo questo credo nel nostro </w:t>
+            </w:r>
+            <w:r>
+                <w:fldChar w:fldCharType="begin" />
+            </w:r>
+            <w:r>
+                <w:instrText xml:space="preserve"> HYPERLINK &quot;https://www.aru-sa.com/wp-content/uploads/2022/12/ARU-Codice-etico-12.22.pdf&quot; </w:instrText>
+            </w:r>
+            <w:r>
+                <w:fldChar w:fldCharType="separate" />
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rStyle w:val="10" />
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:b />
+                    <w:bCs />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+                <w:t>Codice Etico</w:t>
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rStyle w:val="10" />
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:b />
+                    <w:bCs />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+                <w:fldChar w:fldCharType="end" />
+            </w:r>
+            <w:r>
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Calibri" w:cs="Tahoma" />
+                    <w:sz w:val="16" />
+                    <w:szCs w:val="16" />
+                </w:rPr>
+                <w:t xml:space="preserve"> che ispira la nostra !!quotidianita!!</w:t>
+            </w:r>
+        </w:p>
+        <w:p>
+            <w:pPr>
+                <w:tabs>
+                    <w:tab w:val="left" w:pos="7230" />
+                    <w:tab w:val="right" w:pos="9071" />
+                </w:tabs>
+                <w:ind w:left="567" w:hanging="425" />
+                <w:rPr>
+                    <w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" />
+                    <w:b />
+                    <w:sz w:val="22" />
+                    <w:szCs w:val="22" />
+                </w:rPr>
+            </w:pPr>
+        </w:p>
+        <w:sectPr>
+            <w:headerReference r:id="rId5" w:type="first" />
+            <w:footerReference r:id="rId8" w:type="first" />
+            <w:headerReference r:id="rId3" w:type="default" />
+            <w:footerReference r:id="rId6" w:type="default" />
+            <w:headerReference r:id="rId4" w:type="even" />
+            <w:footerReference r:id="rId7" w:type="even" />
+            <w:pgSz w:w="11900" w:h="16840" />
+            <w:pgMar w:top="668" w:right="1134" w:bottom="851" w:left="1134" w:header="568"
+                w:footer="249" w:gutter="0" />
+            <w:cols w:space="708" w:num="1" />
+            <w:docGrid w:linePitch="360" w:charSpace="0" />
+        </w:sectPr>
+    </w:body>
+</w:document>
