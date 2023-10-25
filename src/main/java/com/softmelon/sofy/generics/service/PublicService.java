@@ -17,14 +17,15 @@ public class PublicService<Entity extends AbstractModel, DTO extends AbstractDTO
 	protected GenericRepository<Entity> repository;
 
 	@Autowired
-	protected IMapper<Entity,DTO> mapper;
+	protected IMapper<Entity, DTO> mapper;
 
 	@Override
 	public DTO read(Long id) throws ResourceNotFoundException {
 		Optional<Entity> entity = repository.findById(id);
 
 		if (!entity.isPresent()) {
-			throw new ResourceNotFoundException("The specified Id isnt present " + entity.getClass().getName()  + " ID :" + id);
+			throw new ResourceNotFoundException(
+					"The specified Id isnt present " + this.getClass().getName() + " ID :" + id);
 		}
 		return mapper.toDTO(entity.get());
 	}
