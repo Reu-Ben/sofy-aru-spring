@@ -14,6 +14,8 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.CandidatedProjectsDTO;
@@ -85,11 +87,13 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	@Autowired
 	private BirthdaySettingsService birthdayService;
 
+	@Cacheable("person-names")
 	public List<PersonNameResponse> getAllPersonName() {
 		return super.findAll().stream().map(person -> new PersonNameResponse(person))
 				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
 	}
 
+	@Cacheable("person-clients")
 	public List<PersonNameResponse> getAllClients() {
 		List<PersonNameResponse> clients = new ArrayList<>();
 		for (PersonDTO p : super.findAll()) {
@@ -103,6 +107,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 				.collect(Collectors.toList());
 	}
 
+	@Cacheable("person-with-projects")
 	public List<PersonNameResponse> getAllClientsWithActiveProjects() {
 
 		List<PersonNameResponse> clients = new ArrayList<>();
@@ -161,6 +166,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		}
 	}
 
+	@CacheEvict(value = { "allPeopleCache", "allPeopleNamesCache", "allPeopleClientsCache" }, allEntries = true)
 	public void createPerson(CreatePersonRequest request) {
 		PersonDTO person = new PersonDTO();
 		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
@@ -253,6 +259,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		super.update(person);
 	}
 
+	@CacheEvict(value = { "allPeopleCache", "allPeopleNamesCache", "allPeopleClientsCache" }, allEntries = true)
 	public void updatePerson(UpdatePersonRequest request, Long id) {
 
 		PersonDTO person = super.read(id);
@@ -338,6 +345,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		}
 	}
 
+	@Cacheable("person-cards")
 	public List<PersonCardsResponse> findAllPeople() {
 		return super.findAll().stream().map(person -> new PersonCardsResponse(person))
 				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());

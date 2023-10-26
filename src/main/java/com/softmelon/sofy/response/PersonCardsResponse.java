@@ -71,7 +71,9 @@ public class PersonCardsResponse {
 		skills = dto.getEducation().getTechSkills();
 		education = dto.getEducation().getEducation();
 		workExperience = dto.getProfessionalExperiences();
-		sex = dto.getSex().toString();
+		if (dto.getSex() != null) {
+			sex = dto.getSex().toString();
+		}
 		fullName = dto.getSurname() + "  " + dto.getName();
 		if (dto.getDateOfBirth() != null) {
 			dateOfBirth = dto.getDateOfBirth().toString().substring(0, 11);
