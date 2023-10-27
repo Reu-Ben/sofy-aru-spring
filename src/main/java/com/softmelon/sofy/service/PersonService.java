@@ -93,6 +93,13 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
 	}
 
+	public List<PersonNameResponse> findCandidatesAsPerson() {
+
+		return super.findAll().stream().filter(p -> p.getType().stream().anyMatch(type -> type.getId().equals(1L)))
+				.map(person -> new PersonNameResponse(person))
+				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
+	}
+
 	@Cacheable("person-clients")
 	public List<PersonNameResponse> getAllClients() {
 		List<PersonNameResponse> clients = new ArrayList<>();

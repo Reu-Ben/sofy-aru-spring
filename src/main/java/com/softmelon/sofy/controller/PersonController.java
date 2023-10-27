@@ -37,6 +37,11 @@ public class PersonController {
 		return ResponseEntity.ok(personService.getAllPersonName());
 	}
 
+	@GetMapping("/findAll-candidates")
+	public ResponseEntity<?> findAllPotentialCandidates() {
+		return ResponseEntity.ok(personService.findCandidatesAsPerson());
+	}
+
 	@GetMapping("/findAll-clients")
 	public ResponseEntity<?> getAllClients() {
 		return ResponseEntity.ok(personService.getAllClients());
