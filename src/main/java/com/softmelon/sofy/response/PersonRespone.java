@@ -130,10 +130,14 @@ public class PersonRespone {
 			this.candidatedProjects = candidatedProjects.stream().map(p -> new PersonsProjectsResponse(p.getProject(),
 					p.getState().getState(), p.getId(), p.getDate().toString())).collect(Collectors.toList());
 		}
-		if (person.getTribute() && person.getBirthDayReminder()) {
-			this.showBirthdayAddress = true;
-		} else {
-			this.showBirthdayAddress = false;
+
+		if (person.getTribute() != null && person.getBirthDayReminder() != null) {
+			if (person.getTribute() && person.getBirthDayReminder()) {
+				this.showBirthdayAddress = true;
+			} else {
+				this.showBirthdayAddress = false;
+			}
 		}
+
 	}
 }
