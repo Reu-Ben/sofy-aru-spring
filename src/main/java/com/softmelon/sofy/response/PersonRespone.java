@@ -92,7 +92,10 @@ public class PersonRespone {
 			dateOfBirth = person.getDateOfBirth().toString().substring(0, 11);
 		}
 		countryId.add(new ListOfCoutrieResponse(person.getNation()));
-		sex = person.getSex().toString();
+		if (person.getSex() != null) {
+			sex = person.getSex().toString();
+
+		}
 		nationality = person.getNationality();
 		residenceAddress = person.getResidenceAddress();
 		npa = person.getNpa();
