@@ -359,8 +359,15 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public List<PersonNameResponse> findAllBirthDayActivePeople() {
-		return super.findAll().stream().filter(person -> person.getBirthDayReminder() && person.getTribute())
+		return super.findAll().stream().filter(person -> findAllBirthdayActiveParser(person))
 				.map(p -> new PersonNameResponse(p)).collect(Collectors.toList());
+	}
+
+	private boolean findAllBirthdayActiveParser(PersonDTO person) {
+		if (person.getBirthDayReminder() != null && person.getTribute() != null) {
+			return person.getBirthDayReminder() && person.getTribute();
+		}
+		return false;
 	}
 
 	public List<ProjectCardsResponse> findProjectsByPersonId(Long id) {
