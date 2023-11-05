@@ -7,40 +7,40 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import com.softmelon.sofy.repository.CompanyRepository;
+import com.softmelon.sofy.repository.PersonRepository;
+import com.softmelon.sofy.repository.ProjectRepository;
+import com.softmelon.sofy.repository.UserRepository;
 import com.softmelon.sofy.response.GenericIntegerResponse;
 
 @Service
 public class HomeService {
 
 	@Autowired
-	private ProjectService projectService;
+	private ProjectRepository projectService;
 
 	@Autowired
-	private CompanyService companyService;
+	private CompanyRepository companyService;
 
 	@Autowired
-	private PersonService personService;
+	private PersonRepository personService;
 
 	@Autowired
-	private UserService userService;
+	private UserRepository userService;
 
-	@Cacheable("home-projects")
 	public List<GenericIntegerResponse> numebrOfProjects() {
-		return Arrays.asList(new GenericIntegerResponse(projectService.findAll().size()));
+		return Arrays.asList(new GenericIntegerResponse((int) projectService.count()));
 	}
 
-	@Cacheable("home-companies")
 	public List<GenericIntegerResponse> numberOfCompanies() {
-		return Arrays.asList(new GenericIntegerResponse(companyService.findAll().size()));
+		return Arrays.asList(new GenericIntegerResponse((int) companyService.count()));
 	}
 
-	@Cacheable("home-users")
 	public List<GenericIntegerResponse> numberOfUsers() {
-		return Arrays.asList(new GenericIntegerResponse(userService.findAll().size()));
+		return Arrays.asList(new GenericIntegerResponse((int) userService.count()));
 	}
 
-	@Cacheable("home-people")
 	public List<GenericIntegerResponse> numberOfPeople() {
-		return Arrays.asList(new GenericIntegerResponse(personService.findAll().size()));
+		return Arrays.asList(new GenericIntegerResponse((int) personService.count()));
 	}
 }
