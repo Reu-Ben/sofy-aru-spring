@@ -64,13 +64,9 @@ public class DataMigrationController {
 		});
 
 		for (CreatePersonRequest r : request) {
-			try {
-				System.out.println(" SAVING : " + r.getName());
-				setCompanyIdsOnRefereeRequestObj(r);
-				personService.createPerson(r);
-			} catch (Exception e) {
-				continue;
-			}
+			System.out.println(" SAVING : " + r.getName());
+			setCompanyIdsOnRefereeRequestObj(r);
+			personService.createPerson(r);
 		}
 
 		return request;
