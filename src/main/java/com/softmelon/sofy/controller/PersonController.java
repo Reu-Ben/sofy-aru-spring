@@ -80,6 +80,13 @@ public class PersonController {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllPeople());
 	}
 
+	@GetMapping("/personCards-v2")
+	public ResponseEntity<?> getAllPeopleLight() {
+		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllPeopleV1());
+	}
+
+	
+	
 	@GetMapping("/{id}/findProjects")
 	public ResponseEntity<?> findProjectsByPersonId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findProjectsByPersonId(id));

@@ -39,6 +39,7 @@ import com.softmelon.sofy.request.CreatePersonTypeRequest;
 import com.softmelon.sofy.request.GetPeopleByDateRangeRequest;
 import com.softmelon.sofy.response.BelongingListResponse;
 import com.softmelon.sofy.response.PersonCardsResponse;
+import com.softmelon.sofy.response.PersonCardsResponseV1;
 import com.softmelon.sofy.response.PersonNameResponse;
 import com.softmelon.sofy.response.PersonRefereeInformationResonse;
 import com.softmelon.sofy.response.PersonRespone;
@@ -173,7 +174,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		}
 	}
 
-	@CacheEvict(value = { "allPeopleCache", "allPeopleNamesCache", "allPeopleClientsCache" }, allEntries = true)
+	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards",
+			"person-cards-v2" }, allEntries = true)
 	public void createPerson(CreatePersonRequest request) {
 		PersonDTO person = new PersonDTO();
 		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
@@ -266,7 +268,8 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		super.update(person);
 	}
 
-	@CacheEvict(value = { "allPeopleCache", "allPeopleNamesCache", "allPeopleClientsCache" }, allEntries = true)
+	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards",
+			"person-cards-v2" }, allEntries = true)
 	public void updatePerson(UpdatePersonRequest request, Long id) {
 
 		PersonDTO person = super.read(id);
@@ -355,6 +358,12 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	@Cacheable("person-cards")
 	public List<PersonCardsResponse> findAllPeople() {
 		return super.findAll().stream().map(person -> new PersonCardsResponse(person))
+				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
+	}
+
+	@Cacheable("person-cards-v2")
+	public List<PersonCardsResponseV1> findAllPeopleV1() {
+		return super.findAll().stream().map(person -> new PersonCardsResponseV1(person))
 				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
 	}
 

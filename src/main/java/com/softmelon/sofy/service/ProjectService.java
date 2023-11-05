@@ -501,6 +501,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	@Override
+	@CacheEvict(value = { "companies" }, allEntries = true)
 	public void delete(Long id) {
 		CompanyDTO companyDTO = companyService.read(id);
 		List<ProjectDTO> projects = companyDTO.getProjects();
@@ -510,7 +511,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		companyService.delete(id);
 	}
 
-	@CacheEvict(value = "allPeopleCache", key = "'allPeople'")
+	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards" }, allEntries = true)
 	public void deletePtojectToPerson(Long id) {
 		PersonDTO personDTO = personService.read(id);
 		List<ProjectDTO> project = personDTO.getProjects();

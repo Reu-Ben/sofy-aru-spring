@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.ClientTypesDTO;
@@ -58,6 +60,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	@Autowired
 	private NumberOfEmployeesService numberOfEmployeesService;
 
+	@Cacheable("companies")
 	public List<CompanyListResponse> getAllCompanies() {
 		return super.findAll().stream().map(company -> new CompanyListResponse(company))
 				.sorted((val, val1) -> val.getName().compareTo(val1.getName())).collect(Collectors.toList());
@@ -82,6 +85,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		return super.mapper.toDTO(companyRepository.findByProjectsId(id));
 	}
 
+	@CacheEvict(value = { "companies" }, allEntries = true)
 	public void createCompany(CreateCompanyRequest request) {
 		CompanyDTO company = new CompanyDTO();
 		List<ClientTypesDTO> clientTypes = new ArrayList<>();
@@ -134,6 +138,7 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		super.update(company);
 	}
 
+	@CacheEvict(value = { "companies" }, allEntries = true)
 	public void update(CreateCompanyRequest request, Long id) {
 		CompanyDTO company = super.read(id);
 		cleanBeforeUpdate(company);
@@ -190,8 +195,10 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 
 	public List<ProjectCardsResponse> findProjectsByCompanyId(Long id) {
 		CompanyDTO company = super.read(id);
-		return company.getProjects().stream().map(project -> new ProjectCardsResponse(project, company.getName(),
-				personService.findNumberOfPeopleOnAProject(project.getId()), null)).collect(Collectors.toList());
+		return company.getProjects().stream()
+				.map(project -> new ProjectCardsResponse(project, company.getName(),
+						personService.findNumberOfPeopleOnAProject(project.getId()), null))
+				.collect(Collectors.toList());
 	}
 
 	public List<SystemClientsResponseV1> findAllClientsInSystem() {
