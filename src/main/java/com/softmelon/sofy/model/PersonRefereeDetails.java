@@ -2,6 +2,7 @@ package com.softmelon.sofy.model;
 
 import java.util.Date;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -32,6 +33,7 @@ public class PersonRefereeDetails extends AuditModel {
 	@Nullable
 	private Date dateEnd;
 
+	@Column(columnDefinition = "LONGTEXT", length = 50000)
 	private String role;
 
 	@ManyToOne

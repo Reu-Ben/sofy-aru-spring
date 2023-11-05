@@ -80,7 +80,7 @@ public class Person extends AuditModel {
 	private Sector professionalSector;
 
 	@Lob
-	@Column(columnDefinition = "LONGTEXT")
+	@Column(columnDefinition = "LONGTEXT", length = 50000)
 	private String notes;
 
 	@OneToOne(cascade = CascadeType.ALL)

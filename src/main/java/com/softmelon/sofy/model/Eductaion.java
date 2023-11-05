@@ -2,6 +2,7 @@ package com.softmelon.sofy.model;
 
 import java.util.List;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -24,12 +25,15 @@ public class Eductaion extends AuditModel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	@Column(columnDefinition = "LONGTEXT", length = 50000)
 	private String education;
 
 	@ManyToMany
 	private List<Language> languages;
 
+	@Column(columnDefinition = "LONGTEXT", length = 50000)
 	private String techSkills;
 
+	@Column(columnDefinition = "LONGTEXT", length = 50000)
 	private String salary;
 }
