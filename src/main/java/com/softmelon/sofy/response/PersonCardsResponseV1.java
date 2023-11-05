@@ -13,11 +13,19 @@ public class PersonCardsResponseV1 {
 
 	private Long id;
 
+	private String dateOfBirth;
+
+	private String residenceAddress;
+
 	private String fullName;
 
 	private String country;
 
 	private String eductionalTitle;
+
+	private String npa;
+
+	private String municipality;
 
 	private String telephoneNumber;
 
@@ -25,6 +33,7 @@ public class PersonCardsResponseV1 {
 
 	private String mobile;
 
+ 
 	private String mail;
 
 	private String privateMail;
@@ -49,6 +58,12 @@ public class PersonCardsResponseV1 {
 		if (dto.getNation() != null) {
 			country = dto.getNation().getName();
 		}
+		if (dto.getDateOfBirth() != null) {
+			dateOfBirth = dto.getDateOfBirth().toString().substring(0, 11);
+		}
+		residenceAddress = dto.getResidenceAddress();
+		npa = dto.getNpa();
+
 		mail = dto.getMail();
 		telephoneNumber = dto.getTelephoneNumber();
 		privateMail = dto.getPrivateMail();
@@ -59,6 +74,8 @@ public class PersonCardsResponseV1 {
 		} else {
 			professionalSector = "N/A";
 		}
+		municipality = dto.getMunicipality();
+
 		notes = dto.getNotes();
 		String pTypeComposer = "";
 		for (PersonTypeDTO p : dto.getType()) {
