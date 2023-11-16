@@ -511,7 +511,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		companyService.delete(id);
 	}
 
-	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards" }, allEntries = true)
+	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards",
+			"person-cards-v2" }, allEntries = true)
 	public void deletePtojectToPerson(Long id) {
 		PersonDTO personDTO = personService.read(id);
 		List<ProjectDTO> project = personDTO.getProjects();
