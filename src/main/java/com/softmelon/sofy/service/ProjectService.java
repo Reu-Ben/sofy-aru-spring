@@ -104,7 +104,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	@Autowired
 	private TeamMemberService teamMemberService;
 
-	// @CacheEvict(value = "projectCardsCache", allEntries = true)
+	@CacheEvict(value = "person-with-projects", allEntries = true)
 	public Long createProject(CreateProjectRequest request) {
 
 		if (request.getCompanyId() == null && request.getPersonId() == null) {
@@ -131,7 +131,10 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	}
 
 	@Transactional(propagation = Propagation.REQUIRED)
-	// @CacheEvict(value = "projectCardsCache", allEntries = true)
+	// @CacheEvict(value = "person-with-projects", allEntries = true)
+
+	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards",
+			"person-cards-v2" }, allEntries = true)
 	public void updateProject(CreateProjectRequest request, Long id) {
 		if (request.getPersonId() == null && request.getCompanyId() == null) {
 			throw new ResourceNotFoundException("Specify the owner");
