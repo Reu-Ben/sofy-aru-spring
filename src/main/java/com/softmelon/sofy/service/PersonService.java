@@ -150,10 +150,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	public List<CandidatedProjectsDTO> findAllPeopleOnAProject(Long projectId) {
-		return candidatedProjectsService
-				.findAllByProjectId(projectId); /*
-												 * .forEach(cProject -> { people.add(cProject.getCandidate()); });
-												 */
+		return candidatedProjectsService.findAllByProjectId(projectId);
 	}
 
 	public List<BelongingListResponse> getBelongingsLists() {

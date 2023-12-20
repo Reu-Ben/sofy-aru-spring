@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -249,7 +250,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			request.getThirdParties().forEach(party -> {
 				ThirdPartyDTO thirdParty = new ThirdPartyDTO();
 				thirdParty.setParty(companyService.read(party.getCompanyId()));
-				thirdParty.setNotes(party.getNotes());
+				thirdParty.setNotes(Objects.isNull(party.getNotes()) ? " " : party.getNotes());
 				thirdParty.setCost(party.getCost());
 				thirdParty.setProject(saved);
 				thirdPartyService.create(thirdParty);
