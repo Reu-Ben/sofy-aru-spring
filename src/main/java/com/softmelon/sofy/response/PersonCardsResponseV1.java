@@ -33,7 +33,6 @@ public class PersonCardsResponseV1 {
 
 	private String mobile;
 
- 
 	private String mail;
 
 	private String privateMail;
@@ -65,10 +64,13 @@ public class PersonCardsResponseV1 {
 		npa = dto.getNpa();
 
 		mail = dto.getMail();
-		telephoneNumber = dto.getTelephoneNumber();
+
 		privateMail = dto.getPrivateMail();
+
+		telephoneNumber = dto.getTelephoneNumber();
 		privatePhoneNumber = dto.getPrivatePhoneNumber();
-		mobile = dto.getTelephoneNumber();
+		mobile = dto.getMobile();
+
 		if (dto.getProfessionalSector() != null) {
 			professionalSector = dto.getProfessionalSector().getName();
 		} else {
