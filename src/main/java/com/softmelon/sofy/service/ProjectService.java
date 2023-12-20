@@ -397,7 +397,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		return String.format(Locale.getDefault(), year + "-" + "%04d", super.findAll().size() + 1);
 	}
 
-	// @CacheEvict(value = "projectCardsCache", allEntries = true)
+	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards",
+			"person-cards-v2" }, allEntries = true)
 	public void updateProjectState(Long projectId) {
 		ProjectDTO project = super.read(projectId);
 		if (project.getIsActive()) {
