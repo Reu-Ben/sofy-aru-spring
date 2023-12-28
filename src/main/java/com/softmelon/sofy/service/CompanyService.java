@@ -3,6 +3,7 @@ package com.softmelon.sofy.service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -246,7 +247,14 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 	}
 
 	public List<ListOfCompaniesResponse> getAllActiveCompaniesDropDown() {
-		return super.findAll().stream().filter(c -> c.getIsActive()).map(c -> new ListOfCompaniesResponse(c))
+		return super.findAll().stream().filter(c -> parseCompanyActive(c)).map(c -> new ListOfCompaniesResponse(c))
 				.sorted((val, val1) -> val.getName().compareTo(val1.getName())).collect(Collectors.toList());
+	}
+
+	private boolean parseCompanyActive(CompanyDTO company) {
+		if (Objects.isNull(company.getIsActive())) {
+			return false;
+		}
+		return company.getIsActive();
 	}
 }
