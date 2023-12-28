@@ -1,6 +1,7 @@
 package com.softmelon.sofy.service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +28,8 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 		req.forEach(r -> {
 			UserDTO teamMember = userService.read(r.getUserId());
 			TeamMemberDTO dto = new TeamMemberDTO();
-			dto.setCost(r.getCost());
+			String cost  = Objects.isNull(r.getCost()) ? "0.00" : r.getCost();
+			dto.setCost(cost);
 			dto.setMember(teamMember);
 			dto.setProject(projectDTO);
 			super.create(dto);
@@ -41,7 +43,7 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 	public void saveCarlotta(ProjectDTO project) {
 		UserDTO carlottaUser = userService.findByEmail("carlotta.torino@aru-sa.com");
 		TeamMemberDTO dto = new TeamMemberDTO();
-		dto.setCost("0");
+		dto.setCost("0.00");
 		dto.setMember(carlottaUser);
 		dto.setProject(project);
 		super.create(dto);
