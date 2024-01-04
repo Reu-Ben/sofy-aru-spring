@@ -75,7 +75,7 @@ public class InvoiceCardsResponse {
 		}
 		if (dto.getTotalInvoiced() != null) {
 			if (dto.getIva7_percent()) {
-				Float withIva = (float) ((dto.getTotalInvoiced() * 7.7) / 100);
+				Float withIva = (float) ((dto.getTotalInvoiced() * 8.1) / 100);
 
 				totalInvoicedWithIva = GenericUtils.swissRound(withIva + dto.getTotalInvoiced());
 			} else {

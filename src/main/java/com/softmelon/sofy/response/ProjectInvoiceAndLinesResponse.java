@@ -41,7 +41,7 @@ public class ProjectInvoiceAndLinesResponse {
 
 			if (invoice.getIva7_percent()) {
 				if (totalInvoiced != null) {
-					totalInvoicedWithIva = totalInvoiced + ((float) ((totalInvoiced) * 7.7) / 100);
+					totalInvoicedWithIva = totalInvoiced + ((float) ((totalInvoiced) * 8.1) / 100);
 				}
 			} else {
 				totalInvoicedWithIva = totalInvoiced;
