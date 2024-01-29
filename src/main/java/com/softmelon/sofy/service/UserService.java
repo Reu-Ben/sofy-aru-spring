@@ -257,7 +257,9 @@ public class UserService extends PublicService<User, UserDTO> {
 						getUsersClosedProjects(user.getId())))
 
 				.toList().stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.filter(user -> user.getEmail().contains("aru-sa.com"))
 				.collect(Collectors.toList());
+
 
 	}
 
@@ -287,6 +289,7 @@ public class UserService extends PublicService<User, UserDTO> {
 
 	public List<ProjectManageresResponse> getProjectManagers() {
 		return super.findAll().stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.filter(userdto -> userdto.getEmail().contains("aru-sa.com"))
 				.map(user -> new ProjectManageresResponse(user)).collect(Collectors.toList());
 	}
 
@@ -339,4 +342,4 @@ public class UserService extends PublicService<User, UserDTO> {
 			throw new ResourceNotFoundException("OTP IS WRONG");
 		}
 	}
-}
+} 
