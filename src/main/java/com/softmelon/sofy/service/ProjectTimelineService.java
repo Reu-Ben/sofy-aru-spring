@@ -1,6 +1,7 @@
 package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -121,7 +122,10 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	}
 
 	public List<TimeLineCardsResponse> getCards() {
-		return super.findAll().stream().map(tLine -> new TimeLineCardsResponse(tLine, null))
+		return super.findAll()
+				.stream()
+				.sorted((tLine1, tLine2) -> tLine2.getId().compareTo(tLine1.getId()))
+				.map(tLine -> new TimeLineCardsResponse(tLine, null))
 				.collect(Collectors.toList());
 	}
 
