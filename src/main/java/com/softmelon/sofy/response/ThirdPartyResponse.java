@@ -1,7 +1,5 @@
 package com.softmelon.sofy.response;
 
-import java.util.Optional;
-
 import com.softmelon.sofy.dto.ThirdPartyDTO;
 
 import lombok.Data;
@@ -22,7 +20,7 @@ public class ThirdPartyResponse {
 	public ThirdPartyResponse(ThirdPartyDTO dto) {
 		companyName = dto.getParty().getName();
 		notes = dto.getNotes();
-		cost = Optional.of(dto.getCost()).toString();
+		cost = dto.getCost() != null ? dto.getCost().toString() : "0.00";
 		id = dto.getParty().getId();
 		thirdPartyId = dto.getId();
 	}
