@@ -124,7 +124,7 @@ public class ProjectTimelineService extends PublicService<ProjectTimeLine, Proje
 	public List<TimeLineCardsResponse> getCards() {
 		return super.findAll()
 				.stream()
-				.sorted((tLine1, tLine2) -> tLine2.getId().compareTo(tLine1.getId()))
+				.sorted((tLine1, tLine2) -> tLine2.getDate().compareTo(tLine1.getDate()))
 				.map(tLine -> new TimeLineCardsResponse(tLine, null))
 				.collect(Collectors.toList());
 	}
