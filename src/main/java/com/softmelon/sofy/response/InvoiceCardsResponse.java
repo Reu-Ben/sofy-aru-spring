@@ -52,6 +52,8 @@ public class InvoiceCardsResponse {
 
 	private String invoiceOwner;
 
+	private String projectNotes;
+
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
 		projectName = dto.getProject().getName();
@@ -96,6 +98,7 @@ public class InvoiceCardsResponse {
 		projectCode = dto.getProject().getProjectId();
 		footerNotes = dto.getFooterNotes();
 		internalNotes = dto.getInternalNotes();
+		projectNotes = dto.getProject().getNotes();
 	}
 
 }
