@@ -25,7 +25,9 @@ public class CompanyListResponse {
 
 	private String officePhone;
 
-	List<ClientTypeResponse> clientTypes;
+	private Long aruRefId;
+
+	private List<ClientTypeResponse> clientTypes;
 
 	private List<String> clientType;
 
@@ -83,7 +85,9 @@ public class CompanyListResponse {
 			}
 			if (company.getAruReferee() != null) {
 				aruReferee = company.getAruReferee().getName() + " " + company.getAruReferee().getSurname();
-
+				
+				aruRefId = company.getAruReferee().getId();
+				
 			}
 			if (company.getCountry() != null) {
 				country = company.getCountry().getName();

@@ -63,7 +63,6 @@ public class InvoiceCardsResponse {
 		projectOwner = dto.getProject().getOwnerName();
 		docType = dto.getDocType().getType();
 		businessLineId = dto.getProject().getBusinessline().getId();
-
 		if (dto.getPaymentTerms() != null) {
 			paymentTerms = dto.getPaymentTerms().getType();
 		}
