@@ -14,6 +14,8 @@ public class InvoiceCardsResponse {
 
 	private String docType;
 
+	private Long docTypeId;
+
 	private String paymentTerms;
 
 	private String documentDate;
@@ -56,12 +58,16 @@ public class InvoiceCardsResponse {
 
 	private Long businessLineId;
 
+	private Long projectManagerId;
+
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
 		projectName = dto.getProject().getName();
 		projectId = dto.getProject().getId();
 		projectOwner = dto.getProject().getOwnerName();
+		projectManagerId = dto.getProject().getProjectManager().getId();
 		docType = dto.getDocType().getType();
+		docTypeId = dto.getDocType().getId();
 		businessLineId = dto.getProject().getBusinessline().getId();
 		if (dto.getPaymentTerms() != null) {
 			paymentTerms = dto.getPaymentTerms().getType();
