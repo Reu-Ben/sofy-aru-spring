@@ -23,6 +23,10 @@ public class ListOfProjectsResponse {
 
 	private String notes;
 
+	private Long teamMemberId;
+
+	private Long businessLineId;
+
 	public ListOfProjectsResponse(ProjectDTO project) {
 		id = project.getId();
 		name = project.getName();
@@ -35,5 +39,7 @@ public class ListOfProjectsResponse {
 		ownerName = project.getOwnerName();
 		cost = String.valueOf(project.getRate());
 		notes = project.getNotes();
+		teamMemberId = project.getProjectManager().getId();
+		businessLineId = project.getBusinessline().getId();
 	}
 }

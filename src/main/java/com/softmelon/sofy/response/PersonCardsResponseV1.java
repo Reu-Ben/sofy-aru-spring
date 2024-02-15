@@ -39,6 +39,8 @@ public class PersonCardsResponseV1 {
 
 	private String professionalSector;
 
+	private Long professionalSectorId;
+
 	private String notes;
 
 	private String personTypeAbr;
@@ -46,6 +48,8 @@ public class PersonCardsResponseV1 {
 	private List<PersonTypeResponse> personType;
 
 	private String surname;
+
+	private boolean tribute;
 
 	public PersonCardsResponseV1(PersonDTO dto) {
 		id = dto.getId();
@@ -65,6 +69,8 @@ public class PersonCardsResponseV1 {
 
 		mail = dto.getMail();
 
+		tribute = dto.getTribute();
+
 		privateMail = dto.getPrivateMail();
 
 		telephoneNumber = dto.getTelephoneNumber();
@@ -73,8 +79,10 @@ public class PersonCardsResponseV1 {
 
 		if (dto.getProfessionalSector() != null) {
 			professionalSector = dto.getProfessionalSector().getName();
+			professionalSectorId = dto.getProfessionalSector().getId();
 		} else {
 			professionalSector = "N/A";
+			professionalSectorId = null;
 		}
 		municipality = dto.getMunicipality();
 

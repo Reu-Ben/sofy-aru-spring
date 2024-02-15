@@ -4,7 +4,10 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
+import com.softmelon.sofy.dto.InvoiceDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 
 import lombok.Data;
@@ -28,6 +31,8 @@ public class ProjectCardsResponse {
 
 	private String projectManager;
 
+	private Long projectMangerId;
+
 	private String paymentType;
 
 	private Boolean isActive;
@@ -44,6 +49,8 @@ public class ProjectCardsResponse {
 
 	private String businessLine;
 
+	private Long businessLineId;
+
 	private List<ProjectInvoiceAndLinesResponse> invoiceAndLines;
 
 	private String totalInvoicedForThisInvoice;
@@ -51,6 +58,10 @@ public class ProjectCardsResponse {
 	private String totalInvoicedWithIvaAndDiscountForThisProject;
 
 	private String totalInvoicedWithDiscount;
+
+	private String invoiceReferee;
+
+	private boolean payStatus;
 
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
 			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
@@ -66,14 +77,17 @@ public class ProjectCardsResponse {
 		ammount = project.getRate().toString();
 		if (project.getPredictedInvoiceDate() != null) {
 			invoiceDueDate = project.getPredictedInvoiceDate().toString().substring(0, 11);
-
 		}
+		invoiceReferee = project.getInvoiceReferee();
 		paymentType = project.getChargeType().toString().replace("_", " ");
 		state = project.getState().toString();
 		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
+		projectMangerId = project.getProjectManager().getId();
 		this.numberOfCandidates = numberOfCandidates;
 		businessLine = project.getBusinessline().getType();
+		businessLineId = project.getBusinessline().getId();
 		this.invoiceAndLines = invoiceAndLines;
+		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
 
 	}
 
@@ -109,6 +123,8 @@ public class ProjectCardsResponse {
 		this.invoiceAndLines = invoiceAndLines;
 
 		if (invoiceAndLines != null) {
+			payStatus = invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
+
 			totalInvoicedForThisInvoice = swissRound(roundNumber(calculateTotalInvoiced(this.invoiceAndLines)));
 			totalInvoicedWithIvaAndDiscountForThisProject = swissRound(
 					roundNumber((calculateTotalInvoicedWithDiscountAndIva(this.invoiceAndLines))));
