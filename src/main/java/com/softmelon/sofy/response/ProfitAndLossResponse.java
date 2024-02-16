@@ -44,6 +44,10 @@ public class ProfitAndLossResponse {
 
 	private Long projectManagerId;
 
+	private String projectManager;
+
+	private String hourBudget;
+
 	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid,
 			Float thirdPartyCosts, Float totalCollaboratorsCost) {
 		this.projectId = dto.getProjectId();
@@ -59,8 +63,10 @@ public class ProfitAndLossResponse {
 		projectName = dto.getName();
 		projectStatus = dto.getIsActive();
 		businessLineId = dto.getBusinessline().getId();
+		hourBudget = dto.getHoursBudget().toString() + ":" + dto.getMinsBudget().toString();
 		id = dto.getId();
 		projectManagerId = dto.getProjectManager().getId();
+		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
 		this.total = total.toString();
 		profit = Float.parseFloat(GenericUtils.swissRound(total - (totalCollaboratorsCost + thirdPartyCosts)));
 		this.paid = paid.toString();

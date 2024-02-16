@@ -80,7 +80,7 @@ public class ProfisAndLossService {
 		thirdPartyCosts = 0F;
 
 		partyService.findAllByProjectId(ProjectId).forEach(party -> {
-			thirdPartyCosts += party.getCost();
+			thirdPartyCosts += party.getCost() != null ? party.getCost() : 0F;
 		});
 		return (thirdPartyCosts);
 	}

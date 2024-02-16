@@ -297,7 +297,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		companyService.findAll().forEach(company -> {
 			company.getProjects().forEach(project -> {
-
 				projects.add(new ProjectCardsResponse(project, company.getName(),
 						company.getAruReferee().getName() + " " + company.getAruReferee().getSurname(),
 						personService.findNumberOfPeopleOnAProject(project.getId()), null));
