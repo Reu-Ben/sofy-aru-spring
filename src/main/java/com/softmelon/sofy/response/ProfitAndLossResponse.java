@@ -63,7 +63,8 @@ public class ProfitAndLossResponse {
 		projectName = dto.getName();
 		projectStatus = dto.getIsActive();
 		businessLineId = dto.getBusinessline().getId();
-		hourBudget = dto.getHoursBudget().toString() + ":" + dto.getMinsBudget().toString();
+		Integer hoursBugdet = dto.getHoursBudget(), minsBudget = dto.getMinsBudget();
+		hourBudget = ((hoursBugdet != null) ? hoursBugdet.toString() : "0") + ":" + ((minsBudget != null) ? minsBudget.toString() : "0");
 		id = dto.getId();
 		projectManagerId = dto.getProjectManager().getId();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
