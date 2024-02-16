@@ -60,12 +60,15 @@ public class InvoiceCardsResponse {
 
 	private Long projectManagerId;
 
+	private String projectManager;
+
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
 		projectName = dto.getProject().getName();
 		projectId = dto.getProject().getId();
 		projectOwner = dto.getProject().getOwnerName();
 		projectManagerId = dto.getProject().getProjectManager().getId();
+		projectManager = dto.getProject().getProjectManager().getName() + " " dto.getProject().getProjectManager().getSurname();
 		docType = dto.getDocType().getType();
 		docTypeId = dto.getDocType().getId();
 		businessLineId = dto.getProject().getBusinessline().getId();
