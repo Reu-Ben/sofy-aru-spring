@@ -63,10 +63,45 @@ public class ProjectCardsResponse {
 
 	private boolean payStatus;
 
+	private String clientReferee;
+
+	private String budget;
+
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
 			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
 		id = project.getId();
 		projectId = project.getProjectId();
+		if (project.getStartDate() != null) {
+			startDate = project.getStartDate().toString().substring(0, 11);
+		}
+		budget = project.getHoursBudget().toString()+ ":" + project.getMinsBudget().toString();
+		clientReferee = "";
+		projectType = project.getBusinessline().getType();
+		this.ownerName = ownerName;
+		projectName = project.getName();
+		isActive = project.getIsActive();
+		ammount = project.getRate().toString();
+		if (project.getPredictedInvoiceDate() != null) {
+			invoiceDueDate = project.getPredictedInvoiceDate().toString().substring(0, 11);
+		}
+		invoiceReferee = project.getInvoiceReferee();
+		paymentType = project.getChargeType().toString().replace("_", " ");
+		state = project.getState().toString();
+		projectManager = project.getProjectManager().getName() + " " + project.getProjectManager().getSurname();
+		projectMangerId = project.getProjectManager().getId();
+		this.numberOfCandidates = numberOfCandidates;
+		businessLine = project.getBusinessline().getType();
+		businessLineId = project.getBusinessline().getId();
+		this.invoiceAndLines = invoiceAndLines;
+		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
+	}
+
+	public ProjectCardsResponse(ProjectDTO project, String ownerName, String clinetReferee, Integer numberOfCandidates,
+			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
+		id = project.getId();
+		projectId = project.getProjectId();
+		budget = project.getHoursBudget().toString()+ ":" + project.getMinsBudget().toString();
+		this.clientReferee = clinetReferee;
 		if (project.getStartDate() != null) {
 			startDate = project.getStartDate().toString().substring(0, 11);
 		}

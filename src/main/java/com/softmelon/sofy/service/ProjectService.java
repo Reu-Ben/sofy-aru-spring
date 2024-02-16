@@ -299,6 +299,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			company.getProjects().forEach(project -> {
 
 				projects.add(new ProjectCardsResponse(project, company.getName(),
+						company.getAruReferee().getName() + " " + company.getAruReferee().getSurname(),
 						personService.findNumberOfPeopleOnAProject(project.getId()), null));
 				projectIds.add(project.getId());
 			});
@@ -307,6 +308,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		personService.findAll().forEach(person -> {
 			person.getProjects().forEach(project -> {
 				projects.add(new ProjectCardsResponse(project, person.getName() + " " + person.getSurname(),
+						person.getAruReferee().getName() + " " + person.getAruReferee().getSurname(),
 						personService.findNumberOfPeopleOnAProject(project.getId()), null));
 				projectIds.add(project.getId());
 			});
