@@ -472,4 +472,16 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 		});
 		return birthDayCelebrants;
 	}
+
+	public void updateBirthDayissues() {
+
+		List<Person> people = new ArrayList<>();
+
+		for (Person persone : repository.findAll()) {
+			if (persone.getTribute() && persone.getDateOfBirth() != null) {
+				people.add(persone);
+			}
+		}
+		super.repository.saveAll(people);
+	}
 }
