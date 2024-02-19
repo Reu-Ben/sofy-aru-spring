@@ -74,7 +74,7 @@ public class ProjectCardsResponse {
 		if (project.getStartDate() != null) {
 			startDate = project.getStartDate().toString().substring(0, 11);
 		}
-		budget = project.getHoursBudget().toString()+ ":" + project.getMinsBudget().toString();
+		budget = project.getHoursBudget().toString() + ":" + project.getMinsBudget().toString();
 		clientReferee = "";
 		projectType = project.getBusinessline().getType();
 		this.ownerName = ownerName;
@@ -100,7 +100,9 @@ public class ProjectCardsResponse {
 			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
 		id = project.getId();
 		projectId = project.getProjectId();
-		budget = project.getHoursBudget().toString()+ ":" + project.getMinsBudget().toString();
+		budget = (project.getHoursBudget() != null ? project.getHoursBudget().toString() : "0") + ":"
+				+ (project.getMinsBudget() != null ? project.getMinsBudget().toString() : "00");
+
 		this.clientReferee = clinetReferee;
 		if (project.getStartDate() != null) {
 			startDate = project.getStartDate().toString().substring(0, 11);
