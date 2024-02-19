@@ -1,6 +1,9 @@
 package com.softmelon.sofy.response;
 
+import java.util.List;
+
 import com.softmelon.sofy.dto.ProjectDTO;
+import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.service.utils.GenericUtils;
 
 import lombok.Data;
@@ -48,8 +51,10 @@ public class ProfitAndLossResponse {
 
 	private String hourBudget;
 
+	private String teamMembers;
+
 	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid,
-			Float thirdPartyCosts, Float totalCollaboratorsCost) {
+			Float thirdPartyCosts, Float totalCollaboratorsCost, List<TeamMemberDTO> team) {
 		this.projectId = dto.getProjectId();
 		this.projectOwner = owner;
 		projetType = dto.getBusinessline().getType();
@@ -64,7 +69,8 @@ public class ProfitAndLossResponse {
 		projectStatus = dto.getIsActive();
 		businessLineId = dto.getBusinessline().getId();
 		Integer hoursBugdet = dto.getHoursBudget(), minsBudget = dto.getMinsBudget();
-		hourBudget = ((hoursBugdet != null) ? hoursBugdet.toString() : "0") + ":" + ((minsBudget != null) ? minsBudget.toString() : "0");
+		hourBudget = ((hoursBugdet != null) ? hoursBugdet.toString() : "0") + ":"
+				+ ((minsBudget != null) ? minsBudget.toString() : "0");
 		id = dto.getId();
 		projectManagerId = dto.getProjectManager().getId();
 		projectManager = dto.getProjectManager().getName() + " " + dto.getProjectManager().getSurname();
@@ -74,11 +80,21 @@ public class ProfitAndLossResponse {
 		this.notPaid = notPaid.toString();
 		this.thirdPartyCosts = GenericUtils.swissRound(thirdPartyCosts); // .toString();
 		collaboratorCost = GenericUtils.swissRound(totalCollaboratorsCost); // .toString();
+
 		if ((thirdPartyCosts != 0 || totalCollaboratorsCost != 0) && total != 0) {
 			cp = (float) Math.round((profit * 100) / Float.parseFloat(this.total));
 		} else {
 			cp = 0F;
 		}
+		teamMembers = teamMemberComposer(team);
+	}
+
+	private String teamMemberComposer(List<TeamMemberDTO> dto) {
+		String members = "";
+		for (TeamMemberDTO member : dto) {
+			members += member.getMember().getInitials().concat(",");
+		}
+		return members;
 	}
 
 }

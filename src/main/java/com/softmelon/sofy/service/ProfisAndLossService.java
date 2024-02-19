@@ -53,24 +53,30 @@ public class ProfisAndLossService {
 
 		personService.findAll().forEach(p -> {
 			p.getProjects().forEach(project -> {
+				List<TeamMemberDTO> teamMembers = this.teamMemberService.findAllByProjectId(project.getId());
+
 				response.add(new ProfitAndLossResponse(project, p.getSurname() + " " + p.getName(),
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
 						calculateTotalOfAproject(project.getId(), false), this.getPartyCosts(project.getId()),
-						calculateProjectCollaboratorsCost(this.teamMemberService.findAllByProjectId(p.getId()))));
+						calculateProjectCollaboratorsCost(teamMembers), teamMembers));
 			});
 		});
 
 		companyService.findAll().forEach(company -> {
 			company.getProjects().forEach(project -> {
+
+				List<TeamMemberDTO> teamMembers = this.teamMemberService.findAllByProjectId(project.getId());
+
 				response.add(new ProfitAndLossResponse(project, company.getName(),
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
 						calculateTotalOfAproject(project.getId(), false), this.getPartyCosts(project.getId()),
-						calculateProjectCollaboratorsCost(this.teamMemberService.findAllByProjectId(project.getId()))));
+						calculateProjectCollaboratorsCost(teamMembers), teamMembers));
 
 			});
 		});
+
 		return response.stream().sorted((val, val1) -> val1.getProjectId().compareTo(val.getProjectId()))
 				.collect(Collectors.toList());
 
