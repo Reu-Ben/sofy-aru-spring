@@ -85,8 +85,6 @@ public class PersonController {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllPeopleV1());
 	}
 
-	
-	
 	@GetMapping("/{id}/findProjects")
 	public ResponseEntity<?> findProjectsByPersonId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findProjectsByPersonId(id));
@@ -127,6 +125,12 @@ public class PersonController {
 	@GetMapping("/birthday-reminders")
 	public ResponseEntity<?> birthDayReminders() {
 		return ResponseEntity.status(HttpStatus.OK).body(personService.findAllBirthDayActivePeople());
+	}
+
+	@GetMapping("/birthday-updateBirthDayissues")
+	public ResponseEntity<?> updateBirthDayissues() {
+		personService.updateBirthDayissues();
+		return ResponseEntity.status(HttpStatus.OK).body("OK");
 	}
 
 }
