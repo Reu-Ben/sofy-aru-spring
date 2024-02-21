@@ -28,7 +28,7 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 		req.forEach(r -> {
 			UserDTO teamMember = userService.read(r.getUserId());
 			TeamMemberDTO dto = new TeamMemberDTO();
-			String cost  = Objects.isNull(r.getCost()) ? "0.00" : r.getCost();
+			String cost = Objects.isNull(r.getCost()) ? "0.00" : r.getCost();
 			dto.setCost(cost);
 			dto.setMember(teamMember);
 			dto.setProject(projectDTO);
@@ -74,6 +74,10 @@ public class TeamMemberService extends PublicService<TeamMember, TeamMemberDTO> 
 
 	public List<TeamMemberDTO> findAllByProjectId(Long id) {
 		return super.mapper.toDTO(((TeamMemberRepository) repository).findAllByProjectId(id));
+	}
+
+	public List<TeamMemberDTO> findAllByProjectIds(List<Long> id) {
+		return super.mapper.toDTO(((TeamMemberRepository) repository).findAllByProjectIdIn(id));
 	}
 
 	public TeamMemberDTO findByMemberIdAndProjectId(Long memberId, Long projectId) {

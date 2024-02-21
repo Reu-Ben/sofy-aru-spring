@@ -1,6 +1,11 @@
 package com.softmelon.sofy.response;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 import com.softmelon.sofy.dto.InvoiceDTO;
+import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.service.utils.GenericUtils;
 
 import lombok.Data;
@@ -62,13 +67,16 @@ public class InvoiceCardsResponse {
 
 	private String projectManager;
 
+	private List<ProjectTeamMembersResponse> team;
+
 	public InvoiceCardsResponse(InvoiceDTO dto) {
 		id = dto.getId();
 		projectName = dto.getProject().getName();
 		projectId = dto.getProject().getId();
 		projectOwner = dto.getProject().getOwnerName();
 		projectManagerId = dto.getProject().getProjectManager().getId();
-		projectManager = dto.getProject().getProjectManager().getName() + " " +  dto.getProject().getProjectManager().getSurname();
+		projectManager = dto.getProject().getProjectManager().getName() + " "
+				+ dto.getProject().getProjectManager().getSurname();
 		docType = dto.getDocType().getType();
 		docTypeId = dto.getDocType().getId();
 		businessLineId = dto.getProject().getBusinessline().getId();
@@ -110,6 +118,14 @@ public class InvoiceCardsResponse {
 		footerNotes = dto.getFooterNotes();
 		internalNotes = dto.getInternalNotes();
 		projectNotes = dto.getProject().getNotes();
+	}
+
+	public void setTeam(TeamMemberDTO teamMember) {
+
+		if (Objects.isNull(team)) {
+			team = new ArrayList<>();
+		}
+		team.add(new ProjectTeamMembersResponse(teamMember));
 	}
 
 }

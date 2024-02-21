@@ -110,11 +110,6 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 		super.update(invoice);
 	}
 
-	public List<InvoiceCardsResponse> findAllCards() {
-		return super.findAll().stream().map(t -> new InvoiceCardsResponse(t))
-				.sorted((val, val1) -> val1.getUniqueId().compareTo(val.getUniqueId())).collect(Collectors.toList());
-	}
-
 	public InvoiceResponse getInvoiceById(Long id, List<InvoiceLineResponse> lines,
 			List<ReadProjectTimeLineResponse> timeLines) {
 
@@ -142,5 +137,27 @@ public class InvoiceService extends PublicService<Invoice, InvoiceDTO> {
 
 	public List<InvoiceDTO> findAllByProjectId(Long id) {
 		return super.mapper.toDTO(((InvoiceRepository) repository).findAllByProjectId(id));
+	}
+
+	public List<InvoiceCardsResponse> findAllCards() {
+
+		List<InvoiceCardsResponse> invoiceCards = super.findAll().stream().map(t -> new InvoiceCardsResponse(t))
+				.sorted((val, val1) -> val1.getUniqueId().compareTo(val.getUniqueId())).collect(Collectors.toList());
+
+		List<Long> projectIds = invoiceCards.stream().map(iC -> iC.getProjectId()).collect(Collectors.toList());
+
+		List<TeamMemberDTO> teamMembers = teamMemberService.findAllByProjectIds(projectIds);
+
+		invoiceCards.forEach(invoices -> {
+			teamMembers.forEach(teamMember -> {
+
+				if (invoices.getProjectId().equals(teamMember.getProject().getId())) {
+					invoices.setTeam(teamMember);
+				}
+			});
+		});
+
+		return invoiceCards;
+
 	}
 }
