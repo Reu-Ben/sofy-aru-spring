@@ -51,6 +51,8 @@ public class PersonCardsResponseV1 {
 
 	private boolean tribute;
 
+	private String belongingList;
+
 	public PersonCardsResponseV1(PersonDTO dto) {
 		id = dto.getId();
 		surname = dto.getSurname();
@@ -101,6 +103,6 @@ public class PersonCardsResponseV1 {
 		}
 		personType = dto.getType().stream().map(pType -> new PersonTypeResponse(pType)).collect(Collectors.toList());
 		this.personTypeAbr = pTypeComposer;
-
+		belongingList = dto.getBelongingList().stream().map(l -> l.getType()).collect(Collectors.toList()).toString();
 	}
 }
