@@ -362,7 +362,8 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 
 		ProjectDTO project = super.read(id);
 		List<CandidatedProjectsDTO> candidatedProjects = personService.findAllPeopleOnAProject(id);
-		List<ProjectTimeLineDTO> timeLines = findAllProjectTimelinesByProjectId(id);
+		List<ProjectTimeLineDTO> timeLines = findAllProjectTimelinesByProjectId(id).stream()
+											 .sorted((tLine1, tLine2) -> tLine2.getDate().compareTo(tLine1.getDate())).collect(Collectors.toList());
 
 		List<ThirdPartyDTO> thirdParties = thirdPartyService.findAllByProjectId(id);
 		List<ListOfProjectsResponse> relatedProjects = new ArrayList<>();
