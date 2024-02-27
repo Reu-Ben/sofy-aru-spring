@@ -74,6 +74,8 @@ public class ReadProjectResponse {
 
 	private Long id;
 
+	private boolean status;
+
 	public ReadProjectResponse(ProjectDTO project, CompanyDTO companyDTO, List<ThirdPartyDTO> thirdParties,
 			List<ListOfProjectsResponse> relatedProjects, List<CandidatedProjectsDTO> candidates,
 			List<ProjectTimeLineDTO> timeLines, List<TeamMemberDTO> teams, List<InvoiceResponse> invoices) {
@@ -91,6 +93,7 @@ public class ReadProjectResponse {
 			endDate = project.getEndDate().toString().substring(0, 10);
 		}
 		name = project.getName();
+		status = project.getIsActive();
 		hourBudget = project.getHoursBudget();
 		minsBudget = project.getMinsBudget();
 		projectManagerId.add(new ProjectManageresResponse(project.getProjectManager()));
@@ -129,6 +132,7 @@ public class ReadProjectResponse {
 		this.thirdParties = thirdParties.stream().map(party -> new ThirdPartyResponse(party))
 				.collect(Collectors.toList());
 		name = project.getName();
+		status = project.getIsActive();
 		if (project.getStartDate() != null) {
 			startDate = project.getStartDate().toString().substring(0, 10);
 
