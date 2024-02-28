@@ -434,39 +434,28 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	private int getCurrentYear() {
-		return new Date().getYear() + 1900;
+		return LocalDate.now().getYear();
 	}
 
-	private Boolean isBirthdayNear(Date date, int year) throws ParseException {
-		// THIS IS THE DAY OF THE BIRTHDAY
-		String dob = date.toInstant().toString().replace(String.valueOf(year), String.valueOf(getCurrentYear()))
-				.split("T")[0];
+	private boolean isBirthdayNear(Date date) {
+		int currentYear = getCurrentYear();
+		LocalDate birthdayThisYear = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
+				.withYear(currentYear);
+		LocalDate today = LocalDate.now();
+		LocalDate birthdayWithAdvance = birthdayThisYear.minusDays(birthdayService.read(1L).getDays());
 
-		// TODAYS DATE
-		String today = Instant.now().toString().split("T")[0];
-		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-
-		Date parsedDOB = sdf.parse(dob);
-		Date todayParsed = sdf.parse(today);
-
-		Calendar calendar = Calendar.getInstance();
-		calendar.setTime(parsedDOB);
-		calendar.add(Calendar.DATE, -birthdayService.read(1L).getDays());
-
-		Date isDay3 = calendar.getTime();
-		return Duration.between(todayParsed.toInstant(), isDay3.toInstant()).toDays() == 0 ? true : false;
+		return birthdayWithAdvance.isEqual(today);
 	}
 
 	public List<PersonDTO> getAllAproachingBirthdays() {
 		List<PersonDTO> birthDayCelebrants = new ArrayList<>();
 		super.findAll().forEach(person -> {
-			if (person.getTribute() && person.getBirthDayReminder()) {
-				try {
-					if (isBirthdayNear(person.getDateOfBirth(), person.getDateOfBirth().getYear() + 1900)) {
-						birthDayCelebrants.add(person);
-					}
-				} catch (ParseException e) {
-					e.printStackTrace();
+			Boolean tribue = person.getTribute() != null ? person.getTribute() : false;
+
+			Boolean birthdayReminder = person.getBirthDayReminder() != null ? person.getBirthDayReminder() : false;
+			if (tribue && birthdayReminder) {
+				if (isBirthdayNear(person.getDateOfBirth())) {
+					birthDayCelebrants.add(person);
 				}
 			}
 		});
