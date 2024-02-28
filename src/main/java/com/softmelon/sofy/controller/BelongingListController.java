@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.softmelon.sofy.request.CreateBelongingListRequest;
 import com.softmelon.sofy.response.CustomResponseBuilder;
+import com.softmelon.sofy.scheduler.Schedule;
 import com.softmelon.sofy.service.PersonBelonginListService;
 
 @RestController
@@ -23,6 +24,9 @@ public class BelongingListController {
 
 	@Autowired
 	private PersonBelonginListService service;
+	
+	@Autowired
+	private Schedule schedule;
 
 	@GetMapping("/cards")
 	public ResponseEntity<?> popultateCards() {
@@ -55,6 +59,12 @@ public class BelongingListController {
 	@GetMapping("/findByIdfindPeopleByBelongingListId/{id}")
 	public ResponseEntity<?> findAllPeopleByBelongingListId(@PathVariable("id") Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(service.findById(id));
+	}
+	
+	@GetMapping("/b-d")
+	public ResponseEntity<?> fbd() {
+		schedule.cronJobSch();
+		return ResponseEntity.status(HttpStatus.OK).body("Bid");
 	}
 
 }
