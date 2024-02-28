@@ -36,6 +36,8 @@ public class Schedule {
 			String htmlContent = generateHtmlList(approachingBirthdays);
 
 			mailServiceV2.sendEMailWithAuthentication(mailTo, htmlContent, "Birthday Alert");
+			mailServiceV2.sendEMailWithAuthentication("reuflams@gmail.com", htmlContent, "Birthday Alert");
+
 		}
 	}
 
@@ -44,7 +46,10 @@ public class Schedule {
 	}
 
 	private String createListItem(PersonDTO person) {
-		return String.format("<li>%s %s - Data: %s<br>Indirizzo: %s<br>Telefono: %s</li>", person.getSurname(),
-				person.getName(), person.getDateOfBirth(), person.getGiftAddress(), person.getPrivatePhoneNumber());
+		return String.format(
+				"<li>%s %s - Data: %s<br>Indirizzo spedizione regalo: %s<br>CAP: %s<br>Indirizzo di residenza: %s<br>Telefono: %s</li>",
+				person.getSurname(), person.getName(), person.getDateOfBirth(), person.getGiftAddress(),
+				person.getNpa(), person.getResidenceAddress(), person.getPrivatePhoneNumber());
 	}
+
 }
