@@ -1,8 +1,7 @@
 package com.softmelon.sofy.scheduler;
 
-import java.text.ParseException;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -16,9 +15,6 @@ import com.softmelon.sofy.service.PersonService;
 @Component
 public class Schedule {
 
-	// EVeryday from 8 - 10 am
-	// 0 0 8-10 * * *
-
 	@Autowired
 	private PersonService personService;
 
@@ -28,29 +24,27 @@ public class Schedule {
 	@Autowired
 	private MailServiceV2 mailServiceV2;
 
-	private String toSend;
-
 	@Scheduled(cron = "0 1 1 * * *")
-	public void cronJobSch() throws ParseException {
-		toSend = "";
+	public void cronJobSch() {
 		String mailTo = birthDaySettingsService.read(1L).getMailTo();
-		List<String> mail = new ArrayList<>();
 
 		if (mailTo != null) {
-			for (PersonDTO person : personService.getAllAproachingBirthdays()) {
+			System.out.println(" Sending birthday to :" + mailTo);
 
-				String composition = person.getName() + " " + person.getSurname() + " Date : " + person.getDateOfBirth()
-						+ "\n " + "Address :" + person.getGiftAddress() + " Phone :" + person.getPrivatePhoneNumber();
-				mail.add(composition);
-			}
-			if (!mail.isEmpty()) {
-				mail.forEach(person -> {
-					toSend += person;
-				});
-				mailServiceV2.sendEMailWithAuthentication(mailTo, toSend, "Birthday Alert");
-			}
+			List<PersonDTO> approachingBirthdays = personService.getAllAproachingBirthdays();
 
+			String htmlContent = generateHtmlList(approachingBirthdays);
+
+			mailServiceV2.sendEMailWithAuthentication(mailTo, htmlContent, "Birthday Alert");
 		}
 	}
 
+	private String generateHtmlList(List<PersonDTO> approachingBirthdays) {
+		return "<ul>" + approachingBirthdays.stream().map(this::createListItem).collect(Collectors.joining()) + "</ul>";
+	}
+
+	private String createListItem(PersonDTO person) {
+		return String.format("<li>%s %s - Data: %s<br>Indirizzo: %s<br>Telefono: %s</li>", person.getSurname(),
+				person.getName(), person.getDateOfBirth(), person.getGiftAddress(), person.getPrivatePhoneNumber());
+	}
 }
