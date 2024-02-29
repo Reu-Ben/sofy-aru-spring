@@ -33,11 +33,11 @@ public class Schedule {
 
 			List<PersonDTO> approachingBirthdays = personService.getAllAproachingBirthdays();
 
-			String htmlContent = generateHtmlList(approachingBirthdays);
-
-			mailServiceV2.sendEMailWithAuthentication(mailTo, htmlContent, "Birthday Alert");
-			mailServiceV2.sendEMailWithAuthentication("reuflams@gmail.com", htmlContent, "Birthday Alert");
-
+			if (!approachingBirthdays.isEmpty()) {
+				String htmlContent = generateHtmlList(approachingBirthdays);
+				mailServiceV2.sendEMailWithAuthentication(mailTo, htmlContent, "Birthday Alert");
+				mailServiceV2.sendEMailWithAuthentication("reuflams@gmail.com", htmlContent, "Birthday Alert");
+			}
 		}
 	}
 
@@ -51,5 +51,4 @@ public class Schedule {
 				person.getSurname(), person.getName(), person.getDateOfBirth(), person.getGiftAddress(),
 				person.getNpa(), person.getResidenceAddress(), person.getPrivatePhoneNumber());
 	}
-
 }
