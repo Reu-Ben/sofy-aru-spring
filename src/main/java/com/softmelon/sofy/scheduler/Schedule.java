@@ -47,8 +47,8 @@ public class Schedule {
 
 	private String createListItem(PersonDTO person) {
 		return String.format(
-				"<li>%s %s - Data: %s<br>Indirizzo spedizione regalo: %s<br>CAP: %s<br>Indirizzo di residenza: %s<br>Telefono: %s</li>",
+				"<li>%s %s - Data: %s<br>Indirizzo spedizione regalo: %s<br>Indirizzo di residenza: %s<br>Telefono: %s</li>",
 				person.getSurname(), person.getName(), person.getDateOfBirth(), person.getGiftAddress(),
-				person.getNpa(), person.getResidenceAddress(), person.getPrivatePhoneNumber());
+				person.getResidenceAddress().concat(" " + person.getNpa()), person.getPrivatePhoneNumber());
 	}
 }
