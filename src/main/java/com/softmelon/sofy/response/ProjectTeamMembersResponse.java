@@ -15,9 +15,12 @@ public class ProjectTeamMembersResponse {
 
 	private String cost;
 
+	private String initials;
+
 	public ProjectTeamMembersResponse(UserDTO dto) {
 		id = dto.getId();
 		fullName = dto.getName() + " " + dto.getSurname();
+		initials = dto.getInitials();
 	}
 
 	public ProjectTeamMembersResponse(TeamMemberDTO dto) {
@@ -26,5 +29,6 @@ public class ProjectTeamMembersResponse {
 
 		String dtoCost = (dto.getCost() != null && !dto.getCost().isEmpty()) ? dto.getCost() : "0.00";
 		cost = GenericUtils.swissRound(Float.parseFloat(dtoCost));
+		initials = dto.getMember().getInitials();
 	}
 }
