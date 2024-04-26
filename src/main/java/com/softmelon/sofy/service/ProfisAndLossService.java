@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.HourlyRateDTO;
 import com.softmelon.sofy.dto.InvoiceDTO;
+import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.response.ProfitAndLossResponse;
 
@@ -46,20 +47,25 @@ public class ProfisAndLossService {
 	private Float totalOfCollaborators;
 
 	private Float hourCost;
+	
+	private Float totalWorkedHours ;
 
 	public List<ProfitAndLossResponse> findAll() {
 
 		List<ProfitAndLossResponse> response = new ArrayList<>();
 
 		personService.findAll().forEach(p -> {
+			
 			p.getProjects().forEach(project -> {
+				
 				List<TeamMemberDTO> teamMembers = this.teamMemberService.findAllByProjectId(project.getId());
-
+				totalWorkedHours = 0F;
+				
 				response.add(new ProfitAndLossResponse(project, p.getSurname() + " " + p.getName(),
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
 						calculateTotalOfAproject(project.getId(), false), this.getPartyCosts(project.getId()),
-						calculateProjectCollaboratorsCost(teamMembers), teamMembers));
+						calculateProjectCollaboratorsCost(teamMembers), teamMembers, totalWorkedHours));
 			});
 		});
 
@@ -67,12 +73,13 @@ public class ProfisAndLossService {
 			company.getProjects().forEach(project -> {
 
 				List<TeamMemberDTO> teamMembers = this.teamMemberService.findAllByProjectId(project.getId());
+				totalWorkedHours = 0F;
 
 				response.add(new ProfitAndLossResponse(project, company.getName(),
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
 						calculateTotalOfAproject(project.getId(), false), this.getPartyCosts(project.getId()),
-						calculateProjectCollaboratorsCost(teamMembers), teamMembers));
+						calculateProjectCollaboratorsCost(teamMembers), teamMembers,totalWorkedHours));
 
 			});
 		});
@@ -128,7 +135,7 @@ public class ProfisAndLossService {
 			projectTimelineService
 					.findAllByCollaboratorIdAndProjetId(teamMember.getMember().getId(), teamMember.getProject().getId())
 					.forEach(timeLine -> {
-
+						this.totalWorkedHours += timeLine.getHours() + (timeLine.getMins() / 100);
 						totalOfCollaborators += (hourCost * timeLine.getHours())
 								+ (hourCost * (timeLine.getMins() / 100));
 					});

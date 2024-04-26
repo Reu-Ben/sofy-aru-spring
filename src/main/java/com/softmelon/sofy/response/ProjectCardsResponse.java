@@ -66,6 +66,8 @@ public class ProjectCardsResponse {
 	private String clientReferee;
 
 	private String budget;
+	
+	private String teamMembers;
 
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
 			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
@@ -93,7 +95,7 @@ public class ProjectCardsResponse {
 		businessLine = project.getBusinessline().getType();
 		businessLineId = project.getBusinessline().getId();
 		this.invoiceAndLines = invoiceAndLines;
-		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
+ 		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
 	}
 
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, String clinetReferee, Integer numberOfCandidates,

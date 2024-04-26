@@ -52,9 +52,11 @@ public class ProfitAndLossResponse {
 	private String hourBudget;
 
 	private String teamMembers;
+	
+	private Float totalWorkedHours ;
 
 	public ProfitAndLossResponse(ProjectDTO dto, String owner, Float total, Float paid, Float notPaid,
-			Float thirdPartyCosts, Float totalCollaboratorsCost, List<TeamMemberDTO> team) {
+			Float thirdPartyCosts, Float totalCollaboratorsCost, List<TeamMemberDTO> team, Float totalWorkedHours) {
 		this.projectId = dto.getProjectId();
 		this.projectOwner = owner;
 		projetType = dto.getBusinessline().getType();
@@ -87,6 +89,7 @@ public class ProfitAndLossResponse {
 			cp = 0F;
 		}
 		teamMembers = teamMemberComposer(team);
+		this.totalWorkedHours = totalWorkedHours;
 	}
 
 	private String teamMemberComposer(List<TeamMemberDTO> dto) {
