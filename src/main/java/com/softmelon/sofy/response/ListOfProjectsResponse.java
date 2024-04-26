@@ -28,6 +28,8 @@ public class ListOfProjectsResponse {
 	private Long businessLineId;
 
 	private String bussinessLineType;
+	
+	private String chargeType;
 
 	public ListOfProjectsResponse(ProjectDTO project) {
 		id = project.getId();
@@ -44,5 +46,6 @@ public class ListOfProjectsResponse {
 		teamMemberId = project.getProjectManager().getId();
 		businessLineId = project.getBusinessline().getId();
 		bussinessLineType = project.getBusinessline().getType();
+		chargeType = project.getChargeType().name();
 	}
 }
