@@ -34,13 +34,16 @@ public class CompanyController {
 	public ResponseEntity<?> getAll() {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.getAllCompanies());
 	}
-	
 
 	@GetMapping("/findAll-with-active-projects")
 	public ResponseEntity<?> getAllCompaniesWithActiveProjects() {
 		return ResponseEntity.status(HttpStatus.OK).body(companyService.getAllCompaniesWithActiveProjects());
 	}
 
+	@GetMapping("/findAll-with-projects")
+	public ResponseEntity<?> getAllCompaniesWithProjects() {
+		return ResponseEntity.status(HttpStatus.OK).body(companyService.getAllCompaniesWithProjects());
+	}
 
 	@PostMapping("/create")
 	public ResponseEntity<?> create(@RequestBody CreateCompanyRequest request) {

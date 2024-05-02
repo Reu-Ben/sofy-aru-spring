@@ -77,6 +77,16 @@ public class CompanyService extends PublicService<Company, CompanyDTO> {
 		return company.getProjects().stream().anyMatch(ProjectDTO::getIsActive);
 	}
 
+	public List<CompanyListResponse> getAllCompaniesWithProjects() {
+		return super.findAll().stream().filter(company -> hasProjects(company))
+				.map(company -> new CompanyListResponse(company))
+				.sorted((val, val1) -> val.getName().compareTo(val1.getName())).collect(Collectors.toList());
+	}
+
+	public Boolean hasProjects(CompanyDTO company) {
+		return company.getProjects() != null && !company.getProjects().isEmpty();
+	}
+
 	public List<CompanyListResponse> findAllByBelongingListId(Long id) {
 		return companyRepository.findAllByBelongingListId(id).stream()
 				.map(company -> new CompanyListResponse(super.mapper.toDTO(company))).collect(Collectors.toList());
