@@ -1,13 +1,8 @@
 package com.softmelon.sofy.service;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.time.Duration;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -135,6 +130,25 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 
 	}
 
+	@Cacheable("person-with-projects-v1")
+	public List<PersonNameResponse> getAllClientsProjects() {
+
+		List<PersonNameResponse> clients = new ArrayList<>();
+		for (PersonDTO p : super.findAll()) {
+			p.getType().forEach(t -> {
+				if (t.getType().equals("CLIENTE") && hasProjects(p)) {
+					clients.add(new PersonNameResponse(p));
+				}
+			});
+		}
+		return clients.stream().sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname()))
+				.collect(Collectors.toList());
+	}
+
+	public Boolean hasProjects(PersonDTO person) {
+		return person.getProjects() != null && !person.getProjects().isEmpty();
+	}
+
 	public List<PersonNameResponse> getAll() {
 		return super.findAll().stream().map(person -> new PersonNameResponse(person))
 				.sorted((val, val1) -> val.getSurname().compareTo(val1.getSurname())).collect(Collectors.toList());
@@ -172,7 +186,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards",
-			"person-cards-v2" }, allEntries = true)
+			"person-cards-v2","person-with-projects-v1" }, allEntries = true)
 	public void createPerson(CreatePersonRequest request) {
 		PersonDTO person = new PersonDTO();
 		List<PersonBelonginListDTO> personBelongings = new ArrayList<>();
@@ -266,7 +280,7 @@ public class PersonService extends PublicService<Person, PersonDTO> {
 	}
 
 	@CacheEvict(value = { "person-with-projects", "person-clients", "person-names", "person-cards",
-			"person-cards-v2" }, allEntries = true)
+			"person-cards-v2" , "person-with-projects-v1"}, allEntries = true)
 	public void updatePerson(UpdatePersonRequest request, Long id) {
 
 		PersonDTO person = super.read(id);
