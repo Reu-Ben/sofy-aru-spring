@@ -2,10 +2,8 @@ package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -566,18 +564,23 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 	public void updateTeams() {
 
 		super.findAll().forEach(project -> {
-			String teams = setTeamDetails(teamMemberService.findAllByProjectId(project.getId()), "");
+			List<TeamMemberDTO> teamMembers = teamMemberService.findAllByProjectId(project.getId());
+
+			String teams = setTeamDetails(teamMembers);
+			System.out.println("\n \n \n TEAMS :" + teams);
 			project.setTeamMembers(teams);
 			super.update(project);
 		});
 
 	}
 
-	private String setTeamDetails(List<TeamMemberDTO> teamMembers, String team) {
-		teamMembers.forEach(t -> {
-			team.concat(t.getMember().getInitials()).concat(",");
-		});
-		return team;
+	private String setTeamDetails(List<TeamMemberDTO> teamMembers) {
+		String members = "";
+		for (TeamMemberDTO member : teamMembers) {
+			members += member.getMember().getInitials() + " ,";
+		}
+
+		return members;
 	}
 
 }
