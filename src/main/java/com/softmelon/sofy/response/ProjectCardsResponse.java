@@ -4,10 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 
-import com.softmelon.sofy.dto.InvoiceDTO;
 import com.softmelon.sofy.dto.ProjectDTO;
 
 import lombok.Data;
@@ -66,7 +63,7 @@ public class ProjectCardsResponse {
 	private String clientReferee;
 
 	private String budget;
-	
+
 	private String teamMembers;
 
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
@@ -82,7 +79,9 @@ public class ProjectCardsResponse {
 		this.ownerName = ownerName;
 		projectName = project.getName();
 		isActive = project.getIsActive();
-		ammount = project.getRate().toString();
+		// ammount = project.getRate().toString();
+		ammount = project.getRate() != null ? swissRound(roundNumber((project.getRate()))) : "0.00";
+
 		if (project.getPredictedInvoiceDate() != null) {
 			invoiceDueDate = project.getPredictedInvoiceDate().toString().substring(0, 11);
 		}
@@ -95,7 +94,7 @@ public class ProjectCardsResponse {
 		businessLine = project.getBusinessline().getType();
 		businessLineId = project.getBusinessline().getId();
 		this.invoiceAndLines = invoiceAndLines;
- 		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
+		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
 	}
 
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, String clinetReferee, Integer numberOfCandidates,
@@ -113,7 +112,9 @@ public class ProjectCardsResponse {
 		this.ownerName = ownerName;
 		projectName = project.getName();
 		isActive = project.getIsActive();
-		ammount = project.getRate().toString();
+	//	ammount = project.getRate().toString();
+		ammount = project.getRate() != null ? swissRound(roundNumber((project.getRate()))) : "0.00";
+
 		if (project.getPredictedInvoiceDate() != null) {
 			invoiceDueDate = project.getPredictedInvoiceDate().toString().substring(0, 11);
 		}
