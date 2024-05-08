@@ -95,6 +95,7 @@ public class ProjectCardsResponse {
 		businessLineId = project.getBusinessline().getId();
 		this.invoiceAndLines = invoiceAndLines;
 		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
+		this.teamMembers = project.getTeamMembers();
 	}
 
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, String clinetReferee, Integer numberOfCandidates,
@@ -112,7 +113,7 @@ public class ProjectCardsResponse {
 		this.ownerName = ownerName;
 		projectName = project.getName();
 		isActive = project.getIsActive();
-	//	ammount = project.getRate().toString();
+		// ammount = project.getRate().toString();
 		ammount = project.getRate() != null ? swissRound(roundNumber((project.getRate()))) : "0.00";
 
 		if (project.getPredictedInvoiceDate() != null) {
@@ -128,7 +129,7 @@ public class ProjectCardsResponse {
 		businessLineId = project.getBusinessline().getId();
 		this.invoiceAndLines = invoiceAndLines;
 		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
-
+		this.teamMembers = project.getTeamMembers();
 	}
 
 	private Float calculateTotalInvoiced(List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {

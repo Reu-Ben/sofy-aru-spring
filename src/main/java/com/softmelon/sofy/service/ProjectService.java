@@ -2,8 +2,10 @@ package com.softmelon.sofy.service;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -176,8 +178,6 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		List<Long> projectReferees = new ArrayList<>();
 
 		project.setMinsBudget(request.getMinsBudget());
-		System.out.println("\n \n Setting minds : " + request.getMinsBudget());
-
 		project.setProjectManager(userService.read(request.getProjectManagerId()));
 		project.setEndDate(request.getEndDate());
 		project.setStartDate(request.getStartDate());
@@ -260,10 +260,13 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 			});
 		}
 
+		String teamMembers;
 		if (request.getCreateProjectTeamMembersRequestV1s() != null) {
-			teamMemberService.createProjectTeam(request.getCreateProjectTeamMembersRequestV1s(), saved);
+			teamMembers = teamMemberService.createProjectTeam(request.getCreateProjectTeamMembersRequestV1s(), saved);
+			project.setTeamMembers(teamMembers);
 		} else {
-			teamMemberService.saveCarlotta(saved);
+			teamMembers = teamMemberService.saveCarlotta(saved);
+			project.setTeamMembers(teamMembers);
 		}
 
 		return saved;
@@ -363,7 +366,7 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		ProjectDTO project = super.read(id);
 		List<CandidatedProjectsDTO> candidatedProjects = personService.findAllPeopleOnAProject(id);
 		List<ProjectTimeLineDTO> timeLines = findAllProjectTimelinesByProjectId(id).stream()
-											 .sorted((tLine1, tLine2) -> tLine2.getDate().compareTo(tLine1.getDate())).collect(Collectors.toList());
+				.sorted((tLine1, tLine2) -> tLine2.getDate().compareTo(tLine1.getDate())).collect(Collectors.toList());
 
 		List<ThirdPartyDTO> thirdParties = thirdPartyService.findAllByProjectId(id);
 		List<ListOfProjectsResponse> relatedProjects = new ArrayList<>();
@@ -558,6 +561,23 @@ public class ProjectService extends PublicService<Project, ProjectDTO> {
 		return project.getBusinessline().getBusinessLine().stream().map(p -> new BusinessLinesChildResponse(p))
 				.collect(Collectors.toList());
 
+	}
+
+	public void updateTeams() {
+
+		super.findAll().forEach(project -> {
+			String teams = setTeamDetails(teamMemberService.findAllByProjectId(project.getId()), "");
+			project.setTeamMembers(teams);
+			super.update(project);
+		});
+
+	}
+
+	private String setTeamDetails(List<TeamMemberDTO> teamMembers, String team) {
+		teamMembers.forEach(t -> {
+			team.concat(t.getMember().getInitials()).concat(",");
+		});
+		return team;
 	}
 
 }

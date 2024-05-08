@@ -78,5 +78,7 @@ public class Project extends AuditModel {
 	@ElementCollection
 	private List<String> projectFiles = new ArrayList<>();
 
+	private String teamMembers;
+
 	private Boolean isActive;
 }

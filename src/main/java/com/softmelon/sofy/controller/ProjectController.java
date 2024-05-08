@@ -31,6 +31,13 @@ public class ProjectController {
 
 	@Autowired
 	private ProjectService projectService;
+	
+	
+	@GetMapping("/update-teams")
+	public ResponseEntity<?> updateTeams(){
+		projectService.updateTeams();
+		return ResponseEntity.status(HttpStatus.OK).build();
+	}
 
 	@PostMapping("/create")
 	public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) throws Exception {

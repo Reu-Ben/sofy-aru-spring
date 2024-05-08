@@ -60,4 +60,6 @@ public class ProjectDTO extends AuditDTO {
 
 	private List<String> projectFiles;
 
+	private String teamMembers;
+
 }
