@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import com.softmelon.sofy.dto.HourlyRateDTO;
 import com.softmelon.sofy.dto.InvoiceDTO;
-import com.softmelon.sofy.dto.ProjectDTO;
 import com.softmelon.sofy.dto.TeamMemberDTO;
 import com.softmelon.sofy.response.ProfitAndLossResponse;
 
@@ -47,20 +46,20 @@ public class ProfisAndLossService {
 	private Float totalOfCollaborators;
 
 	private Float hourCost;
-	
-	private Float totalWorkedHours ;
+
+	private Float totalWorkedHours;
 
 	public List<ProfitAndLossResponse> findAll() {
 
 		List<ProfitAndLossResponse> response = new ArrayList<>();
 
 		personService.findAll().forEach(p -> {
-			
+
 			p.getProjects().forEach(project -> {
-				
+
 				List<TeamMemberDTO> teamMembers = this.teamMemberService.findAllByProjectId(project.getId());
 				totalWorkedHours = 0F;
-				
+
 				response.add(new ProfitAndLossResponse(project, p.getSurname() + " " + p.getName(),
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
@@ -79,7 +78,7 @@ public class ProfisAndLossService {
 						calculateTotalOfAproject(project.getId(), null),
 						calculateTotalOfAproject(project.getId(), true),
 						calculateTotalOfAproject(project.getId(), false), this.getPartyCosts(project.getId()),
-						calculateProjectCollaboratorsCost(teamMembers), teamMembers,totalWorkedHours));
+						calculateProjectCollaboratorsCost(teamMembers), teamMembers, totalWorkedHours));
 
 			});
 		});
@@ -117,6 +116,9 @@ public class ProfisAndLossService {
 	}
 
 	private Float calculateByDiscount(Float total, Float discount) {
+
+		total = total == null ? 0 : total;
+		discount = discount == null ? 0 : discount;
 
 		return total - (total * discount / 100);
 
