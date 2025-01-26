@@ -59,13 +59,15 @@ public class ProjectCardsResponse {
 	private String invoiceReferee;
 
 	private boolean payStatus;
-
+	
 	private String clientReferee;
 
 	private String budget;
 
 	private String teamMembers;
 
+	private Boolean hasInvoices;
+	
 	public ProjectCardsResponse(ProjectDTO project, String ownerName, Integer numberOfCandidates,
 			List<ProjectInvoiceAndLinesResponse> invoiceAndLines) {
 		id = project.getId();
@@ -95,6 +97,7 @@ public class ProjectCardsResponse {
 		businessLineId = project.getBusinessline().getId();
 		this.invoiceAndLines = invoiceAndLines;
 		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
+		hasInvoices = invoiceAndLines != null && !invoiceAndLines.isEmpty();
 		this.teamMembers = project.getTeamMembers();
 	}
 
@@ -128,6 +131,7 @@ public class ProjectCardsResponse {
 		businessLine = project.getBusinessline().getType();
 		businessLineId = project.getBusinessline().getId();
 		this.invoiceAndLines = invoiceAndLines;
+		hasInvoices = invoiceAndLines != null && !invoiceAndLines.isEmpty();
 		payStatus = invoiceAndLines != null && invoiceAndLines.stream().allMatch(invoice -> invoice.getIsPaid());
 		this.teamMembers = project.getTeamMembers();
 	}
