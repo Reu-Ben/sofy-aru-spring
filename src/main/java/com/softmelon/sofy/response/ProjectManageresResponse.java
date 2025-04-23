@@ -15,6 +15,6 @@ public class ProjectManageresResponse {
 	public ProjectManageresResponse(UserDTO user) {
 		id = user.getId();
 		fullName = user.getSurname() + " " + user.getName();
-		user.getInitials();
+		initials = user.getInitials();
 	}
 }
