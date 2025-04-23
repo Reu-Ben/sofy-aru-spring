@@ -10,8 +10,11 @@ public class ProjectManageresResponse {
 
 	private String fullName;
 
+	private String initials;
+
 	public ProjectManageresResponse(UserDTO user) {
 		id = user.getId();
 		fullName = user.getSurname() + " " + user.getName();
+		user.getInitials();
 	}
 }
